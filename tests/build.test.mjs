@@ -26,3 +26,10 @@ for (const route of routes) {
     assert.match(readFileSync(file, 'utf8'), /<html/);
   });
 }
+
+// BRAND.md: official name and tagline in the page title; no stray brand names.
+test('pages carry the GROUPE TAKATAK brand', () => {
+  const html = readFileSync('out/index.html', 'utf8');
+  assert.match(html, /<title>GROUPE TAKATAK — Digital Solutions\. Real Results\.<\/title>/);
+  assert.doesNotMatch(html, /TACHYTECH/i);
+});

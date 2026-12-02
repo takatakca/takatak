@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import Script from 'next/script';
 import "./globals.css";
 import Navbar from "./components/navbar/Navbar";
@@ -6,19 +6,15 @@ import Footer from "./components/footer/Footer";
 import { AppProvider } from "./context/AppContext";
 import ClientNavbar from "./ClientNavbar";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// BRAND.md: Montserrat for headings and body.
+const montserrat = Montserrat({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata = {
-  title: "Takatak website",
-  description: "This is takatak official website",
+  title: "GROUPE TAKATAK — Digital Solutions. Real Results.",
+  description: "Websites, hosting, domains, marketing, CRM and AI tools from Montréal. Your business stronger online.",
 };
 
 export default function RootLayout({ children }) {
@@ -33,7 +29,7 @@ export default function RootLayout({ children }) {
         
       </head>
       <body
-        className={`bg-gradient-to-b from-blue-900 to-blue-700 min-h-screen text-white hicontainer ${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`bg-gradient-to-b from-[#060D1F] to-[#0B1B3D] min-h-screen text-white hicontainer ${montserrat.className} antialiased`}
       >
          <Script
           type="module"
