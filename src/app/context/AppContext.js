@@ -5,6 +5,9 @@ import {jwtDecode} from "jwt-decode";
 import { useRouter } from 'next/navigation';
 
 
+// Backend base URL; set NEXT_PUBLIC_API_URL to point at another backend.
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://takatak.onrender.com';
+
 export const AppContext = createContext();
 
 export const AppProvider = ({ children }) => {
@@ -63,7 +66,7 @@ const [summary, setSummary] = useState({
     const signup = async(regData)=>{
         setLoading(true);
         try {
-            const res = await axios.post("https://takatak.onrender.com/auth/register", regData);
+            const res = await axios.post(`${API_URL}/auth/register`, regData);
             if (res.data.user) 
               setUser(res.data.user);
             return res.data;
@@ -77,7 +80,7 @@ const [summary, setSummary] = useState({
     const login = async (loginData) => {
     setLoading(true);
     try {
-      const res = await axios.post('https://takatak.onrender.com/auth/login', loginData);
+      const res = await axios.post(`${API_URL}/auth/login`, loginData);
       if (res.data.user) 
         setUser(res.data.user);
       return res.data;
@@ -91,7 +94,7 @@ const [summary, setSummary] = useState({
   const verifyotp = async (verifyotpData)=>{
     setLoading(true);
     try {
-      const res = await axios.post('https://takatak.onrender.com/auth/verify-otp', verifyotpData);
+      const res = await axios.post(`${API_URL}/auth/verify-otp`, verifyotpData);
       if (res.data.user) 
         setUser(res.data.user);
       return res.data;
@@ -105,7 +108,7 @@ const [summary, setSummary] = useState({
   const resendcode = async(data)=>{
     setLoading(true);
     try {
-      const res = await axios.post('https://takatak.onrender.com/auth/resend-code', data);
+      const res = await axios.post(`${API_URL}/auth/resend-code`, data);
       if (res.data.user) 
         setUser(res.data.user);
       return res.data;
@@ -120,7 +123,7 @@ const [summary, setSummary] = useState({
   const logout = async () => {
     try {
       await axios.post(
-        "https://takatak.onrender.com/auth/logout",
+        `${API_URL}/auth/logout`,
         {},
         { withCredentials: true }
       );
@@ -141,7 +144,7 @@ const [summary, setSummary] = useState({
     if (!token) throw new Error("No auth token");
 
     try {
-      const res = await axios.get('https://takatak.onrender.com/user/dashboard', {
+      const res = await axios.get(`${API_URL}/user/dashboard`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -191,7 +194,7 @@ const [summary, setSummary] = useState({
       }
 
       const res = await axios.get(
-        "https://takatak.onrender.com/user/upmindClientId",
+        `${API_URL}/user/upmindClientId`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
