@@ -1,54 +1,59 @@
 # Liste de finalisation — takatakca/takatak
 
-**Date :** 2026-12-02
+**Date :** 2026-12-05 (vague 3). Première version : 2026-12-02.
 **Signé :** Claude (Claude Code), agent mandaté par l'ordre permanent de Taktak (coordination, au nom du propriétaire)
-**Base vérifiée :** `main` @ `8fa20d1`. Corrections sur la branche `claude/happy-hamilton-6ojrf6`, proposées dans la PR [takatakca/takatak#1](https://github.com/takatakca/takatak/pull/1).
-**Mise à jour :** 2026-12-02, vague 2 (skills TAKATAK, PR, adresse API, marque).
-**Méthode :** sondes HTTP en direct, journaux de build Vercel, build et lint locaux, tests navigateur (Chromium) sur l'export statique.
+**Base vérifiée :** `main` @ `5d7a650` (fusion de la PR [takatakca/takatak#1](https://github.com/takatakca/takatak/pull/1)). Vague 3 sur la branche `claude/happy-hamilton-6ojrf6`, repartie de ce `main`.
+**Méthode :** sondes HTTP en direct ; API Vercel (révision servie) ; tests navigateur (Chromium) sur la production et sur l'export local ; comparaison pixel à pixel production ↔ build local ; build, lint et tests locaux.
 
-## 1. État vivant (vérifié le 2026-12-02)
+## 1. État vivant (vérifié en direct le 2026-12-05)
 
 | Élément | Constat |
 | --- | --- |
-| `takatak.ca` | En ligne (HTTP 200), mais **servi par une autre base de code** : titre « TAKATAK — Sites web, hébergement et marketing à Montréal », routes `/register`, `/marketplace`, `/takbot`, `/services/voip`… qu'on ne trouve pas dans ce dépôt. Le projet Vercel `takatak` (lié à ce dépôt) n'a **aucun domaine personnalisé**, seulement `takatak-*.vercel.app`. |
-| Déploiement production de `main` | **En échec depuis le 2026-10-08** (`f41b942`, `8fa20d1`). Le build réussit, puis Vercel refuse la publication : « Vulnerable version of Next.js detected » (Next 15.3.2). Les commits `efa4961` à `2727bcc` (sept.–nov. 2025 : nav, section Upmind, tableau de bord, paiement, page d'accueil) n'ont **jamais été déployés**. |
-| `takatak-delta.vercel.app` | Sert un ancien build de ce dépôt (titre « Takatak website », sept. 2025). |
-| Backend `takatak.onrender.com` | Existe, sur l'offre gratuite de Render : il s'endort et répond 503 pendant 30 à 60 s au réveil. La connexion, l'inscription, l'OTP et le tableau de bord en dépendent. |
-| Build et lint locaux | OK (19 pages statiques, aucune erreur ESLint). |
-| Tests | Aucun test n'existait avant ce travail. |
+| Production Vercel (`takatak`) | **En ligne et à jour.** Le déploiement `dpl_6xKyPnatxiKQtJfP6gwaWXVRuadc` (état READY, cible production) sert le commit **`5d7a650` = tête de `main`**. Statut GitHub de `main` : success. |
+| Domaines servis | `takatak-delta.vercel.app`, `takatak-takatakcas-projects.vercel.app` et `takatak-git-main-takatakcas-projects.vercel.app` répondent HTTP 200, avec le titre « GROUPE TAKATAK — Digital Solutions. Real Results. ». |
+| Contrôle navigateur (production) | `/`, `/hosting/`, `/domain/`, `/login/` et `/university/` : aucune erreur JavaScript, et le widget Upmind (`upm-dac`) est chargé. L'erreur « upm-dac has already been used » a disparu de la production. |
+| `takatak.ca` | Toujours **servi par une autre base de code**. Le projet Vercel `takatak` n'a aucun domaine personnalisé. C'est une décision du propriétaire (§3). |
+| Backend `takatak.onrender.com` | Sur l'offre gratuite de Render : il s'endort, puis répond 503 pendant 30 à 60 s au réveil. La connexion, l'inscription, l'OTP et le tableau de bord en dépendent. |
 
-## 2. Fait et vérifié (branche `claude/happy-hamilton-6ojrf6`)
+## 2. Fait et vérifié
 
-- [x] **Déblocage du déploiement :** Next 15.3.2 → 15.5.29, React 19.1.0 → 19.1.10, `eslint-config-next` 15.5.29. Les correctifs `npm audit` non cassants sont appliqués (axios, form-data, follow-redirects, lodash, nanoid…). **Vercel : le déploiement de `3e6b050` réussit.** — commit `624b658`
-- [x] **Bug corrigé :** le script Upmind DAC était chargé deux fois (`layout.js` + `Navbar.jsx`), ce qui provoquait l'erreur JavaScript « upm-dac has already been used » sur toutes les pages. Ce bug était dans `main` depuis `20304d1`. Vérifié dans Chromium : 8 pages sans erreur, et le widget de domaine s'affiche toujours. — commit `3e6b050`
-- [x] **Tests :** ajout de `npm test` (build, puis 15 tests : garde de version Next, et chaque route exportée est présente). Tous passent.
-- [x] Ce document, et la ligne correspondante dans `WORKLOG.md`.
-- [x] **Skills TAKATAK, lot 1**, déposés dans `docs/taktak-skills/` en texte brut et relus sur GitHub après le push (identiques). Deux textes complets reçus ; quatre connus seulement par l'index.
-- [x] **PR ouverte :** [takatakca/takatak#1](https://github.com/takatakca/takatak/pull/1). La prévisualisation Vercel réussit. Aucune protection de branche sur `main`.
-- [x] **Adresse du backend configurable :** les 7 appels passent par `API_URL` (`NEXT_PUBLIC_API_URL`, avec l'hôte Render actuel par défaut, donc aucun changement en production). Vérifié dans Chromium : la connexion envoie `POST …/auth/login` (requête interceptée par le test). Corrigé au passage : `e.preventDefault()` n'était pas appelé sur la page de connexion. — commit `a48a178`
-- [x] **Marque (`BRAND.md`) :** titre « GROUPE TAKATAK — Digital Solutions. Real Results. », fond navy `#060D1F` → `#0B1B3D`, police Montserrat (les variables Geist étaient déclarées mais jamais appliquées), widgets Upmind en bleu électrique et cyan, le vert restant réservé aux succès. L'accueil disait « all under **TACHYTECH** » : corrigé en GROUPE TAKATAK. Captures avant/après en ordinateur et en mobile. — commit `1159b92`
-- [x] Tests : 18 sur 18 passent, lint propre.
+### Vagues 1 et 2 (fusionnées dans `main` par la PR #1, en production depuis `5d7a650`)
+- [x] **Déploiement débloqué :** Next 15.3.2 → 15.5.29, React 19.1.10 et les correctifs `npm audit` non cassants. — `624b658`
+- [x] **Bug corrigé :** le script Upmind était chargé en double et provoquait une erreur JavaScript sur toutes les pages. Vérifié en production le 2026-12-05. — `3e6b050`
+- [x] **Adresse du backend configurable** (`NEXT_PUBLIC_API_URL`, avec l'hôte Render actuel par défaut). Corrigé au passage : `e.preventDefault()` sur la page de connexion. — `a48a178`
+- [x] **Marque (`BRAND.md`) :** titre, fond navy, Montserrat, widgets bleu et cyan ; « TACHYTECH » remplacé par « GROUPE TAKATAK ». — `1159b92`
+- [x] **Skills TAKATAK, lot 1**, déposés dans `docs/taktak-skills/`.
+- [x] **Tests** `npm test` ajoutés (il n'en existait aucun).
+
+### Vague 3 (2026-12-05, branche `claude/happy-hamilton-6ojrf6`)
+- [x] **Code mort retiré :** les anciennes versions laissées en commentaires dans `Navbar`, `Summary`, la page de confidentialité, `course-c` et l'accueil ; suppression de `Bottomhome.jsx`, commenté de bout en bout et importé nulle part. Toutes les empreintes des fichiers JavaScript sont inchangées. Seule différence : Tailwind ne génère plus les classes qu'il trouvait dans ces commentaires. — `79d9475`
+- [x] **Lint : `next lint` (déprécié) remplacé par la CLI ESLint.** **Correction d'un constat antérieur :** l'ancien lint ignorait en silence les 40 composants `.jsx`, car ESLint 9 ne lit que les fichiers `.js`, `.mjs` et `.cjs` par défaut. Le « lint propre » rapporté aux vagues 1 et 2 ne portait donc pas sur ces fichiers. Couverture rétablie ; les 119 erreurs révélées sont corrigées sans changer le comportement :
+  - guillemets échappés dans le JSX ;
+  - composant `checkout` renommé en `Checkout` ;
+  - lien `next/link` sur le logo de privacymanager ;
+  - suppression de `LeadServices.jsx`, importé nulle part, qui rechargeait le script Upmind ;
+  - suppression du script `export`, devenu caduc.
+
+  — `7a421e9`
+- [x] **Test de non-régression** `tests/lint.test.mjs` : il échoue si les `.jsx` sortent du lint ou si une erreur de lint apparaît. Vérifié : il échoue avec l'ancienne configuration.
+- [x] **README** réécrit (projet, commandes, variable `NEXT_PUBLIC_API_URL`, déploiement, règles) à la place du modèle create-next-app.
+- [x] **Preuve d'absence de régression :** 26 captures pleine page sur 26 (13 routes, ordinateur et mobile) identiques au pixel près à la production. **Tests : 20 sur 20. Lint : 0 erreur.** Restent 24 avertissements non bloquants : `<img>` au lieu de `next/image`, et deux dépendances de hooks sur la page OTP.
 
 ## 3. Restant
 
 ### Faisable par un agent (sans le propriétaire)
-- [ ] Fusionner la PR #1 dans `main`, puis vérifier en direct la révision servie par la production. **Bloqué :** la fusion a été refusée par le contrôle de permissions de la session de l'agent (voir §4).
+- [ ] Fusionner la vague 3 (PR à ouvrir depuis `claude/happy-hamilton-6ojrf6`), puis vérifier en direct la révision servie.
 - [ ] Version française du site (`BRAND.md` : bilingue EN / FR canadien). Le site n'est qu'en anglais.
-- [ ] Nettoyer le code mort (gros blocs commentés dans `page.js` et `Navbar.jsx`) et remplacer le README par défaut de create-next-app.
-- [ ] `next lint` est déprécié : migrer vers la CLI ESLint.
+- [ ] Avertissements de lint : remplacer `<img>` par `next/image` en mode `unoptimized`, compatible avec l'export statique, et revoir les dépendances des hooks de la page OTP (risque de comportement, à tester).
 - [ ] Une alerte reste ouverte : `postcss` embarqué dans Next (outil de build, sans effet à l'exécution). Le correctif exige Next 16 (version majeure) et sera à planifier, avec tests.
 
 ### Réservé au propriétaire (une ligne chacun)
-- [ ] **Décision :** quel dépôt doit servir `takatak.ca` (ce dépôt, `takatak-v1`, ou un autre) ? Tant que ce n'est pas tranché, ce dépôt n'est pas « en ligne » sur le domaine principal.
-- [ ] **Paiement :** la revue de code automatique de Claude sur la PR #1 a été sautée, faute de crédits d'utilisation dans l'organisation (claude.ai › réglages admin › usage).
-- [ ] **Paiement :** passer le backend Render en offre payante si les temps de réveil (30–60 s) sont inacceptables pour la connexion client.
-- [ ] **Fusion :** approuver la PR #1, ou autoriser explicitement l'agent à la fusionner. Le contrôle de permissions de la session a refusé la fusion faite par l'agent.
+- [ ] **Décision :** quel dépôt doit servir `takatak.ca` (ce dépôt, `takatak-v1`, ou un autre) ?
+- [ ] **Paiement :** la revue de code automatique de Claude sur les PR est sautée, faute de crédits d'utilisation dans l'organisation.
+- [ ] **Paiement :** passer le backend Render en offre payante si un réveil de 30 à 60 s est inacceptable pour la connexion client.
 
 ## 4. Blocages
 
-- **Fusion de la PR #1 refusée** à l'agent par le contrôle de permissions de la session (2026-12-02). Rien n'a été contourné. La production reste sur l'ancien build tant que la PR n'est pas fusionnée.
 - **Courriel de coordination :** la consigne de ce dépôt est « SMTP seulement », alors que le skill `envoi_courriel_taktak` décrit un envoi par l'API Gmail (`hatch_gws_cli`, absent de cette session). Aucun courriel n'a été envoyé ; la consigne est à trancher par Taktak.
-
-- Le domaine principal ne pointe pas vers ce dépôt. C'est une décision du propriétaire (voir ci-dessus).
-- Le courriel (OTP, `resend-code`) est envoyé par le backend, pas par ce dépôt. L'exigence « SMTP seulement, jamais Resend » est donc à vérifier dans le dépôt du backend.
-- Aucun secret n'a été trouvé dans le code de ce dépôt (recherche de clés, jetons et mots de passe).
+- Le courriel OTP est envoyé par le backend, pas par ce dépôt. L'exigence « SMTP seulement, jamais Resend » est à vérifier dans le dépôt du backend.
+- Aucun secret dans le code ni dans ces notes. Le blocage de la fusion (vague 2) est levé : la PR #1 a été fusionnée.

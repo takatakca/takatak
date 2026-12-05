@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# GROUPE TAKATAK — website front end
 
-## Getting Started
+**Digital Solutions. Real Results.** The customer-facing site for GROUPE TAKATAK (Montréal): hosting, domains, university courses, sign-up and login with email codes, a customer dashboard, invoices and checkout.
 
-First, run the development server:
+- **Production:** Vercel project `takatak` (team `takatakcas-projects`), deployed from `main`. It serves https://takatak-delta.vercel.app and the `takatak-*.vercel.app` aliases. The `takatak.ca` domain is not attached to this project (see `FINALISATION.md`).
+- **Status, remaining work and blockers:** [`FINALISATION.md`](FINALISATION.md) (in French, dated and signed).
+
+## Stack
+
+- Next.js 15 (App Router) with React 19, exported as a static site (`output: 'export'`, `trailingSlash: true`, built into `out/`).
+- Tailwind CSS 4, CSS modules, MUI, Montserrat via `next/font`.
+- [Upmind](https://upmind.com) widgets for domain search and ordering (the `upm-dac` element, loaded once in `src/app/layout.js`).
+- Backend API on Render (`takatak.onrender.com`): sign-up, login, email codes (OTP), dashboard. On Render's free plan the API sleeps when idle and takes 30 to 60 seconds to wake up.
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # development server on http://localhost:3000
+npm run build   # static export into out/
+npm run lint    # ESLint CLI (covers .js, .jsx and .mjs)
+npm test        # build, then the tests in tests/ (node:test)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Every pull request should pass `npm run lint` and `npm test`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | `https://takatak.onrender.com` | Backend base URL. Every API call goes through `API_URL` in `src/app/context/AppContext.js`. |
 
-## Learn More
+`NEXT_PUBLIC_*` values are compiled into the public JavaScript. Never put a secret in them, or anywhere in this repository.
 
-To learn more about Next.js, take a look at the following resources:
+## Layout
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/app/            routes (one folder per page) and layout.js
+src/app/components/ navbar, footer, home sections, user dashboard
+src/app/context/    AppContext: auth state and API calls
+public/             images and static files
+tests/              build, config and lint tests
+docs/taktak-skills/ shared rules for TAKATAK agents
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Rules for contributors (people and agents)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [`AGENTS.md`](AGENTS.md): work-log rule (claim a line in [`WORKLOG.md`](WORKLOG.md) before you start, update it before you stop).
+- [`BRAND.md`](BRAND.md): name, tagline, colours and logo. Electric blue on deep navy, green only for status, never the old gold "TK" logo.
+- [`docs/taktak-skills/`](docs/taktak-skills/README.md): coordination rules shared by every TAKATAK agent.
