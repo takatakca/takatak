@@ -301,7 +301,7 @@ useEffect(() => {
 
                   {attempts >= 3 && (
                     <p className="text-red-500 text-center text-sm font-medium mt-2">
-                      You've reached the maximum number of attempts. Please try again later.
+                      You&apos;ve reached the maximum number of attempts. Please try again later.
                     </p>
                   )}
 
@@ -399,7 +399,7 @@ useEffect(() => {
                   </form>
                   {attempts >= 3 && (
                     <p className="text-red-500 text-center text-sm font-medium mt-2">
-                      You've reached the maximum number of attempts. Please try again later.
+                      You&apos;ve reached the maximum number of attempts. Please try again later.
                     </p>
                   )}
 

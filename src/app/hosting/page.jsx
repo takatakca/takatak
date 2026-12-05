@@ -332,8 +332,8 @@ export default function Hostingpage() {
         <section className={`flex flex-col lg:flex-row items-start lg:items-center justify-around text-[white] gap-[30px]  ${styles.chat}`}>
           <div className={`flex flex-col gap-[15px] ${styles.assi}`}>
             <h4 className="text-[#B2ADFE]">WORDPRESS ASSISTANCE</h4>
-            <h1 className="text-[33px] lg:w-[40vw] lg:text-[40px]">Got questions? We'll deliver the perfect solution.</h1>
-            <p className="text-[20px] w-full">Our expert + AI support team is available 24/7 for any WordPress needs. We don't rely on caffeine or late-night rushes — our specialists are based worldwide, ensuring you always get the right answer, delivered fast and at full strength.</p>
+            <h1 className="text-[33px] lg:w-[40vw] lg:text-[40px]">Got questions? We&apos;ll deliver the perfect solution.</h1>
+            <p className="text-[20px] w-full">Our expert + AI support team is available 24/7 for any WordPress needs. We don&apos;t rely on caffeine or late-night rushes — our specialists are based worldwide, ensuring you always get the right answer, delivered fast and at full strength.</p>
             <button className={`bg-[white] text-[black] rounded-[8px] text-[18px] w-max ${styles.cbtn}`}>Let’s have a chat</button>
           </div>
           <img src="/img/assistant.webp" alt="assistant" className="h-[300px] lg:h-[500px] w-full"/>
@@ -345,7 +345,7 @@ export default function Hostingpage() {
             Frequently asked questions
             </h1>
             <p className="text-gray-600 text-[20px] w-full max-w-4xl">
-              Here's a quick round-up of our most common TAKATAK WordPress Hosting questions. If you're still looking for answers, jump into our live chat and one of our AI + human experts will be there for you.
+              Here&apos;s a quick round-up of our most common TAKATAK WordPress Hosting questions. If you&apos;re still looking for answers, jump into our live chat and one of our AI + human experts will be there for you.
             </p>
           </div>
 

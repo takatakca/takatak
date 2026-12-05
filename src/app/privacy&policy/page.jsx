@@ -46,7 +46,7 @@ export default function TermsAndConditions() {
             <div className={styles.servicesGrid}>
               <a href="#" className={styles.serviceCard}>
                 <div className={styles.serviceIcon}>🎯</div>
-                <div className={styles.serviceTitle}>Today's Deals</div>
+                <div className={styles.serviceTitle}>Today&apos;s Deals</div>
               </a>
               <a href="#" className={styles.serviceCard}>
                 <div className={styles.serviceIcon}>🌐</div>
@@ -96,20 +96,20 @@ export default function TermsAndConditions() {
         <section className={styles.section}>
           <h2>1. INTRODUCTION & ACCEPTANCE</h2>
           <p>
-            By (a) creating an account, (b) accepting a Quote, (c) clicking "Approve", (d) making payment, (e) using or accessing any TAKATAK service, or (f) otherwise interacting with TAKATAK in a manner that indicates assent, you (the "Client") agree to be bound by this Master Service Agreement (the "Agreement"), the Quote, any attached Statement of Work ("SOW") and TAKATAK policies referenced herein. This Agreement is English only. If you are entering into this Agreement on behalf of an entity, you represent that you have authority to bind that entity.
+            By (a) creating an account, (b) accepting a Quote, (c) clicking &quot;Approve&quot;, (d) making payment, (e) using or accessing any TAKATAK service, or (f) otherwise interacting with TAKATAK in a manner that indicates assent, you (the &quot;Client&quot;) agree to be bound by this Master Service Agreement (the &quot;Agreement&quot;), the Quote, any attached Statement of Work (&quot;SOW&quot;) and TAKATAK policies referenced herein. This Agreement is English only. If you are entering into this Agreement on behalf of an entity, you represent that you have authority to bind that entity.
           </p>
         </section>
 
         {/* Section 2 */}
         <section className={styles.section}>
           <h2>2. DEFINITIONS</h2>
-          <p><strong>"Agreement"</strong> — this MSA, the Quote, SOW(s), and referenced policies.</p>
-          <p><strong>"Quote"</strong> — document listing items, pricing, terms specific to the order.</p>
-          <p><strong>"Services"</strong> — the TAKATAK products, hosted services, APIs, dashboards, integrations, managed hosting, domain registration, marketing services, tokens and other deliverables described in the Quote or SOW.</p>
-          <p><strong>"Client Data"</strong> — all electronic data, content, and files uploaded, provided, or created by Client via the Services.</p>
-          <p><strong>"Confidential Information"</strong> — non-public business information clearly identified as confidential or that a reasonable person should understand to be confidential.</p>
-          <p><strong>"Fees"</strong> — all charges invoiced by TAKATAK, including recurring fees, setup fees, domain fees, transaction fees, and other amounts payable under the Quote.</p>
-          <p><strong>"Zero Liability Statement"</strong> — TAKATAK policy located at <a href="https://takatak.ca/legal/zero-liability" target="_blank">https://takatak.ca/legal/zero-liability</a> (incorporated by reference).</p>
+          <p><strong>&quot;Agreement&quot;</strong> — this MSA, the Quote, SOW(s), and referenced policies.</p>
+          <p><strong>&quot;Quote&quot;</strong> — document listing items, pricing, terms specific to the order.</p>
+          <p><strong>&quot;Services&quot;</strong> — the TAKATAK products, hosted services, APIs, dashboards, integrations, managed hosting, domain registration, marketing services, tokens and other deliverables described in the Quote or SOW.</p>
+          <p><strong>&quot;Client Data&quot;</strong> — all electronic data, content, and files uploaded, provided, or created by Client via the Services.</p>
+          <p><strong>&quot;Confidential Information&quot;</strong> — non-public business information clearly identified as confidential or that a reasonable person should understand to be confidential.</p>
+          <p><strong>&quot;Fees&quot;</strong> — all charges invoiced by TAKATAK, including recurring fees, setup fees, domain fees, transaction fees, and other amounts payable under the Quote.</p>
+          <p><strong>&quot;Zero Liability Statement&quot;</strong> — TAKATAK policy located at <a href="https://takatak.ca/legal/zero-liability" target="_blank">https://takatak.ca/legal/zero-liability</a> (incorporated by reference).</p>
         </section>
 
         {/* Section 3 */}
@@ -123,10 +123,10 @@ export default function TermsAndConditions() {
         <section className={styles.section}>
           <h2>4. PAYMENT, BILLING & AUTHORIZATION</h2>
           <p>4.1 Billing & Currency. Fees are charged in the currency shown in the Quote (default: CAD). Prices exclude taxes, duties, and export fees.</p>
-          <p>4.2 Payment Methods. Client authorizes TAKATAK (or TAKATAK's payment processor) to charge the payment method on file for Fees and any unpaid balances, including recurring charges and renewal amounts. Client shall keep payment information current.</p>
+          <p>4.2 Payment Methods. Client authorizes TAKATAK (or TAKATAK&apos;s payment processor) to charge the payment method on file for Fees and any unpaid balances, including recurring charges and renewal amounts. Client shall keep payment information current.</p>
           <p>4.3 Automatic Billing & Auto-Renewal. Unless Client provides notice as stated in Section 6, all recurring Services auto-renew at the end of each term for successive terms and will be billed using the stored payment method.</p>
           <p>4.4 Invoice Terms. Invoices are due upon receipt unless otherwise stated. Overdue amounts may incur interest of 2% per month (24% APR) or the maximum allowed by law.</p>
-          <p>4.5 Payment Security & 3-D Secure. TAKATAK may require 3-D Secure or equivalent authentication for card payments. TAKATAK will not be liable for failed authentication caused by Client's bank.</p>
+          <p>4.5 Payment Security & 3-D Secure. TAKATAK may require 3-D Secure or equivalent authentication for card payments. TAKATAK will not be liable for failed authentication caused by Client&apos;s bank.</p>
           <p>4.6 Payment Disputes & Chargebacks. Client must notify TAKATAK of payment disputes within 30 days. Unjustified chargebacks will result in recovery fees of $35 USD (or local equivalent) plus costs incurred.</p>
         </section>
 
@@ -135,16 +135,16 @@ export default function TermsAndConditions() {
           <h2>5. FEES, TAXES & REFUNDS</h2>
           <p>5.1 Non-Refundable Fees. Setup fees, domain registration fees once submitted to registrars, and third-party licence fees are non-refundable unless expressly stated.</p>
           <p>5.2 Refund Policy. Hosting/Digital tools: 7-day money back on first-time purchases (unless otherwise noted). Custom projects are non-refundable once work begins.</p>
-          <p>5.3 Taxes. Client is responsible for all applicable taxes, duties and fees related to the Services, except TAKATAK's corporate income taxes. TAKATAK may charge taxes where required.</p>
+          <p>5.3 Taxes. Client is responsible for all applicable taxes, duties and fees related to the Services, except TAKATAK&apos;s corporate income taxes. TAKATAK may charge taxes where required.</p>
         </section>
 
         {/* Section 6 */}
         <section className={styles.section}>
           <h2>6. TERM, RENEWAL & EARLY TERMINATION</h2>
-          <p>6.1 Term. Standard initial term is as specified in the Quote (commonly 24 months). Term commences on the earlier of service activation or domain registration (the "Start Date").</p>
+          <p>6.1 Term. Standard initial term is as specified in the Quote (commonly 24 months). Term commences on the earlier of service activation or domain registration (the &quot;Start Date&quot;).</p>
           <p>6.2 Renewal. Agreement auto-renews for successive 12-month periods at then-current rates unless a party gives written notice at least 60 days prior to term end.</p>
           <p>6.3 Early Termination by Client. If Client terminates early without TAKATAK cause, Client pays an Early Termination Fee equal to the lesser of: (a) 40% of remaining recurring fees for the unexpired term; or (b) six (6) months of recurring fees. Promotional discounts will be clawed back. Domain and third-party fees already paid are non-refundable.</p>
-          <p>6.4 Termination for Cause. Either party may terminate for material breach if the breaching party fails to cure within 30 days after written notice (or immediately for severe security or legal risk). On termination for TAKATAK's uncured material breach, Client will be entitled to pro rata refund of pre-paid amounts for unused services.</p>
+          <p>6.4 Termination for Cause. Either party may terminate for material breach if the breaching party fails to cure within 30 days after written notice (or immediately for severe security or legal risk). On termination for TAKATAK&apos;s uncured material breach, Client will be entitled to pro rata refund of pre-paid amounts for unused services.</p>
           <p>6.5 Effect of Termination. Upon termination, TAKATAK may suspend services and remove Client Data after required notice and any applicable retrieval period; Client remains liable for unpaid Fees and termination charges.</p>
         </section>
 
@@ -160,8 +160,8 @@ export default function TermsAndConditions() {
         <section className={styles.section}>
           <h2>8. SERVICE LEVELS, MAINTENANCE & CREDITS</h2>
           <p>8.1 Target Uptime. TAKATAK targets 99.9% monthly uptime for hosting. This target is a goal and subject to exclusions below.</p>
-          <p>8.2 Exclusions. Scheduled maintenance, emergency maintenance, force majeure, upstream provider failures, and Client's systems are excluded from uptime.</p>
-          <p>8.3 Service Credits. If TAKATAK fails materially to meet uptime targets, Client's sole and exclusive remedy is a service credit limited to the monthly hosting fee for the affected service. Credits are requested in writing within 30 days. Credits are not monetary refunds and do not constitute additional damages.</p>
+          <p>8.2 Exclusions. Scheduled maintenance, emergency maintenance, force majeure, upstream provider failures, and Client&apos;s systems are excluded from uptime.</p>
+          <p>8.3 Service Credits. If TAKATAK fails materially to meet uptime targets, Client&apos;s sole and exclusive remedy is a service credit limited to the monthly hosting fee for the affected service. Credits are requested in writing within 30 days. Credits are not monetary refunds and do not constitute additional damages.</p>
         </section>
 
         {/* Section 9 */}
@@ -201,7 +201,7 @@ export default function TermsAndConditions() {
         <section className={styles.section}>
           <h2>13. PRIVACY & PERSONAL INFORMATION</h2>
           <p>13.1 Privacy Policy. TAKATAK processes personal data per its Privacy & Personal Information Policy: <a href="https://takatak.ca/legal/privacy-personal-information" target="_blank">https://takatak.ca/legal/privacy-personal-information</a>. That policy is incorporated by reference.</p>
-          <p>13.2 Data Processing Addendum (DPA). Where TAKATAK processes personal data on Client's behalf per data protection laws (e.g., GDPR), a DPA will apply (Annex C).</p>
+          <p>13.2 Data Processing Addendum (DPA). Where TAKATAK processes personal data on Client&apos;s behalf per data protection laws (e.g., GDPR), a DPA will apply (Annex C).</p>
           <p>13.3 Client Responsibilities. Client represents it has lawful basis to collect and provide personal data to TAKATAK and will ensure notices and consents are in place.</p>
         </section>
 
@@ -225,14 +225,14 @@ export default function TermsAndConditions() {
         {/* Section 16 */}
         <section className={styles.section}>
           <h2>16. WARRANTIES & DISCLAIMERS</h2>
-          <p>16.1 No Other Warranties. Services are provided "as is" and TAKATAK disclaims all warranties except those expressly stated in writing.</p>
+          <p>16.1 No Other Warranties. Services are provided &quot;as is&quot; and TAKATAK disclaims all warranties except those expressly stated in writing.</p>
           <p>16.2 Limitation. TAKATAK does not guarantee uninterrupted, error-free service; Client assumes risk for reliance on Services.</p>
         </section>
 
         {/* Section 17 */}
         <section className={styles.section}>
           <h2>17. LIMITATION OF LIABILITY</h2>
-          <p>17.1 Cap. Except for payment obligations, TAKATAK's aggregate liability shall not exceed the fees paid by Client in the 12 months preceding the claim.</p>
+          <p>17.1 Cap. Except for payment obligations, TAKATAK&apos;s aggregate liability shall not exceed the fees paid by Client in the 12 months preceding the claim.</p>
           <p>17.2 Exclusion. TAKATAK is not liable for lost profits, indirect, incidental, special, punitive or consequential damages.</p>
         </section>
 

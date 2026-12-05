@@ -15,7 +15,7 @@ export default function OPCExamPage({ params }) {
                     className="rounded-b"
                 />
                 <div className="absolute bottom-4 left-6 text-white">
-                    <h1 className="text-2xl md:text-4xl font-bold">Examen de l'OPC</h1>
+                    <h1 className="text-2xl md:text-4xl font-bold">Examen de l&apos;OPC</h1>
                     <p className="text-lg">Pour les conseillers en voyages</p>
                 </div>
             </div>

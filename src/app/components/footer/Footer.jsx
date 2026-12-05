@@ -56,7 +56,7 @@ const Footer = () => {
             <ul className={`flex flex-col gap-[10px] text-[20px]`}>
               <div className="flex items-center gap-[8px]">
                 < BiSolidOffer />
-                <li>Today's Deals</li>
+                <li>Today&apos;s Deals</li>
               </div>
               <div className="flex items-center gap-[8px]">
                 < IoSearchCircleOutline />

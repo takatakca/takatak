@@ -269,7 +269,7 @@ export default function Hero() {
                   </div>
 
                   <p className="text-sm text-white">
-                    We'll route your requests to the best local providers in seconds.
+                    We&apos;ll route your requests to the best local providers in seconds.
                   </p>
                 </>
               )}

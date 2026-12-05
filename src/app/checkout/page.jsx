@@ -67,7 +67,7 @@ function PlaceholderRow({
 }
 
 
-export default function checkout() {
+export default function Checkout() {
 
     const [hasTyped, setHasTyped] = useState(false);
     const [isMobile, setIsMobile] = useState(false);

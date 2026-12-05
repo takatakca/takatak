@@ -281,7 +281,7 @@ export default function UserDashboard() {
               <img src="/img/flyers.svg" alt=""  className="h-[150px]"/>
               <div className="flex flex-col items-start gap-[20px]" >
                 <h3 className="font-medium text-[20px]">No products or services</h3>
-                <p className={`lg:w-[22vw]`}>Products and services will appear here once you've successfully completed your first order.</p>
+                <p className={`lg:w-[22vw]`}>Products and services will appear here once you&apos;ve successfully completed your first order.</p>
                 <button className={`bg-blue-950 text-white ${styles.order} rounded`}>Place new order</button>
               </div>
             </div>
