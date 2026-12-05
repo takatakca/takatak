@@ -82,7 +82,7 @@ export default function Hero() {
         <div className={`flex flex-col gap-[24px]`}>
           <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-4 text-white">Build, Market, and Scale — All in One Place</h1>
           <p className="text-white ">
-            Domains, hosting, apps, local visibility, ads, VoIP, travel, social & dating — all under <strong>TACHYTECH</strong>, the Canadian marketplace with real 24/7 support.
+            Domains, hosting, apps, local visibility, ads, VoIP, travel, social & dating — all under <strong>GROUPE TAKATAK</strong>, the Canadian marketplace with real 24/7 support.
           </p>
 
           <div className="grid grid-cols-2 gap-3 ">

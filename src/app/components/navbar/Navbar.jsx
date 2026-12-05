@@ -35,21 +35,14 @@ export default function Navbar() {
 
 
     useEffect(() => {
-        // Load the Upmind script dynamically
-        if (!scriptLoaded) {
-            const script = document.createElement('script');
-            script.src = 'https://widgets.upmind.app/dac/upm-dac.min.js';
-            script.async = true;
-            script.onload = () => setScriptLoaded(true);
-            document.body.appendChild(script);
-
-            return () => {
-                if (document.body.contains(script)) {
-                    document.body.removeChild(script);
-                }
-            };
-        }
-    }, [scriptLoaded]);
+        // layout.js loads the Upmind script once; loading it again here throws
+        // "upm-dac has already been used" and breaks hydration. Wait for it instead.
+        let active = true;
+        customElements.whenDefined('upm-dac').then(() => {
+            if (active) setScriptLoaded(true);
+        });
+        return () => { active = false; };
+    }, []);
 
     const handleSearch = (e) => {
         e.preventDefault();

@@ -19,7 +19,7 @@ export default function Login() {
    });
 
   const handleSubmit = async (e) => {
-    e.preventDefault
+    e.preventDefault();
     // if (!loguser.phone) {
     //   toast.error("Phone number is required", { position: "top-center" });
     //   return;

@@ -11,8 +11,8 @@ html,
 body{
   max-width: 100vw;
   overflow-x: hidden;
-  background-color: #111;
-  color: #bbb;
+  background-color: #060D1F; /* BRAND.md navy */
+  color: #B8C4D3; /* BRAND.md silver */
 
   --upm-lm-contrast-color: 255 255 255;
   --upm-dm-contrast-color: 255 255 255;
@@ -36,14 +36,15 @@ body{
          --upm-lm-color: 255 255 255;
   --upm-lm-contrast-color: 255 255 255; 
   
-  --upm-dm-color: 16 35 80;         
+  --upm-dm-color: 11 27 61; /* midnight */
   --upm-dm-contrast-color: 255 255 255; 
 
-  --upm-primary-color: 0 200 83;
+  /* BRAND.md: electric blue primary, cyan secondary; green stays for success only */
+  --upm-primary-color: 31 139 255;
   --upm-primary-contrast-color: 255 255 255; 
 
 
-  --upm-secondary-color: 0 123 255; 
+  --upm-secondary-color: 41 195 255;
   --upm-secondary-contrast-color: 255 255 255; 
 
 
@@ -67,7 +68,7 @@ body{
 
 
 upm-dac {
-  --upm-dm-color: 16 35 80;
+  --upm-dm-color: 11 27 61;
   --upm-dm-contrast-color: 255 255 255;
   --upm-neutral-color: 255 255 255;
   --upm-neutral-contrast-color: 255 255 255;

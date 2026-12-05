@@ -14,3 +14,7 @@ Line format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 ## Brand rule
 
 Everything visual or written for TAKATAK follows `BRAND.md` (logo, colours, tagline, services). Electric blue on deep navy; never the old gold "TK" logo; green is for status only.
+
+## TAKATAK skills
+
+Shared rules for every TAKATAK agent live in `docs/taktak-skills/` (start with its README). Apply them on every task.

@@ -1,0 +1,54 @@
+# Liste de finalisation — takatakca/takatak
+
+**Date :** 2026-12-02
+**Signé :** Claude (Claude Code), agent mandaté par l'ordre permanent de Taktak (coordination, au nom du propriétaire)
+**Base vérifiée :** `main` @ `8fa20d1`. Corrections sur la branche `claude/happy-hamilton-6ojrf6`, proposées dans la PR [takatakca/takatak#1](https://github.com/takatakca/takatak/pull/1).
+**Mise à jour :** 2026-12-02, vague 2 (skills TAKATAK, PR, adresse API, marque).
+**Méthode :** sondes HTTP en direct, journaux de build Vercel, build et lint locaux, tests navigateur (Chromium) sur l'export statique.
+
+## 1. État vivant (vérifié le 2026-12-02)
+
+| Élément | Constat |
+| --- | --- |
+| `takatak.ca` | En ligne (HTTP 200), mais **servi par une autre base de code** : titre « TAKATAK — Sites web, hébergement et marketing à Montréal », routes `/register`, `/marketplace`, `/takbot`, `/services/voip`… qu'on ne trouve pas dans ce dépôt. Le projet Vercel `takatak` (lié à ce dépôt) n'a **aucun domaine personnalisé**, seulement `takatak-*.vercel.app`. |
+| Déploiement production de `main` | **En échec depuis le 2026-10-08** (`f41b942`, `8fa20d1`). Le build réussit, puis Vercel refuse la publication : « Vulnerable version of Next.js detected » (Next 15.3.2). Les commits `efa4961` à `2727bcc` (sept.–nov. 2025 : nav, section Upmind, tableau de bord, paiement, page d'accueil) n'ont **jamais été déployés**. |
+| `takatak-delta.vercel.app` | Sert un ancien build de ce dépôt (titre « Takatak website », sept. 2025). |
+| Backend `takatak.onrender.com` | Existe, sur l'offre gratuite de Render : il s'endort et répond 503 pendant 30 à 60 s au réveil. La connexion, l'inscription, l'OTP et le tableau de bord en dépendent. |
+| Build et lint locaux | OK (19 pages statiques, aucune erreur ESLint). |
+| Tests | Aucun test n'existait avant ce travail. |
+
+## 2. Fait et vérifié (branche `claude/happy-hamilton-6ojrf6`)
+
+- [x] **Déblocage du déploiement :** Next 15.3.2 → 15.5.29, React 19.1.0 → 19.1.10, `eslint-config-next` 15.5.29. Les correctifs `npm audit` non cassants sont appliqués (axios, form-data, follow-redirects, lodash, nanoid…). **Vercel : le déploiement de `3e6b050` réussit.** — commit `624b658`
+- [x] **Bug corrigé :** le script Upmind DAC était chargé deux fois (`layout.js` + `Navbar.jsx`), ce qui provoquait l'erreur JavaScript « upm-dac has already been used » sur toutes les pages. Ce bug était dans `main` depuis `20304d1`. Vérifié dans Chromium : 8 pages sans erreur, et le widget de domaine s'affiche toujours. — commit `3e6b050`
+- [x] **Tests :** ajout de `npm test` (build, puis 15 tests : garde de version Next, et chaque route exportée est présente). Tous passent.
+- [x] Ce document, et la ligne correspondante dans `WORKLOG.md`.
+- [x] **Skills TAKATAK, lot 1**, déposés dans `docs/taktak-skills/` en texte brut et relus sur GitHub après le push (identiques). Deux textes complets reçus ; quatre connus seulement par l'index.
+- [x] **PR ouverte :** [takatakca/takatak#1](https://github.com/takatakca/takatak/pull/1). La prévisualisation Vercel réussit. Aucune protection de branche sur `main`.
+- [x] **Adresse du backend configurable :** les 7 appels passent par `API_URL` (`NEXT_PUBLIC_API_URL`, avec l'hôte Render actuel par défaut, donc aucun changement en production). Vérifié dans Chromium : la connexion envoie `POST …/auth/login` (requête interceptée par le test). Corrigé au passage : `e.preventDefault()` n'était pas appelé sur la page de connexion. — commit `a48a178`
+- [x] **Marque (`BRAND.md`) :** titre « GROUPE TAKATAK — Digital Solutions. Real Results. », fond navy `#060D1F` → `#0B1B3D`, police Montserrat (les variables Geist étaient déclarées mais jamais appliquées), widgets Upmind en bleu électrique et cyan, le vert restant réservé aux succès. L'accueil disait « all under **TACHYTECH** » : corrigé en GROUPE TAKATAK. Captures avant/après en ordinateur et en mobile. — commit `1159b92`
+- [x] Tests : 18 sur 18 passent, lint propre.
+
+## 3. Restant
+
+### Faisable par un agent (sans le propriétaire)
+- [ ] Fusionner la PR #1 dans `main`, puis vérifier en direct la révision servie par la production. **Bloqué :** la fusion a été refusée par le contrôle de permissions de la session de l'agent (voir §4).
+- [ ] Version française du site (`BRAND.md` : bilingue EN / FR canadien). Le site n'est qu'en anglais.
+- [ ] Nettoyer le code mort (gros blocs commentés dans `page.js` et `Navbar.jsx`) et remplacer le README par défaut de create-next-app.
+- [ ] `next lint` est déprécié : migrer vers la CLI ESLint.
+- [ ] Une alerte reste ouverte : `postcss` embarqué dans Next (outil de build, sans effet à l'exécution). Le correctif exige Next 16 (version majeure) et sera à planifier, avec tests.
+
+### Réservé au propriétaire (une ligne chacun)
+- [ ] **Décision :** quel dépôt doit servir `takatak.ca` (ce dépôt, `takatak-v1`, ou un autre) ? Tant que ce n'est pas tranché, ce dépôt n'est pas « en ligne » sur le domaine principal.
+- [ ] **Paiement :** la revue de code automatique de Claude sur la PR #1 a été sautée, faute de crédits d'utilisation dans l'organisation (claude.ai › réglages admin › usage).
+- [ ] **Paiement :** passer le backend Render en offre payante si les temps de réveil (30–60 s) sont inacceptables pour la connexion client.
+- [ ] **Fusion :** approuver la PR #1, ou autoriser explicitement l'agent à la fusionner. Le contrôle de permissions de la session a refusé la fusion faite par l'agent.
+
+## 4. Blocages
+
+- **Fusion de la PR #1 refusée** à l'agent par le contrôle de permissions de la session (2026-12-02). Rien n'a été contourné. La production reste sur l'ancien build tant que la PR n'est pas fusionnée.
+- **Courriel de coordination :** la consigne de ce dépôt est « SMTP seulement », alors que le skill `envoi_courriel_taktak` décrit un envoi par l'API Gmail (`hatch_gws_cli`, absent de cette session). Aucun courriel n'a été envoyé ; la consigne est à trancher par Taktak.
+
+- Le domaine principal ne pointe pas vers ce dépôt. C'est une décision du propriétaire (voir ci-dessus).
+- Le courriel (OTP, `resend-code`) est envoyé par le backend, pas par ce dépôt. L'exigence « SMTP seulement, jamais Resend » est donc à vérifier dans le dépôt du backend.
+- Aucun secret n'a été trouvé dans le code de ce dépôt (recherche de clés, jetons et mots de passe).
