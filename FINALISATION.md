@@ -3,7 +3,7 @@
 **Date :** 2026-12-02
 **Signé :** Claude (Claude Code), agent mandaté par l'ordre permanent de Taktak (coordination, au nom du propriétaire)
 **Base vérifiée :** `main` @ `8fa20d1`. Corrections sur la branche `claude/happy-hamilton-6ojrf6`, proposées dans la PR [takatakca/takatak#1](https://github.com/takatakca/takatak/pull/1).
-**Mise à jour :** 2026-12-02, vague 2 (skills TAKATAK, PR, adresse API, marque).
+**Mise à jour :** 2026-12-02, vague 2 (skills TAKATAK, PR, adresse API, marque) ; 2026-12-05, vague 3 (nettoyage, ESLint, état en direct).
 **Méthode :** sondes HTTP en direct, journaux de build Vercel, build et lint locaux, tests navigateur (Chromium) sur l'export statique.
 
 ## 1. État vivant (vérifié le 2026-12-02)
@@ -32,17 +32,17 @@
 ## 3. Restant
 
 ### Faisable par un agent (sans le propriétaire)
-- [ ] Fusionner la PR #1 dans `main`, puis vérifier en direct la révision servie par la production. **Bloqué :** la fusion a été refusée par le contrôle de permissions de la session de l'agent (voir §4).
+- [x] PR #1 fusionnée dans `main` (`5d7a650`). Vérifié le 2026-12-05 : `takatak.ca` reste servi par `takatak-v1` (contrôle GitHub « guardian » : révision `18d11b1`, base de données et Supabase OK, certificats valides).
 - [ ] Version française du site (`BRAND.md` : bilingue EN / FR canadien). Le site n'est qu'en anglais.
-- [ ] Nettoyer le code mort (gros blocs commentés dans `page.js` et `Navbar.jsx`) et remplacer le README par défaut de create-next-app.
-- [ ] `next lint` est déprécié : migrer vers la CLI ESLint.
+- [x] Code mort retiré (`page.js`, `Navbar.jsx` : 450 lignes commentées) et README réécrit (2026-12-05, vague 3).
+- [x] `npm run lint` passe par la CLI ESLint (`eslint .`, dossiers de build ignorés) ; script `export` obsolète retiré. Lint propre, 18 tests sur 18 (2026-12-05).
 - [ ] Une alerte reste ouverte : `postcss` embarqué dans Next (outil de build, sans effet à l'exécution). Le correctif exige Next 16 (version majeure) et sera à planifier, avec tests.
 
 ### Réservé au propriétaire (une ligne chacun)
 - [ ] **Décision :** quel dépôt doit servir `takatak.ca` (ce dépôt, `takatak-v1`, ou un autre) ? Tant que ce n'est pas tranché, ce dépôt n'est pas « en ligne » sur le domaine principal.
 - [ ] **Paiement :** la revue de code automatique de Claude sur la PR #1 a été sautée, faute de crédits d'utilisation dans l'organisation (claude.ai › réglages admin › usage).
 - [ ] **Paiement :** passer le backend Render en offre payante si les temps de réveil (30–60 s) sont inacceptables pour la connexion client.
-- [ ] **Fusion :** approuver la PR #1, ou autoriser explicitement l'agent à la fusionner. Le contrôle de permissions de la session a refusé la fusion faite par l'agent.
+- [x] **Fusion :** PR #1 fusionnée.
 
 ## 4. Blocages
 
