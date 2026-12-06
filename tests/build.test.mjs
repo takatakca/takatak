@@ -36,7 +36,8 @@ test('pages carry the GROUPE TAKATAK brand', () => {
 
 test('email login submits through the form with native email validation', () => {
   const html = readFileSync('out/login/index.html', 'utf8');
-  const form = html.match(/<form\b[^>]*>([\s\S]*?)<\/form>/)?.[1];
+  const forms = Array.from(html.matchAll(/<form\b[^>]*>([\s\S]*?)<\/form>/g), (match) => match[1]);
+  const form = forms.find((body) => body.includes('type="email"'));
   assert.ok(form, 'missing login form');
   assert.match(form, /<input\b(?=[^>]*type="email")(?=[^>]*\brequired\b)[^>]*>/);
   assert.match(form, /<button\b[^>]*type="submit"/);
