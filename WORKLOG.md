@@ -3,6 +3,7 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
+- 2026-12-05 | Taktak | main → — | audit terminé, #5 bloquée / #7 décision propriétaire | État relu : PR ouvertes 0; main `00727df`; Vercel statique 15/15 HTTP 200 et CI 22/22 selon journal Drive; parcours authentifié non prouvé, backend Render échoue sur `querySrv ENOTFOUND` (MongoDB) | propriétaire : décider du rôle de l’ancien dépôt (#7); rétablir le backend selon l’architecture autorisée puis valider une vraie connexion (#5)
 - 2026-12-05 | Codex | codex/login-timeout → PR #6 | PR #6 | Demande de code limitée à 65 secondes, erreur persistante et bouton de reprise | recette en production dans le journal Drive, authentification suivie dans #5
 - 2026-12-05 | Codex | codex/postcss-build → PR #4 | done | PostCSS de Next aligné sur le lockfile du site et vérifié à la construction | suivre le déploiement et sa recette dans le journal Drive
 - 2026-12-05 | Codex | codex/verification-production → PR #3 | done | Formulaire courriel corrigé, lint et tests obligatoires sur Vercel, révision Git intégrée au HTML | production 474dad4 vérifiée, voir les résultats dans le [journal Drive](https://docs.google.com/document/d/128tEsb1_73UhDhhNfW4HvcG18fXWir_9pO7nFC0eGDs/edit)
