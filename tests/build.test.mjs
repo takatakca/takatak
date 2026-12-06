@@ -15,7 +15,7 @@ test('Next.js is at or above the patched 15.5.29', () => {
 
 const routes = [
   '', 'login', 'signup', 'otp', 'dashboard', 'hosting', 'domain', 'checkout',
-  'invoices', 'privacymanager', 'university', 'university/course-a',
+  'invoices', 'privacymanager', 'privacy&policy', 'university', 'university/course-a',
   'university/course-b', 'university/course-c',
 ];
 
