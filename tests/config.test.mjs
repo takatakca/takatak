@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { createRequire } from 'node:module';
 
 const files = (dir) => readdirSync(dir).flatMap((name) => {
   const path = join(dir, name);
@@ -25,4 +26,10 @@ test('exported pages use the configured backend', () => {
   const chunks = files('out/_next/static/chunks').filter((f) => f.endsWith('.js'));
   assert.ok(chunks.some((f) => readFileSync(f, 'utf8').includes(apiUrl)),
     'configured API URL missing from the client bundle');
+});
+
+test('Next resolves the same PostCSS installation as the site', () => {
+  const require = createRequire(import.meta.url);
+  const fromNext = createRequire(require.resolve('next/package.json'));
+  assert.equal(fromNext.resolve('postcss/package.json'), require.resolve('postcss/package.json'));
 });

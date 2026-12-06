@@ -6,6 +6,14 @@
 **Mise à jour :** 2026-12-02, vague 2 (skills TAKATAK, PR, adresse API, marque) ; 2026-12-05, vague 3 (nettoyage, ESLint, état en direct).
 **Méthode :** sondes HTTP en direct, journaux de build Vercel, build et lint locaux, tests navigateur (Chromium) sur l'export statique.
 
+## Recette du 5 décembre, après la PR nº 3
+
+Sur l’alias public `takatak-delta.vercel.app`, la révision `474dad47929ecb6570e8d4712914341b9df10ca8` a été lue dans le HTML. Le navigateur a suivi le lien d’hébergement vers la caisse, la redirection vers la connexion et le lien d’inscription. La validation native a refusé un courriel invalide soumis au clavier. [PR nº 3](https://github.com/takatakca/takatak/pull/3) · [preuve de déploiement](https://vercel.com/takatakcas-projects/takatak/6kee42QSUAmdDUTzFJ4M7Q1N3UAa).
+
+Le parcours authentifié dépend du service Render du dépôt `takatakca/takatakbackend`. Les deux lectures de sa racine ont expiré. Render a déclaré ses trois derniers déploiements en échec, dont `dep-dcaarp3bc2fs73ebad30`. La connexion par code, le tableau de bord et l’achat restent à prouver. [Journal de vérification](https://docs.google.com/document/d/128tEsb1_73UhDhhNfW4HvcG18fXWir_9pO7nFC0eGDs/edit).
+
+— Codex
+
 ## 1. État vivant (vérifié le 2026-12-02)
 
 | Élément | Constat |
@@ -36,7 +44,7 @@
 - [ ] Version française du site (`BRAND.md` : bilingue EN / FR canadien). Le site n'est qu'en anglais.
 - [x] Code mort retiré (`page.js`, `Navbar.jsx` : 450 lignes commentées) et README réécrit (2026-12-05, vague 3).
 - [x] `npm run lint` passe par la CLI ESLint (`eslint .`, dossiers de build ignorés) ; script `export` obsolète retiré. Lint propre, 18 tests sur 18 (2026-12-05).
-- [ ] Une alerte reste ouverte : `postcss` embarqué dans Next (outil de build, sans effet à l'exécution). Le correctif exige Next 16 (version majeure) et sera à planifier, avec tests.
+- [x] PostCSS de Next aligné sur la dépendance directe du site (8.5.34 dans le lockfile). Le test de résolution dans la [PR nº 4](https://github.com/takatakca/takatak/pull/4) conditionne la publication.
 
 ### Réservé au propriétaire (une ligne chacun)
 - [ ] **Décision :** quel dépôt doit servir `takatak.ca` (ce dépôt, `takatak-v1`, ou un autre) ? Tant que ce n'est pas tranché, ce dépôt n'est pas « en ligne » sur le domaine principal.
