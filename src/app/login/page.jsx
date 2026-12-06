@@ -10,6 +10,7 @@ import { AppContext } from '../context/AppContext';
 export default function Login() {
   const router = useRouter();
   const { login, loading } = useContext(AppContext);
+  const [error, setError] = useState('');
   const [loguser, setLoguser] = useState({ 
     phone: "",
     email:""
@@ -17,6 +18,7 @@ export default function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
     try {
       await login(loguser);
       toast.success("Check your email for your code.", { position: "top-center" });
@@ -27,13 +29,12 @@ export default function Login() {
 
       router.push('/otp');
     } catch (err) {
-      const errorMessage =
-        err?.response?.data?.error ||
-        err?.response?.data?.message ||
-        (err?.message === 'Network Error'
-          ? 'Network error. Please check your internet connection.'
-          : 'An unexpected error occurred');
-      toast.error(errorMessage, { position: "top-center" });
+      if (err.code === 'ECONNABORTED' || err.code === 'ETIMEDOUT' || !err.response || err.response.status >= 500) {
+        setError('The sign-in service is temporarily unavailable. Please try again.');
+      } else {
+        const message = err.response.data?.error || err.response.data?.message;
+        setError(typeof message === 'string' ? message : 'Unable to request a code. Please check your email address.');
+      }
     }
   };
 
@@ -73,6 +74,7 @@ export default function Login() {
               }`}>
               {loading ? "Sending code..." : "Login"}
             </button>
+            {error && <p role="alert" className="text-center text-sm text-red-700">{error}</p>}
 
             <div className='flex items-center justify-center gap-[10px]'>
               <hr className='w-[5vw]'/>
