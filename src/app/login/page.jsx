@@ -2,8 +2,6 @@
 import React, { useContext, useState } from 'react';
 import Link from 'next/link';
 import styles from "./page.module.css";
-import 'react-phone-input-2/lib/style.css'; 
-import PhoneInput from 'react-phone-input-2';
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from 'next/navigation';
@@ -12,7 +10,6 @@ import { AppContext } from '../context/AppContext';
 export default function Login() {
   const router = useRouter();
   const { login, loading } = useContext(AppContext);
-  const [load, setLoad] = useState(false);
   const [loguser, setLoguser] = useState({ 
     phone: "",
     email:""
@@ -20,15 +17,9 @@ export default function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    // if (!loguser.phone) {
-    //   toast.error("Phone number is required", { position: "top-center" });
-    //   return;
-    // }
-
-    setLoad(true);
     try {
       await login(loguser);
-      toast.success("Otp sent to your number!", { position: "top-center" });
+      toast.success("Check your email for your code.", { position: "top-center" });
 
       // Save separately
       sessionStorage.setItem("verifyPhone", loguser.phone || "");
@@ -43,8 +34,6 @@ export default function Login() {
           ? 'Network error. Please check your internet connection.'
           : 'An unexpected error occurred');
       toast.error(errorMessage, { position: "top-center" });
-    } finally {
-      setLoad(false);
     }
   };
 
@@ -53,11 +42,9 @@ export default function Login() {
       <ToastContainer />
       <div className={`bg-white rounded-[10px] ${styles.log}`}>
         <div className={`flex items-center justify-between ${styles.spc}`}>
-          <Link href='/otp'>
-            <h2 className="text-black lg:text-[30px] text-[20px] font-semibold">
-              Already have an Account?
-            </h2>
-          </Link>
+          <h2 className="text-black lg:text-[30px] text-[20px] font-semibold">
+            Log in to your account
+          </h2>
           <img
             src="/img/signup.svg"
             alt="People illustration"
@@ -65,40 +52,21 @@ export default function Login() {
           />
         </div>
 
-        <div className='flex flex-col gap-[40px] items-center'>
-          <form action="">
-            {/* Email Input */}
-            <input
-              className={`border border-black outline-0 px-3 py-2 rounded w-full text-black text-[20px] ${styles.emal}`}
-              value={loguser.email}
-              onChange={(e) => setLoguser({ ...loguser, email: e.target.value })}
-              type="email"
-              placeholder="Enter your email"
-              required
-            />
-
-          </form>
-
-          {/* Phone Input */}
-          {/* <PhoneInput
-            value={loguser.phone}
-            onChange={(value) => setLoguser({ ...loguser, phone: value })}
-            country={'us'}
-            enableSearch
-            enableAreaCodes
-            inputClass={styles.inpclass}
-            buttonClass={styles.flagDropdown}
-            containerClass={styles.phncountr}
-            inputProps={{
-              name: 'phone',
-              required: true,
-              autoFocus: false,
-            }}
-          /> */}
+        <form className="flex flex-col gap-[40px] items-center" onSubmit={handleSubmit}>
+          <input
+            className={`border border-black outline-0 px-3 py-2 rounded w-full text-black text-[20px] ${styles.emal}`}
+            value={loguser.email}
+            onChange={(e) => setLoguser({ ...loguser, email: e.target.value })}
+            aria-label="Email address"
+            autoComplete="email"
+            type="email"
+            placeholder="Enter your email"
+            required
+          />
 
           <div className='flex flex-col gap-[30px]'>
             <button
-              onClick={handleSubmit}
+              type="submit"
               disabled={loading}
               className={`w-full text-white font-semibold rounded-full transition ${styles.btn} ${
                 loading ? 'bg-blue-500 animate-pulse' : 'bg-[#01A2D9] hover:bg-[#1d4ed8]'
@@ -114,7 +82,7 @@ export default function Login() {
               <hr className='w-[5vw]'/>
             </div>
           </div>
-        </div>
+        </form>
       </div>
     </main>
   );

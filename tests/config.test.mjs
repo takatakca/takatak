@@ -20,8 +20,9 @@ test('backend host appears only as the API_URL default', () => {
   ]);
 });
 
-test('exported pages call the backend through the default host', () => {
+test('exported pages use the configured backend', () => {
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'https://takatak.onrender.com';
   const chunks = files('out/_next/static/chunks').filter((f) => f.endsWith('.js'));
-  assert.ok(chunks.some((f) => readFileSync(f, 'utf8').includes('https://takatak.onrender.com')),
-    'default API URL not found in the client bundle');
+  assert.ok(chunks.some((f) => readFileSync(f, 'utf8').includes(apiUrl)),
+    'configured API URL missing from the client bundle');
 });
