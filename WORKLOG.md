@@ -3,6 +3,7 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
+- 2026-12-05 | Codex | codex/login-timeout | active | Borner l’attente de la demande de code après la panne observée en production | vérifier le retour du bouton et du message
 - 2026-12-05 | Codex | codex/postcss-build → PR #4 | PR #4 | PostCSS de Next aligné sur le lockfile du site et vérifié à la construction | suivre le déploiement et sa recette dans le journal Drive
 - 2026-12-05 | Codex | codex/verification-production → PR #3 | done | Formulaire courriel corrigé, lint et tests obligatoires sur Vercel, révision Git intégrée au HTML | production 474dad4 vérifiée, voir les résultats dans le [journal Drive](https://docs.google.com/document/d/128tEsb1_73UhDhhNfW4HvcG18fXWir_9pO7nFC0eGDs/edit)
 - 2026-12-05 | Claude (fil « Tableaux de bord TAKATAK premium sur tous les écrans ») | claude/project-thread-ecjhx0 → PR à venir | active : CI | Vague 3 de FINALISATION.md : code mort retiré, README, lint par la CLI ESLint, état en direct (takatak.ca = takatak-v1 @ 18d11b1) | fusion, puis décision du propriétaire sur la version française ou le retrait de ce site
