@@ -33,3 +33,18 @@ test('pages carry the GROUPE TAKATAK brand', () => {
   assert.match(html, /<title>GROUPE TAKATAK — Digital Solutions\. Real Results\.<\/title>/);
   assert.doesNotMatch(html, /TACHYTECH/i);
 });
+
+test('email login submits through the form with native email validation', () => {
+  const html = readFileSync('out/login/index.html', 'utf8');
+  const form = html.match(/<form\b[^>]*>([\s\S]*?)<\/form>/)?.[1];
+  assert.ok(form, 'missing login form');
+  assert.match(form, /<input\b(?=[^>]*type="email")(?=[^>]*\brequired\b)[^>]*>/);
+  assert.match(form, /<button\b[^>]*type="submit"/);
+});
+
+test('Vercel exports identify the source revision in the page', {
+  skip: !process.env.VERCEL_GIT_COMMIT_SHA,
+}, () => {
+  const html = readFileSync('out/index.html', 'utf8');
+  assert.ok(html.includes(process.env.VERCEL_GIT_COMMIT_SHA));
+});
