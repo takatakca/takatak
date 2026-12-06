@@ -80,7 +80,8 @@ const [summary, setSummary] = useState({
     const login = async (loginData) => {
     setLoading(true);
     try {
-      const res = await axios.post(`${API_URL}/auth/login`, loginData);
+      // Allow time for a cold start, then release the form so the customer can retry.
+      const res = await axios.post(`${API_URL}/auth/login`, loginData, { timeout: 65_000 });
       if (res.data.user) 
         setUser(res.data.user);
       return res.data;

@@ -325,7 +325,7 @@ export default function Hero() {
           
           {/* Card 1 - Basic Domain */}
           <div className={`bg-[#021198] rounded-xl shadow-lg overflow-hidden w-full lg:w-[23vw]`}>
-            <div className={`h-36 w-full bg-[url('/img/nohidden.webp')] bg-cover bg-center`} />
+            <div className={`h-36 w-full bg-[url('/img/Nohidden.webp')] bg-cover bg-center`} />
             <div className={`flex flex-col gap-[20px] ${styles.domin}`}>
               <div className="flex items-center gap-[20px]">
               <span className={`text-xs uppercase bg-[#9a97b864] border border-[#c5c3e4ae] text-white  rounded-[15px] ${styles.sta}`}>
