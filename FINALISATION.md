@@ -14,6 +14,19 @@ Le parcours authentifié dépend du service Render du dépôt `takatakca/takatak
 
 — Codex
 
+## État vivant revérifié le 2026-12-07, 14 h 15 HNE (Taktak)
+
+| Élément | Constat | Preuve |
+| --- | --- | --- |
+| `main` de ce dépôt | `46f84262dd12e50ceab5e6d80317a57a0a763421`, inchangé depuis le 2026-12-06 | API GitHub |
+| Déploiement Production | 8336434331 sur `46f84262`, état « success » | API GitHub (deployments) |
+| Ancien site `takatak-delta.vercel.app` | Redirige vers takatak.ca : 7 adresses sur 7 contrôlées à chaque heure depuis 08 h 30 UTC (HTTP final 200) ; `/signup/` → `/register`, `/invoices/` → `/login?next=…`, `/privacy&policy/` → `/privacy` | Lectures Firecrawl sans cache |
+| `takatak.ca` | Servi par `takatak-v1` @ `75a033bd` ; GUARDIAN 47890737628 (18 h 27 UTC) : 11 sur 11, 0 échec. Une panne de base de données a eu lieu entre 13 h 50 et 15 h 18 UTC, puis le service s'est rétabli sans intervention d'agent (détail dans TAKATAK-Intelligence-OS, issue nº 2) | `X-TAKATAK-Release`, `/api/health/ready` |
+| Backend Render `takatak.onrender.com` (#5) | Toujours indisponible : deux lectures à 14 h 15 HNE restent sur l'écran de réveil, HTTP 503 « Application loading » | Lectures Firecrawl sans cache |
+| PR ouvertes | 0 | API GitHub |
+| Issues ouvertes | #7 et #5 (décisions du propriétaire) | API GitHub |
+| Tâches faisables par un agent | Aucune restante : tout est coché ou sans objet (version française, tant que la redirection est active) | Section 3 ci-dessous |
+
 ## État vivant revérifié le 2026-12-06 (Taktak)
 
 | Élément | Constat | Preuve |
@@ -72,7 +85,8 @@ Le parcours authentifié dépend du service Render du dépôt `takatakca/takatak
 ## 4. Blocages
 
 - **Fusion de la PR #1 refusée** à l'agent par le contrôle de permissions de la session (2026-12-02). Rien n'a été contourné. La production reste sur l'ancien build tant que la PR n'est pas fusionnée.
-- **Courriel de coordination :** la consigne de ce dépôt est « SMTP seulement », alors que le skill `envoi_courriel_taktak` décrit un envoi par l'API Gmail (`hatch_gws_cli`, absent de cette session). Aucun courriel n'a été envoyé ; la consigne est à trancher par Taktak.
+- **Courriel de coordination (2026-12-07, Taktak) :** la demande du 2026-12-07 à 14 h 14 exige « SMTP seulement, pas Gmail ». Cette session n'a aucun accès SMTP : aucun courriel de fin n'a été envoyé pour cette passe. Les notes de fin restent dans ce dépôt, dans WORKLOG.md et dans l'issue nº 2 de TAKATAK-Intelligence-OS.
+- **Courriel de coordination (historique) :** la consigne de ce dépôt est « SMTP seulement », alors que le skill `envoi_courriel_taktak` décrit un envoi par l'API Gmail (`hatch_gws_cli`, absent de cette session). Aucun courriel n'a été envoyé ; la consigne est à trancher par Taktak.
 
 - Le domaine principal ne pointe pas vers ce dépôt. C'est une décision du propriétaire (voir ci-dessus).
 - Le courriel (OTP, `resend-code`) est envoyé par le backend, pas par ce dépôt. L'exigence « SMTP seulement, jamais Resend » est donc à vérifier dans le dépôt du backend.
