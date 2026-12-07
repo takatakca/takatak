@@ -52,8 +52,8 @@ Le parcours authentifié dépend du service Render du dépôt `takatakca/takatak
 
 ### Faisable par un agent (sans le propriétaire)
 - [x] PR #1 fusionnée dans `main` (`5d7a650`). Vérifié le 2026-12-05 : `takatak.ca` reste servi par `takatak-v1` (contrôle GitHub « guardian » : révision `18d11b1`, base de données et Supabase OK, certificats valides).
-- [ ] Version française du site (`BRAND.md` : bilingue EN / FR canadien). Le site n'est qu'en anglais. **Conditionnelle à l'issue #7** : inutile si l'ancien site est retiré ou redirigé, donc en attente de la décision du propriétaire (2026-12-06, Taktak).
-- [x] Redirection préparée en [PR #8](https://github.com/takatakca/takatak/pull/8) (brouillon, 307, test 33/33, build Vercel OK), **non fusionnée** : fusion réservée à Matt. Recette en prévisualisation **bloquée** : la prévisualisation est protégée par l'authentification Vercel et l'accès d'équipe des agents n'est pas autorisé (2026-12-06, Taktak).
+- [ ] Version française du site. **Sans objet tant que la redirection est active** : toutes les pages mènent à takatak.ca, déjà bilingue. À reprendre seulement si Matt revient sur la redirection (#7) (2026-12-06, Taktak).
+- [x] **Redirection en production** : [PR #8](https://github.com/takatakca/takatak/pull/8) fusionnée par le compte `takatakca` (`865c78fc`, 2026-12-06 19 h 42 HNE). Recette du 2026-12-06 vers 20 h 50 : 16 adresses sur 16 aboutissent à la bonne page de takatak.ca (HTTP final 200). Le code 307 intermédiaire n'est pas observé directement. Détail : [docs/REDIRECT_MAP.md](docs/REDIRECT_MAP.md) (Taktak).
 - [x] Plan de bascule par redirection (étapes, preuves, retour arrière), documentation seulement : [docs/SWITCHOVER_PLAN.md](docs/SWITCHOVER_PLAN.md) (2026-12-06, Taktak).
 - [x] Comparaison d'architecture pour #5 (PostgreSQL sur Coolify ou TAKATAK AUTH ; MongoDB exclu), sans décision : [docs/BACKEND_ARCHITECTURE_OPTIONS.md](docs/BACKEND_ARCHITECTURE_OPTIONS.md) (2026-12-06, Taktak).
 - [x] Table de correspondance des anciennes routes préparée pour l'option « redirection » de #7, sans rien configurer : [docs/REDIRECT_MAP.md](docs/REDIRECT_MAP.md) (2026-12-06, Taktak).

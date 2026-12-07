@@ -32,3 +32,29 @@ Préparé le 2026-12-06 par **Taktak**. Ce document sert seulement si le propri�
 3. Mettre à jour FINALISATION.md avec les preuves, puis fermer #7.
 
 — Taktak
+
+## Recette en production — 2026-12-06, vers 20 h 50 HNE (Taktak)
+
+La PR #8 a été fusionnée par le compte `takatakca` (`865c78fc`, 19 h 42 HNE) ; déploiement GitHub « Production » 8335471977 en succès. Chaque ancienne adresse a été lue sans cache. **Destination finale vérifiée** pour chacune ; le code intermédiaire (307 attendu, `permanent: false` dans `vercel.json`) n'est pas visible avec l'outil utilisé, qui suit les redirections.
+
+| Ancienne adresse (takatak-delta.vercel.app) | Destination finale observée | HTTP final | Conforme |
+| --- | --- | --- | --- |
+| `/` | `https://takatak.ca/` | 200 | oui |
+| `/hosting/` et `/hosting` | `https://takatak.ca/hosting` | 200 | oui |
+| `/domain/` | `https://takatak.ca/domain` | 200 | oui |
+| `/checkout/` | `https://takatak.ca/checkout` | 200 | oui |
+| `/login/` | `https://takatak.ca/login` | 200 | oui |
+| `/signup/` | `https://takatak.ca/register` | 200 | oui ; takatak.ca redirige lui-même `/signup` vers `/register` |
+| `/otp/` | `https://takatak.ca/login` | 200 | oui |
+| `/dashboard/` | `https://takatak.ca/login?next=%2Fdashboard` | 200 | oui (connexion exigée) |
+| `/invoices/` | `https://takatak.ca/login?next=%2Fdashboard%2Finvoices` | 200 | oui (connexion exigée) |
+| `/privacy&policy/` et `/privacy%26policy/` | `https://takatak.ca/privacy` | 200 | oui |
+| `/privacymanager/` | `https://takatak.ca/privacy-manager` | 200 | oui |
+| `/university` et `/university/course-b/` | `https://takatak.ca/` | 200 | oui (choix provisoire) |
+| adresse inconnue (`/route-inexistante-test/`) | `https://takatak.ca/` | 200 | oui (règle générale) |
+
+Constat annexe : takatak.ca retire la barre finale (`/hosting/` devient `/hosting`). Comme la redirection reste temporaire (307), on peut revenir en arrière instantanément.
+
+Reste à faire, dans l'ordre :
+1. Matt confirme la décision #7 et les trois choix provisoires (`/university`, `/signup`, passage de 307 à 308).
+2. Le code 307 est vérifié avec un client qui ne suit pas les redirections, avant toute PR de passage en 308.
