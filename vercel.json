@@ -1,3 +1,75 @@
 {
-  "buildCommand": "npm run lint && npm test"
+  "buildCommand": "npm run lint && npm test",
+  "redirects": [
+    {
+      "source": "/hosting(/?)",
+      "destination": "https://takatak.ca/hosting/",
+      "permanent": false
+    },
+    {
+      "source": "/domain(/?)",
+      "destination": "https://takatak.ca/domain/",
+      "permanent": false
+    },
+    {
+      "source": "/checkout(/?)",
+      "destination": "https://takatak.ca/checkout/",
+      "permanent": false
+    },
+    {
+      "source": "/login(/?)",
+      "destination": "https://takatak.ca/login/",
+      "permanent": false
+    },
+    {
+      "source": "/signup(/?)",
+      "destination": "https://takatak.ca/signup/",
+      "permanent": false
+    },
+    {
+      "source": "/otp(/?)",
+      "destination": "https://takatak.ca/login/",
+      "permanent": false
+    },
+    {
+      "source": "/dashboard(/?)",
+      "destination": "https://takatak.ca/dashboard/",
+      "permanent": false
+    },
+    {
+      "source": "/invoices(/?)",
+      "destination": "https://takatak.ca/dashboard/invoices/",
+      "permanent": false
+    },
+    {
+      "source": "/privacy&policy(/?)",
+      "destination": "https://takatak.ca/privacy/",
+      "permanent": false
+    },
+    {
+      "source": "/privacy%26policy(/?)",
+      "destination": "https://takatak.ca/privacy/",
+      "permanent": false
+    },
+    {
+      "source": "/privacymanager(/?)",
+      "destination": "https://takatak.ca/privacy-manager/",
+      "permanent": false
+    },
+    {
+      "source": "/university/:path*",
+      "destination": "https://takatak.ca/",
+      "permanent": false
+    },
+    {
+      "source": "/university(/?)",
+      "destination": "https://takatak.ca/",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "destination": "https://takatak.ca/",
+      "permanent": false
+    }
+  ]
 }
