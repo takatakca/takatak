@@ -53,6 +53,7 @@ Le parcours authentifié dépend du service Render du dépôt `takatakca/takatak
 ### Faisable par un agent (sans le propriétaire)
 - [x] PR #1 fusionnée dans `main` (`5d7a650`). Vérifié le 2026-12-05 : `takatak.ca` reste servi par `takatak-v1` (contrôle GitHub « guardian » : révision `18d11b1`, base de données et Supabase OK, certificats valides).
 - [ ] Version française du site (`BRAND.md` : bilingue EN / FR canadien). Le site n'est qu'en anglais. **Conditionnelle à l'issue #7** : inutile si l'ancien site est retiré ou redirigé, donc en attente de la décision du propriétaire (2026-12-06, Taktak).
+- [x] Redirection préparée en [PR #8](https://github.com/takatakca/takatak/pull/8) (brouillon, 307, test 33/33, build Vercel OK), **non fusionnée** : fusion réservée à Matt. Recette en prévisualisation **bloquée** : la prévisualisation est protégée par l'authentification Vercel et l'accès d'équipe des agents n'est pas autorisé (2026-12-06, Taktak).
 - [x] Plan de bascule par redirection (étapes, preuves, retour arrière), documentation seulement : [docs/SWITCHOVER_PLAN.md](docs/SWITCHOVER_PLAN.md) (2026-12-06, Taktak).
 - [x] Comparaison d'architecture pour #5 (PostgreSQL sur Coolify ou TAKATAK AUTH ; MongoDB exclu), sans décision : [docs/BACKEND_ARCHITECTURE_OPTIONS.md](docs/BACKEND_ARCHITECTURE_OPTIONS.md) (2026-12-06, Taktak).
 - [x] Table de correspondance des anciennes routes préparée pour l'option « redirection » de #7, sans rien configurer : [docs/REDIRECT_MAP.md](docs/REDIRECT_MAP.md) (2026-12-06, Taktak).
@@ -62,7 +63,7 @@ Le parcours authentifié dépend du service Render du dépôt `takatakca/takatak
 
 ### Réservé au propriétaire (une ligne chacun)
 - [ ] **Backend (#5) :** l'hôte Render sert encore l'ancien code MongoDB, en échec (`querySrv ENOTFOUND`). Le code de `takatakbackend` sur `main` est déjà PostgreSQL seul mais n'est pas déployé. Choix à faire entre l'option 1 (bascule sur Coolify) et l'option 2 (TAKATAK AUTH) : voir docs/BACKEND_ARCHITECTURE_OPTIONS.md.
-- [ ] **Accès Vercel :** autoriser l'équipe `takatakcas-projects` pour les sessions d'agents si l'on veut lire les déploiements autrement que par GitHub.
+- [ ] **Accès Vercel :** autoriser l'équipe `takatakcas-projects` pour les sessions d'agents (ou ouvrir la prévisualisation de la PR #8). Requis pour la recette des redirections en prévisualisation.
 - [ ] **Décision :** quel dépôt doit servir `takatak.ca` (ce dépôt, `takatak-v1`, ou un autre) ? Tant que ce n'est pas tranché, ce dépôt n'est pas « en ligne » sur le domaine principal.
 - [ ] **Paiement :** la revue de code automatique de Claude sur la PR #1 a été sautée, faute de crédits d'utilisation dans l'organisation (claude.ai › réglages admin › usage).
 - [ ] **Paiement :** passer le backend Render en offre payante si les temps de réveil (30–60 s) sont inacceptables pour la connexion client.
