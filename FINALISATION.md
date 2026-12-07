@@ -14,6 +14,14 @@ Le parcours authentifié dépend du service Render du dépôt `takatakca/takatak
 
 — Codex
 
+## Mise à jour du 2026-12-07, 16 h 15 HNE (Taktak)
+
+- `main` de ce dépôt : `51b9c44091da960f150ca72cbb1fbee5c848125a` (commit de documentation de 14 h 15). Déploiement Production 8358195046 « success ». Après ce déploiement, les redirections ont été revérifiées en direct ; elles le sont aussi à chaque heure (7 sur 7, HTTP final 200). 0 PR ouverte.
+- `takatak.ca` sert maintenant `takatak-v1` @ `5d564554` (fusion de la PR v1 nº 537 à 19 h 40 UTC). GUARDIAN 47913905009 à 20 h 39 UTC : 11 contrôles sur 11, 0 échec.
+- Tableau commun des agents (`takatakca/foodhubca#105`, cité par `takatak-v1/AGENTS.md`) : **fermé**, dernière activité le 2026-10-30. Aucune note n'y est déposée. La coordination passe par l'issue nº 2 de TAKATAK-Intelligence-OS et par ce fichier.
+- Note signée déposée dans Drive (dossier `docs`, à côté du journal de vérification du 5 décembre) ; elle remplace la copie « Liste de finalisation 2026-12-02 ».
+- Toujours aucune tâche faisable par un agent sans le propriétaire.
+
 ## État vivant revérifié le 2026-12-07, 14 h 15 HNE (Taktak)
 
 | Élément | Constat | Preuve |
