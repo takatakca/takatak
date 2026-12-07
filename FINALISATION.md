@@ -18,8 +18,8 @@ Le parcours authentifié dépend du service Render du dépôt `takatakca/takatak
 
 | Élément | Constat | Preuve |
 | --- | --- | --- |
-| `main` de ce dépôt | `f1ed56628595df6e72f8112de70c9fb93058e6b4` (2026-12-06 12:08 UTC) | API GitHub |
-| `takatak-delta.vercel.app` | Sert `f1ed5662` = `main` ; HTTP 200 ; anglais seulement (`lang="en"`) | HTML lu sans cache vers 19 h HNE ; déploiement GitHub « Production » 8325665723 en succès |
+| `main` de ce dépôt | `44506bbeaa4d80d1b2c4282391317755ebdf3853` au relevé de 19 h 05 HNE | API GitHub |
+| `takatak-delta.vercel.app` | Sert `44506bbe` = `main` au relevé de 19 h 05 HNE ; HTTP 200 ; anglais seulement (`lang="en"`) | HTML lu sans cache ; déploiement GitHub « Production » 8334815064 en succès |
 | `takatak.ca` | Servi par `takatak-v1` @ `3af9ba0d`, pas par ce dépôt | `X-TAKATAK-Release`, contrôle GUARDIAN 47715129661 (23 h 15 UTC), 0 échec |
 | PR ouvertes | 0 | API GitHub |
 | Issues ouvertes | #7 (rôle de l'ancien site, décision du propriétaire), #5 (connexion par code ; backend Render en échec, `querySrv ENOTFOUND`, base MongoDB) | API GitHub, journal du 5 déc. |
@@ -53,13 +53,15 @@ Le parcours authentifié dépend du service Render du dépôt `takatakca/takatak
 ### Faisable par un agent (sans le propriétaire)
 - [x] PR #1 fusionnée dans `main` (`5d7a650`). Vérifié le 2026-12-05 : `takatak.ca` reste servi par `takatak-v1` (contrôle GitHub « guardian » : révision `18d11b1`, base de données et Supabase OK, certificats valides).
 - [ ] Version française du site (`BRAND.md` : bilingue EN / FR canadien). Le site n'est qu'en anglais. **Conditionnelle à l'issue #7** : inutile si l'ancien site est retiré ou redirigé, donc en attente de la décision du propriétaire (2026-12-06, Taktak).
+- [x] Plan de bascule par redirection (étapes, preuves, retour arrière), documentation seulement : [docs/SWITCHOVER_PLAN.md](docs/SWITCHOVER_PLAN.md) (2026-12-06, Taktak).
+- [x] Comparaison d'architecture pour #5 (PostgreSQL sur Coolify ou TAKATAK AUTH ; MongoDB exclu), sans décision : [docs/BACKEND_ARCHITECTURE_OPTIONS.md](docs/BACKEND_ARCHITECTURE_OPTIONS.md) (2026-12-06, Taktak).
 - [x] Table de correspondance des anciennes routes préparée pour l'option « redirection » de #7, sans rien configurer : [docs/REDIRECT_MAP.md](docs/REDIRECT_MAP.md) (2026-12-06, Taktak).
 - [x] Code mort retiré (`page.js`, `Navbar.jsx` : 450 lignes commentées) et README réécrit (2026-12-05, vague 3).
 - [x] `npm run lint` passe par la CLI ESLint (`eslint .`, dossiers de build ignorés) ; script `export` obsolète retiré. Lint propre, 18 tests sur 18 (2026-12-05).
 - [x] PostCSS de Next aligné sur la dépendance directe du site (8.5.34 dans le lockfile). Le test de résolution dans la [PR nº 4](https://github.com/takatakca/takatak/pull/4) conditionne la publication.
 
 ### Réservé au propriétaire (une ligne chacun)
-- [ ] **Backend (#5) :** le backend Render dépend de MongoDB (`querySrv ENOTFOUND`). La règle de la flotte interdit MongoDB : seul PostgreSQL sur Coolify est permis. Le rétablir exige donc une décision d'architecture (migration vers PostgreSQL ou abandon au profit de TAKATAK AUTH sur takatak-v1).
+- [ ] **Backend (#5) :** l'hôte Render sert encore l'ancien code MongoDB, en échec (`querySrv ENOTFOUND`). Le code de `takatakbackend` sur `main` est déjà PostgreSQL seul mais n'est pas déployé. Choix à faire entre l'option 1 (bascule sur Coolify) et l'option 2 (TAKATAK AUTH) : voir docs/BACKEND_ARCHITECTURE_OPTIONS.md.
 - [ ] **Accès Vercel :** autoriser l'équipe `takatakcas-projects` pour les sessions d'agents si l'on veut lire les déploiements autrement que par GitHub.
 - [ ] **Décision :** quel dépôt doit servir `takatak.ca` (ce dépôt, `takatak-v1`, ou un autre) ? Tant que ce n'est pas tranché, ce dépôt n'est pas « en ligne » sur le domaine principal.
 - [ ] **Paiement :** la revue de code automatique de Claude sur la PR #1 a été sautée, faute de crédits d'utilisation dans l'organisation (claude.ai › réglages admin › usage).
