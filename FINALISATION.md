@@ -14,6 +14,14 @@ Le parcours authentifié dépend du service Render du dépôt `takatakca/takatak
 
 — Codex
 
+## Mise à jour du 2026-12-07, 19 h 55 HNE (Taktak)
+
+- `takatak.ca` sert maintenant `takatak-v1` @ `53fef8c6`, égal à `main` de v1 : PR v1 nº 539 (documentation) et nº 540 (attente Coolify de 30 min) fusionnées par `takatakca` à 22 h 40 UTC. Preuve par en-tête : GUARDIAN 47958004702 à 00 h 55 UTC donne 11 contrôles sur 11, 0 échec ; `/api/health/ready` 200.
+- Entre 22 h 50 et 00 h 29 UTC, la production a servi `2ddfbb9e` (même code applicatif, seul un fichier de workflow différait). Le run Coolify de 53fef8c6 a fini rouge après 30 min, puis Coolify a servi 53fef8c6 sans relance d'agent. Détail : TAKATAK-Intelligence-OS, issue nº 2 et WORKLOG.
+- Ce dépôt : `main` `9a72b2d5` avant ce commit, déploiement Production « success », 0 PR ; redirections 7 sur 7 à chaque heure.
+- Toujours aucune tâche faisable par un agent sans le propriétaire.
+- Courriel de fin : non envoyé, envoi SMTP impossible depuis la session de l'agent.
+
 ## Mise à jour du 2026-12-07, 16 h 15 HNE (Taktak)
 
 - `main` de ce dépôt : `51b9c44091da960f150ca72cbb1fbee5c848125a` (commit de documentation de 14 h 15). Déploiement Production 8358195046 « success ». Après ce déploiement, les redirections ont été revérifiées en direct ; elles le sont aussi à chaque heure (7 sur 7, HTTP final 200). 0 PR ouverte.
