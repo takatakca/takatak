@@ -3,6 +3,7 @@
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
+- 2026-12-10 | ChatGPT | main → — | active | Revue ciblée de takatak.ca : notes relues, tête main et contrôle Vercel vérifiés, page principale consultée ; alias historique non vérifiable depuis ce canal, décisions #5/#7 toujours ouvertes | finir les vérifications indépendantes possibles, puis publier la relève, l’état, la file de tâches et le résultat dans FINALISATION.md
 - 2026-12-09 | ChatGPT | main → — | done (audit partiel) | #5 et #7 ouverts, accès lecture Vercel équipe et projet rétabli, 14 redirections temporaires relues ; aucun test LIVE télécom/SMS ni SMTP effectué | Confirmer architecture et comptes historiques, recette LIVE, analyse concurrentielle ; SMTP non disponible dans cette session
 - 2026-12-07 | Taktak (Claude) | main → — | done | Passe 19 h 55 HNE : registre mis à jour, takatak.ca = v1 53fef8c6 = main v1 (GUARDIAN 47958004702, 11/11) ; ce dépôt main 9a72b2d5 → ce commit, 0 PR ; copie Drive mise à jour ; aucune tâche agent restante ; courriel SMTP impossible | Propriétaire : #7, #5, accès Vercel
 - 2026-12-07 | Taktak (Claude) | main → — | done | Passe 16 h 15 HNE (coordination_taktak) : main 51b9c440 = Production success, redirections 7/7, takatak.ca = v1 5d564554 (GUARDIAN 11/11) ; tableau foodhubca#105 fermé (non utilisé) ; note signée déposée dans Drive ; aucune tâche agent restante ; courriel SMTP impossible | Propriétaire : #7, #5, accès Vercel
