@@ -13,9 +13,9 @@ jobs:
   probe:
     name: Verify old alias redirects from GitHub runner
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - name: Check first-hop 307, Location and final HTTP status
+      - name: Check first-hop 307, Location and final HTTP status in parallel
         shell: bash
         run: |
           set -u
@@ -42,58 +42,63 @@ jobs:
             "/legacy-live-probe-unknown/|https://takatak.ca/"
           )
 
-          failures=0
-          for entry in "${routes[@]}"; do
-            IFS='|' read -r path expected <<< "$entry"
-            url="${base}${path}"
-            headers="$(mktemp)"
+          tmpdir="$(mktemp -d)"
+          pids=()
+          for i in "${!routes[@]}"; do
+            (
+              entry="${routes[$i]}"
+              IFS='|' read -r route expected <<< "$entry"
+              url="${base}${route}"
+              headers="$tmpdir/headers-$i"
+              initial_code=""
+              if initial_code="$(curl --silent --show-error --connect-timeout 4 --max-time 12 --output /dev/null --dump-header "$headers" --write-out '%{http_code}' "$url")"; then
+                rc=0
+              else
+                rc=$?
+              fi
+              if [[ "$rc" -ne 0 ]]; then
+                echo "FAIL first-hop transport: $route curl_exit=$rc"
+                exit 1
+              fi
+              location="$(awk 'tolower($1) == "location:" { sub(/\r$/, ""); $1 = ""; sub(/^[[:space:]]+/, ""); value = $0 } END { print value }' "$headers")"
+              if [[ "$initial_code" != "307" ]]; then
+                echo "FAIL first-hop: $route expected 307 got $initial_code"
+                exit 1
+              fi
+              if [[ "$location" != "$expected" ]]; then
+                echo "FAIL Location: $route expected $expected got $location"
+                exit 1
+              fi
 
-            if initial_code="$(curl --silent --show-error --connect-timeout 5 --max-time 15 --output /dev/null --dump-header "$headers" --write-out '%{http_code}' "$url")"; then
-              initial_rc=0
-            else
-              initial_rc=$?
-            fi
-            if [[ "$initial_rc" -ne 0 ]]; then
-              echo "FAIL first-hop transport: $path curl_exit=$initial_rc"
-              rm -f "$headers"
-              failures=$((failures + 1))
-              continue
-            fi
-            location="$(awk 'tolower($1) == "location:" { sub(/\r$/, ""); $1 = ""; sub(/^[[:space:]]+/, ""); value = $0 } END { print value }' "$headers")"
-            rm -f "$headers"
-
-            if [[ "$initial_code" != "307" ]]; then
-              echo "FAIL first-hop: $path expected HTTP 307, got $initial_code"
-              failures=$((failures + 1))
-              continue
-            fi
-            if [[ "$location" != "$expected" ]]; then
-              echo "FAIL Location: $path expected $expected, got $location"
-              failures=$((failures + 1))
-              continue
-            fi
-
-            if final_result="$(curl --silent --show-error --location --connect-timeout 5 --max-time 15 --max-redirs 5 --output /dev/null --write-out '%{http_code}|%{url_effective}|%{num_redirects}' "$url")"; then
-              final_rc=0
-            else
-              final_rc=$?
-            fi
-            if [[ "$final_rc" -ne 0 ]]; then
-              echo "FAIL final transport: $path curl_exit=$final_rc"
-              failures=$((failures + 1))
-              continue
-            fi
-            IFS='|' read -r final_code final_url redirect_count <<< "$final_result"
-            if [[ "$final_code" != "200" || "$final_url" != https://takatak.ca/* ]]; then
-              echo "FAIL final: $path => HTTP $final_code, URL $final_url, redirects $redirect_count"
-              failures=$((failures + 1))
-              continue
-            fi
-            echo "PASS $path => 307 $location => $final_code $final_url ($redirect_count redirects)"
+              final_result=""
+              if final_result="$(curl --silent --show-error --location --connect-timeout 4 --max-time 12 --max-redirs 5 --output /dev/null --write-out '%{http_code}|%{url_effective}|%{num_redirects}' "$url")"; then
+                final_rc=0
+              else
+                final_rc=$?
+              fi
+              if [[ "$final_rc" -ne 0 ]]; then
+                echo "FAIL final transport: $route curl_exit=$final_rc after 307 to $location"
+                exit 1
+              fi
+              IFS='|' read -r final_code final_url redirects <<< "$final_result"
+              if [[ "$final_code" != "200" || "$final_url" != https://takatak.ca/* ]]; then
+                echo "FAIL final: $route => first 307 $location => HTTP $final_code at $final_url ($redirects redirects)"
+                exit 1
+              fi
+              echo "PASS $route => 307 $location => HTTP 200 $final_url"
+            ) > "$tmpdir/result-$i" 2>&1 &
+            pids+=("$!")
           done
 
-          echo "Checked ${#routes[@]} routes; failures=$failures"
-          if [[ "$failures" -ne 0 ]]; then
-            exit 1
-          fi
-          echo "All legacy alias routes passed."
+          failures=0
+          for i in "${!pids[@]}"; do
+            if ! wait "${pids[$i]}"; then
+              failures=$((failures + 1))
+            fi
+          done
+          for i in "${!routes[@]}"; do
+            cat "$tmpdir/result-$i"
+          done
+          echo "Routes checked: ${#routes[@]}; failed: $failures"
+          rm -rf "$tmpdir"
+          [[ "$failures" -eq 0 ]]
