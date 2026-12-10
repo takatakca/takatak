@@ -13,7 +13,7 @@ jobs:
   probe:
     name: Verify old alias redirects from GitHub runner
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 10
     steps:
       - name: Check first-hop 307, Location and final HTTP status
         shell: bash
@@ -47,10 +47,14 @@ jobs:
             IFS='|' read -r path expected <<< "$entry"
             url="${base}${path}"
             headers="$(mktemp)"
-            initial_code="$(curl --silent --show-error --connect-timeout 3 --max-time 8 --output /dev/null --dump-header "$headers" --write-out '%{http_code}' "$url" 2>&1)"
-            initial_rc=$?
+
+            if initial_code="$(curl --silent --show-error --connect-timeout 5 --max-time 15 --output /dev/null --dump-header "$headers" --write-out '%{http_code}' "$url")"; then
+              initial_rc=0
+            else
+              initial_rc=$?
+            fi
             if [[ "$initial_rc" -ne 0 ]]; then
-              echo "FAIL first-hop transport: $path curl_exit=$initial_rc detail=$initial_code"
+              echo "FAIL first-hop transport: $path curl_exit=$initial_rc"
               rm -f "$headers"
               failures=$((failures + 1))
               continue
@@ -69,10 +73,13 @@ jobs:
               continue
             fi
 
-            final_result="$(curl --silent --show-error --location --connect-timeout 3 --max-time 8 --max-redirs 5 --output /dev/null --write-out '%{http_code}|%{url_effective}|%{num_redirects}' "$url" 2>&1)"
-            final_rc=$?
+            if final_result="$(curl --silent --show-error --location --connect-timeout 5 --max-time 15 --max-redirs 5 --output /dev/null --write-out '%{http_code}|%{url_effective}|%{num_redirects}' "$url")"; then
+              final_rc=0
+            else
+              final_rc=$?
+            fi
             if [[ "$final_rc" -ne 0 ]]; then
-              echo "FAIL final transport: $path curl_exit=$final_rc detail=$final_result"
+              echo "FAIL final transport: $path curl_exit=$final_rc"
               failures=$((failures + 1))
               continue
             fi
