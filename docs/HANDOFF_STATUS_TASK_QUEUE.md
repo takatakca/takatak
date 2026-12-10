@@ -36,6 +36,7 @@ Liens de reprise :
 | PR ouvertes | 0 | recherche GitHub de cette passe |
 | Protection de `main` | désactivée | réponse API GitHub de la branche |
 | Exécutions GitHub Actions | 0 renvoyée par l'API Actions | le contrôle Vercel est distinct; aucun test Actions actuel n'est revendiqué |
+| Tête documentaire après publication des notes | `6c890fbbaf2b5f53405082a7f3ebf9397b694415` | cette révision met à jour `FINALISATION.md`; le contrôle Vercel lu pour elle est encore `pending`, cible [Acmi51F1wFxhtsDbj6JrM3H5RuAB](https://vercel.com/takatakcas-projects/takatak/Acmi51F1wFxhtsDbj6JrM3H5RuAB) |
 
 La commande de construction déclarée dans `vercel.json` est `npm run lint && npm test`. Le script `npm test` exécute `next build` puis `node --test tests/*.test.mjs`. Le rapport historique du 2026-12-05 signale 18/18 tests et un lint propre; aucun test local n'a été lancé pendant cette passe. Le contrôle Vercel « success » du commit `c234a591` n'est pas une lecture de ses journaux de tests et ne doit pas être surinterprété.
 
