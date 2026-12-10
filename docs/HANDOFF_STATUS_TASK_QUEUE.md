@@ -1,3 +1,23 @@
+## Résultat sonde HTTP distante — 2026-12-10, 18 h 39 HNE (ChatGPT)
+
+**Conclusion LIVE :** le premier saut de l'ancien alias répond, mais les destinations publiques testées renvoient `HTTP 503`. Le site n'est **pas** 100 % finalisé.
+
+- Contrôle Vercel de `386e6346e36ff03449314a19546e1b2db16266b9` : **success**, [déploiement 4q9Mk6NV4aXzvMKDVAeya4XfQSrg](https://vercel.com/takatakcas-projects/takatak/4q9Mk6NV4aXzvMKDVAeya4XfQSrg).
+- Tête `main` avant cette note : `2cf3d2e380329a91bb3c1a1d480706c15c6ec01c`; contrôle Vercel également **success**, [déploiement EvVaHRMfrnb4CKTt1YWX13e2LZqk](https://vercel.com/takatakcas-projects/takatak/EvVaHRMfrnb4CKTt1YWX13e2LZqk).
+- Ancien alias `https://takatak-delta.vercel.app`, runner GitHub `ubuntu-latest`, run [#48673994472](https://github.com/takatakca/takatak/actions/runs/48673994472), commit de test `f2f54657968a771101021456a1424462ba5fb8fd`, job `149607104830` : run terminé `failure`.
+- Les journaux montrent que le premier saut et son en-tête `Location` ont passé les vérifications pour les 12 premières routes parcourues. Sur les 11 premières, le suivi a reçu `HTTP 503` de `https://takatak.ca/...` : `/`, `/hosting/`, `/hosting`, `/domain/`, `/checkout/`, `/login/`, `/signup/`, `/otp/`, `/dashboard/`, `/invoices/`, `/privacy&policy/`. La 12e (`/privacy%26policy/`) a expiré après 35 secondes (curl 28). Les six suivantes (`/privacymanager/`, `/university/`, trois routes de cours et l'inconnue) n'ont pas été atteintes car le script initial s'est arrêté à l'erreur curl.
+- **Interprétation :** l'alias répond en 307 avec les cibles configurées sur les 12 routes parcourues; le service cible `takatak.ca` répond 503 pour les 11 premières destinations finales testées. L'échec n'est donc pas un défaut du premier saut Vercel. Cette conversation ne touche pas `takatak-v1`; la récupération du service cible doit rester dans son périmètre dédié. Les six routes restantes et le second chemin de confidentialité exigent une nouvelle passe après rétablissement.
+- Le workflow de sonde demeure sur la branche séparée `probe/legacy-alias-live-20261210` (dernière mise à jour de sonde `ef0e029e6c90c812c25a70e8d9d9d8b73a1773d5`); aucun merge vers `main`, aucune modification du site ou du DNS.
+
+**Toujours ouverts :** issue #7 (choix conserver le site bilingue ou rediriger); issue #5 (choix architecture et comptes historiques, backend dans son chat séparé). PR ouvertes : 0.
+
+**Drive :** Google Drive reste désactivé par l'administrateur; pas de copie Drive modifiée.  
+**Courriel :** `TERMINÉ — takatak.ca` non envoyé; conditions non remplies.
+
+— ChatGPT
+
+---
+
 ## Re-vérification — 2026-12-10, 18 h 32 HNE (ChatGPT)
 
 **Contrôle GitHub / Vercel**
