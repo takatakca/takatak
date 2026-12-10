@@ -1,0 +1,77 @@
+# TAKATAK — relève, état et file de tâches
+
+**Date de la passe :** 2026-12-10, 17 h 08 HNE (22:08 UTC)  
+**Agent :** ChatGPT  
+**Dépôt suivi :** [takatakca/takatak](https://github.com/takatakca/takatak), branche `main`  
+**Périmètre :** ancien site Vercel et ses redirections. Cette relève ne modifie ni `takatak-v1` (lecture seule absolue) ni `takatakbackend` (chantier distinct dans sa propre conversation).
+
+## 1. Handoff
+
+Reprendre ce dépôt uniquement après une décision du propriétaire dans les issues #7 et #5. Garder les changements confinés à `takatakca/takatak`. Ne pas changer le DNS de `takatak.ca`, les projets Vercel, les ressources Coolify, l'authentification canonique ou les comptes historiques sans autorisation et preuves de restauration/migration adaptées.
+
+Liens de reprise :
+- [Issue #7 — rôle de l'ancien site et parcours publics](https://github.com/takatakca/takatak/issues/7)
+- [Issue #5 — connexion OTP et retour caisse](https://github.com/takatakca/takatak/issues/5)
+- [Options d'architecture backend](BACKEND_ARCHITECTURE_OPTIONS.md) — documentation préparatoire seulement; son exécution appartient au chantier backend distinct.
+- [Correspondance des routes](REDIRECT_MAP.md) et [plan de bascule](SWITCHOVER_PLAN.md) — propositions conditionnelles, pas autorisation de déploiement ni preuve HTTP actuelle.
+
+## 2. État vérifié
+
+### Identité du projet et séparation
+
+- Le dépôt correspondant à cette mission est `takatakca/takatak`; compte GitHub authentifié : `takatakca`.
+- `takatak.ca` est servi par le produit principal `takatak-v1`, et non par ce dépôt. La règle du parc interdit absolument toute écriture dans `takatak-v1`.
+- `takatakbackend` est exclu de cette mission : sa connexion, sa migration PostgreSQL/Coolify, son OTP et ses déploiements sont traités dans la conversation backend.
+- Le HTML public de `https://takatak.ca/` a été récupéré pendant cette passe et correspond au site principal de GROUPE TAKATAK. Cette lecture ne fournit pas le SHA de la version servie ni l'en-tête de release.
+- L'alias historique `https://takatak-delta.vercel.app/` et ses routes n'ont pas pu être récupérés par le canal web disponible durant cette passe. Cette indisponibilité du canal n'est **pas** une preuve que l'alias est hors ligne; les redirections ne sont donc pas déclarées LIVE-vérifiées dans ce rapport.
+
+### GitHub et Vercel — preuves horodatées
+
+| Élément | Valeur | Preuve / limite |
+|---|---|---|
+| Tête `main` au début de la passe | `c234a591913d7fdee58cfa64810896d9dd96ffaf` | API GitHub; commit du 2026-12-09 14:18:41 UTC |
+| Contrôle Vercel du commit précédent | `success`, check `61097650840`, « Deployment has completed » | cible [Vercel deployment 65m9758X8jVZdgi5Dmc8pTdHuJ8L](https://vercel.com/takatakcas-projects/takatak/65m9758X8jVZdgi5Dmc8pTdHuJ8L), mise à jour 2026-12-09 14:19:37 UTC |
+| Commit documentaire ouvrant cette passe | `c42f1951722f203fd972e78e5b5a34bb4e6c0be2` | commit GitHub du 2026-12-10 22:08:32 UTC |
+| Contrôle Vercel de `c42f195` à la dernière lecture | `pending` | cible [Vercel](https://vercel.com/takatakcas-projects/takatak/3djXyP3vYZfBDGo3g4zBe8rDPJKS); ne pas annoncer son succès avant relecture |
+| PR ouvertes | 0 | recherche GitHub de cette passe |
+| Protection de `main` | désactivée | réponse API GitHub de la branche |
+| Exécutions GitHub Actions | 0 renvoyée par l'API Actions | le contrôle Vercel est distinct; aucun test Actions actuel n'est revendiqué |
+
+La commande de construction déclarée dans `vercel.json` est `npm run lint && npm test`. Le script `npm test` exécute `next build` puis `node --test tests/*.test.mjs`. Le rapport historique du 2026-12-05 signale 18/18 tests et un lint propre; aucun test local n'a été lancé pendant cette passe. Le contrôle Vercel « success » du commit `c234a591` n'est pas une lecture de ses journaux de tests et ne doit pas être surinterprété.
+
+### Redirections configurées dans le dépôt
+
+Le blob courant de `vercel.json` lu pendant cette passe était `6839467176ef40677863afa23744d58bd59fb6d4`. Il contient 14 règles de redirection temporaires (`permanent: false`), dont une règle catch-all vers l'accueil du domaine principal. L'historique du 2026-12-06 documente un contrôle des destinations finales pour 16 anciennes adresses (HTTP final 200); le code intermédiaire 307 n'avait pas été directement observé par l'outil qui suivait les redirections. La documentation propose encore des décisions sur `/university`, `/signup` et le passage éventuel de 307 à 308. Ce résultat historique ne remplace pas une nouvelle sonde LIVE.
+
+### Décisions et blocages externes
+
+- **Issue #7 — ouverte, décision du propriétaire requise :** conserver l'ancien site autonome bilingue FR/EN ou confirmer la redirection vers `takatak.ca`. Aucun choix n'est déduit de la fusion antérieure de la PR #8.
+- **Issue #5 — ouverte, décision du propriétaire requise :** choisir l'option d'architecture et statuer sur le traitement des comptes historiques. Ne pas reprendre ni modifier le dépôt backend dans cette conversation.
+- **Vercel LIVE :** le connecteur Vercel n'est pas connecté à cette session et le canal web actuel n'a pas pu récupérer l'alias `takatak-delta.vercel.app`. Une vérification indépendante des codes HTTP initiaux, destinations finales et de la révision déployée reste nécessaire.
+- **Google Drive :** le connecteur Google Drive apparaît désactivé par l'administrateur et indisponible à l'installation dans cette session. Cette relève est publiée dans GitHub seulement; aucun document Drive n'a été créé ou modifié ici.
+- **Courriel :** aucun courriel de complétion n'est envoyé, car la condition « 100 % finalisé et LIVE vérifié » n'est pas satisfaite. Le guide du dépôt mentionne SMTP seulement et la vérification du label SENT.
+
+## 3. File de tâches
+
+### À la charge du propriétaire
+1. Dans l'issue #7, choisir explicitement le maintien bilingue ou la redirection; confirmer le traitement de `/university`, `/signup` et le caractère temporaire/permanent des redirections.
+2. Dans l'issue #5, choisir l'architecture et le sort des comptes historiques. Le chantier backend séparé doit recevoir ces décisions; ne pas dupliquer son travail ici.
+3. Rétablir/autoriser l'accès Vercel à la session de vérification et faire activer Google Drive par l'administrateur, si le dépôt des copies Drive demeure requis.
+
+### À la charge de l'agent, après décisions et accès
+1. Refaire la vérification sans suivi automatique des redirections puis vérifier les 14 règles et les anciennes routes importantes : statut HTTP initial, `Location`, destination finale, contenu/langue, absence de boucle, révision servie.
+2. Si « garder le site » est choisi : recette FR et EN complète; destinations réelles des boutons Search/Transfer du forfait Basic Domain; liens contact et demande de droits de confidentialité.
+3. Si « rediriger » est choisi : confirmer toutes les correspondances, puis seulement appliquer les corrections de routes autorisées; retester après déploiement et après propagation.
+4. Relire le statut Vercel du commit documentaire courant et les journaux de build/test; exécuter ou faire exécuter les tests disponibles seulement dans l'environnement du dépôt. N'annoncer aucune réussite sans preuve.
+5. Synchroniser cette relève et les preuves pertinentes dans Google Drive dès que l'accès est rétabli.
+6. Quand les deux décisions, toutes les recettes, le LIVE et les contrôles sont réellement achevés, préparer le courriel prévu à `takatak@muse.ai`, sujet `TERMINÉ — takatak.ca`, puis l'envoyer seulement si toutes les conditions sont satisfaites.
+
+## 4. Changements effectués pendant cette passe
+
+- Aucun changement à l'application, aux 14 règles, au DNS, à `takatak-v1`, à `takatakbackend`, aux bases de données, aux ressources Vercel ou Coolify.
+- Ajout de la ligne de travail active dans `WORKLOG.md`, commité sur `main` au SHA `c42f1951722f203fd972e78e5b5a34bb4e6c0be2`.
+- Cette relève décrit les observations du 2026-12-10 et distingue explicitement les preuves directes, les états historiques et les points non vérifiés.
+
+**État de sortie :** partiellement réconcilié et documenté; **pas 100 % finalisé, pas de déclaration LIVE finale, aucun courriel de complétion envoyé**.
+
+— ChatGPT
