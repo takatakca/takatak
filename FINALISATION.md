@@ -1,3 +1,31 @@
+## Sonde distante complète des routes — 2026-12-10, 18 h 43 HNE (ChatGPT)
+
+**Contrôle du dépôt**
+- `main` vérifié : `7aeb45e1c0d048788461a5b477337e70a26cf135`; contrôle GitHub/Vercel **success**, déploiement [DgDc5j3GMwFaqdzLxqRecZSw1yT9](https://vercel.com/takatakcas-projects/takatak/DgDc5j3GMwFaqdzLxqRecZSw1yT9).
+- Le SHA demandé `386e6346e36ff03449314a19546e1b2db16266b9` demeure **success**, déploiement [4q9Mk6NV4aXzvMKDVAeya4XfQSrg](https://vercel.com/takatakcas-projects/takatak/4q9Mk6NV4aXzvMKDVAeya4XfQSrg).
+- PR ouvertes : 0. Issues #5 et #7 toujours ouvertes et sans nouvelle décision.
+
+**Résultat de la passe parallèle sur toutes les routes**
+- Run GitHub Actions [#48674950769](https://github.com/takatakca/takatak/actions/runs/48674950769), job `149610422258`, commit de sonde `6f34d4805e8ffba2d60e7dee97e05bc3805ad873`, branche `probe/legacy-alias-live-20261210`, runner GitHub `ubuntu-latest` région centralus.
+- **18/18 premières requêtes** ont satisfait le premier saut : HTTP `307` et en-tête `Location` égal à la cible prévue dans la configuration du dépôt.
+- **18/18 suivis finaux** vers `https://takatak.ca/...` ont expiré après environ 12 secondes, avec zéro octet reçu (`curl 28`). Aucun des 18 parcours n'a donc obtenu le HTTP final `200` requis.
+- Run conclusion : `failure`, parce que les pages cibles n'ont pas répondu dans le délai; la redirection de l'alias elle-même a passé pour chaque route.
+- Première passe (run #48673994472) : 11 réponses finales explicites `HTTP 503` et une expiration sur 12 routes; les six chemins restants n'avaient pas été atteints. La passe parallèle élargit la preuve aux 18 chemins et montre maintenant des timeouts à la destination.
+- Une troisième passe séquentielle (#48674800251) est encore en cours à la dernière lecture; elle demeure sur la branche isolée, sans merge ni changement à `main`.
+
+**Conclusion**
+L'alias historique `takatak-delta.vercel.app` répond en 307 et redirige vers les bonnes URL sur les 18 chemins contrôlés. **Le domaine cible `takatak.ca` ne renvoie aucun contenu dans le délai de 12 secondes sur les 18 suivis**, tandis que la première passe avait reçu 11 réponses 503. Le service cible est donc le blocage live; ne pas déclarer le projet 100 % finalisé. Ce fil ne touche pas `takatak-v1`, à maintenir dans son périmètre de coordination séparé, ni le dépôt `takatakbackend`.
+
+**Autres blocages**
+- Issue #7 : choix Matt entre maintien du site en FR/EN ou redirection, ainsi que les décisions `/university`, `/signup`, 307/308.
+- Issue #5 : choix Matt d'architecture et du sort des comptes; exécution backend hors de ce chat.
+- Google Drive : `DISABLED_BY_ADMIN`, aucun miroir Drive actualisé.
+- Courriel de complétion non envoyé : le domaine cible n'est pas LIVE vérifié.
+
+— ChatGPT
+
+---
+
 ## Résultat sonde HTTP distante — 2026-12-10, 18 h 39 HNE (ChatGPT)
 
 **Conclusion LIVE :** le premier saut de l'ancien alias répond, mais les destinations publiques testées renvoient `HTTP 503`. Le site n'est **pas** 100 % finalisé.
