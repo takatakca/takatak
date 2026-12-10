@@ -1,3 +1,34 @@
+## Re-vérification — 2026-12-10, 18 h 32 HNE (ChatGPT)
+
+**Contrôle GitHub / Vercel**
+- Tête `main` vérifiée : `386e6346e36ff03449314a19546e1b2db16266b9` (commit du 2026-12-10 22:10:48 UTC).
+- Contrôle combiné sur ce SHA : contexte `Vercel` = **success**; cible [déploiement 4q9Mk6NV4aXzvMKDVAeya4XfQSrg](https://vercel.com/takatakcas-projects/takatak/4q9Mk6NV4aXzvMKDVAeya4XfQSrg).
+- PR ouvertes : 0.
+- Issues #5 et #7 : toujours ouvertes; dernière mise à jour respectivement 2026-12-07 00:08:27 UTC et 2026-12-07 01:55:40 UTC; aucun nouveau commentaire ni décision constaté.
+
+**Sonde de l'alias historique**
+- Tentatives de lecture directe pour `https://takatak-delta.vercel.app/`, `/hosting/`, `/domain/`, `/checkout/`, `/login/`, `/signup/`, `/dashboard/`, `/invoices/`, `/privacy%26policy/`, `/privacymanager/`, `/university/`, `/otp/` et une route inconnue : l'outil web répond « URL is not accessible via this tool ».
+- Reprise par `curl -I -L` (suivi des redirections, maximum 5) sur 13 chemins : tous échouent localement avec `curl: (6) Could not resolve host: takatak-delta.vercel.app`; code final curl `000`, zéro redirection observée. **Aucun code HTTP n'a été reçu.**
+- Cette erreur décrit la résolution DNS de l'environnement de vérification, pas la disponibilité publique du site. L'alias n'est donc ni certifié en ligne ni déclaré hors ligne à partir de cette passe. Une sonde depuis un réseau résolvant ce domaine reste requise.
+
+**Configuration et tests disponibles**
+- `vercel.json` relu, blob `6839467176ef40677863afa23744d58bd59fb6d4` : 14 règles, toutes `permanent: false` (307 temporaire), avec catch-all en dernier.
+- `tests/redirects.test.mjs` relu, blob `3d0df869cf3796fbabb5f580aefc644d11e91071` : vérifie la commande `npm run lint && npm test`, destinations takatak.ca, code temporaire, catch-all et correspondances attendues. C'est un test de configuration, pas un test HTTP sur le domaine publié.
+- Aucun test local ni journal Vercel détaillé récupéré pendant cette passe. Le statut Vercel SUCCESS est confirmé au niveau du check GitHub; aucun nombre de tests n'est revendiqué.
+
+**Issues**
+- #7 : choix Matt toujours requis entre conservation autonome bilingue et redirection; les variantes `/university`, `/signup` et 307/308 restent ouvertes.
+- #5 : choix Matt toujours requis sur l'architecture et le traitement des comptes historiques; le chantier opérationnel de `takatakbackend` reste dans sa conversation séparée.
+
+**Drive et actions**
+- Re-vérification du catalogue d'intégrations : Google Drive est toujours `DISABLED_BY_ADMIN` / non installable pour cette session. Aucun fichier Drive n'a été modifié.
+- Aucun changement de code applicatif, des règles de redirection, DNS, Vercel settings, `takatak-v1`, backend, base de données ou identité. Aucun achat ni paiement.
+- Courriel de complétion non envoyé : la sonde LIVE et les décisions préalables ne sont pas complètes.
+
+— ChatGPT
+
+---
+
 ## Mise à jour — 2026-12-10, passe ChatGPT (17 h 08 HNE)
 
 **Relève complète :** [docs/HANDOFF_STATUS_TASK_QUEUE.md](docs/HANDOFF_STATUS_TASK_QUEUE.md) — handoff, état courant, file de tâches, décisions du propriétaire et preuves.
