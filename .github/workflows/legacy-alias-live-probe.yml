@@ -13,12 +13,13 @@ jobs:
   probe:
     name: Verify old alias redirects from GitHub runner
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 7
     steps:
-      - name: Check first-hop 307, Location and final 200
+      - name: Check first-hop 307, Location and final HTTP status
         shell: bash
         run: |
-          set -euo pipefail
+          set -u
+          set -o pipefail
           base="https://takatak-delta.vercel.app"
           routes=(
             "/|https://takatak.ca/"
@@ -46,7 +47,14 @@ jobs:
             IFS='|' read -r path expected <<< "$entry"
             url="${base}${path}"
             headers="$(mktemp)"
-            initial_code="$(curl --silent --show-error --max-time 20 --output /dev/null --dump-header "$headers" --write-out '%{http_code}' "$url")"
+            initial_code="$(curl --silent --show-error --connect-timeout 3 --max-time 8 --output /dev/null --dump-header "$headers" --write-out '%{http_code}' "$url" 2>&1)"
+            initial_rc=$?
+            if [[ "$initial_rc" -ne 0 ]]; then
+              echo "FAIL first-hop transport: $path curl_exit=$initial_rc detail=$initial_code"
+              rm -f "$headers"
+              failures=$((failures + 1))
+              continue
+            fi
             location="$(awk 'tolower($1) == "location:" { sub(/\r$/, ""); $1 = ""; sub(/^[[:space:]]+/, ""); value = $0 } END { print value }' "$headers")"
             rm -f "$headers"
 
@@ -61,7 +69,13 @@ jobs:
               continue
             fi
 
-            final_result="$(curl --silent --show-error --location --max-redirs 5 --max-time 35 --output /dev/null --write-out '%{http_code}|%{url_effective}|%{num_redirects}' "$url")"
+            final_result="$(curl --silent --show-error --location --connect-timeout 3 --max-time 8 --max-redirs 5 --output /dev/null --write-out '%{http_code}|%{url_effective}|%{num_redirects}' "$url" 2>&1)"
+            final_rc=$?
+            if [[ "$final_rc" -ne 0 ]]; then
+              echo "FAIL final transport: $path curl_exit=$final_rc detail=$final_result"
+              failures=$((failures + 1))
+              continue
+            fi
             IFS='|' read -r final_code final_url redirect_count <<< "$final_result"
             if [[ "$final_code" != "200" || "$final_url" != https://takatak.ca/* ]]; then
               echo "FAIL final: $path => HTTP $final_code, URL $final_url, redirects $redirect_count"
@@ -71,8 +85,8 @@ jobs:
             echo "PASS $path => 307 $location => $final_code $final_url ($redirect_count redirects)"
           done
 
+          echo "Checked ${#routes[@]} routes; failures=$failures"
           if [[ "$failures" -ne 0 ]]; then
-            echo "$failures route checks failed"
             exit 1
           fi
-          echo "All ${#routes[@]} legacy alias routes passed."
+          echo "All legacy alias routes passed."
