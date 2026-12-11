@@ -163,3 +163,14 @@ Horodatage de runner : 2026-12-10 23:41–23:45 UTC (18:41–18:45 HNE). Commit 
 - Aucun DNS, V1, backend, donnée personnelle, compte, achat ou paiement modifié; GET-only.
 
 — ChatGPT
+## Reprise LIVE additionnelle — 2026-12-11, 13 h 06 HNE
+
+- `main` avant note : `c243d06e3ddf76e81cde781233a7eeb56381eecf`; Vercel **SUCCESS** [5ZVrzpCbZouJsKQPZggeNFdYoLMQ](https://vercel.com/takatakcas-projects/takatak/5ZVrzpCbZouJsKQPZggeNFdYoLMQ); 0 PR; aucun workflow Actions `push` associé.
+- Run de sonde [#48674800251](https://github.com/takatakca/takatak/actions/runs/48674800251), attempt 7, job `150189236083`, Ubuntu 26.04 / Azure `centralus`, 18:05:23–18:05:58 UTC (13:05:23–13:05:58 HNE), **SUCCESS**.
+- Logs : 18/18 réponses initiales HTTP 307 avec Location exact; 18/18 destinations finales HTTP 200; 18 lignes PASS; `failures=0`.
+- Total actuel : six tentatives vertes (attempts 2–7) dans cinq régions distinctes : southcentralus, westus3, eastus, westus2, centralus.
+- Le lecteur Web ne peut ouvrir aucune des deux URL pendant ce contrôle (erreur interne); ce problème du lecteur n'est pas interprété comme un échec HTTP. Les statuts sont issus du cURL runner.
+- Issues #5 et #7 toujours ouvertes sans nouvelle réponse. Matt doit choisir la voie produit #7 et l'architecture/comptes #5; après choix, recette OTP→checkout→dashboard dans le fil backend avec compte de test autorisé. Drive `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; aucun sync. Action admin : réactivation puis synchronisation des quatre notes. Aucun courriel.
+- GET-only; aucune modification DNS, V1, backend, données personnelles, achat/paiement ou paramètre Vercel.
+
+— ChatGPT
