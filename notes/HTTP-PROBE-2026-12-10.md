@@ -114,3 +114,30 @@ Horodatage de runner : 2026-12-10 23:41–23:45 UTC (18:41–18:45 HNE). Commit 
 
 ---
 
+
+
+## Recheck HTTP du 11 décembre — attempt 4
+
+**Preuve HTTP live du jour — trois exécutions vertes**
+- Sonde en lecture seule (GET/cURL, aucun POST, aucune écriture, branche isolée `probe/legacy-alias-live-20261210`) : workflow [#48674800251](https://github.com/takatakca/takatak/actions/runs/48674800251), commit sonde `27390c55b95c5594bb307465423da1815c87f6ca`.
+- Trois exécutions consécutives terminées `success` :
+  - Attempt 2 : job `150052721125`, runner Ubuntu 26.04, région `southcentralus`, 14:40:57–14:41:21 UTC.
+  - Attempt 3 : job `150053504316`, runner Ubuntu 26.04, région `westus3`, 14:42:08–14:42:33 UTC.
+  - Attempt 4 : job `150134326781`, runner Ubuntu 26.04, région `eastus`, 16:42:31–16:42:56 UTC.
+- **Dans chacune des trois exécutions : 18/18** premières réponses sur `https://takatak-delta.vercel.app` = HTTP `307` avec l'en-tête `Location` exact configuré; **18/18** suivis finaux = HTTP `200` sur une URL `https://takatak.ca/...`; `failures=0`. Les tentatives 2, 3 et 4 passent dans trois régions Azure distinctes.
+- Matrice 18/18 reproduite dans l'essai 4 (mêmes cibles que les essais 2 et 3) :
+  - `/` → `https://takatak.ca/` (1 redirection)
+  - `/hosting/`, `/hosting` → `https://takatak.ca/hosting` (2)
+  - `/domain/` → `https://takatak.ca/domain` (2)
+  - `/checkout/` → `https://takatak.ca/checkout` (2)
+  - `/login/` → `https://takatak.ca/login` (2)
+  - `/signup/` → `https://takatak.ca/register` (3)
+  - `/otp/` → `https://takatak.ca/login` (2)
+  - `/dashboard/` → `https://takatak.ca/login?next=%2Fdashboard` (3)
+  - `/invoices/` → `https://takatak.ca/login?next=%2Fdashboard%2Finvoices` (3)
+  - `/privacy&policy/`, `/privacy%26policy/` → `https://takatak.ca/privacy` (2)
+  - `/privacymanager/` → `https://takatak.ca/privacy-manager` (2)
+  - `/university/`, `/university/course-a/`, `/university/course-b/`, `/university/course-c/`, `/legacy-live-probe-unknown/` → `https://takatak.ca/` (1)
+- Lecture directe du domaine racine via navigateur Web le 2026-12-11 : page d'accueil TAKATAK récupérée, titre « TAKATAK — Sites web, hébergement et marketing à Montréal », contenu de la page visible. Le même navigateur ne peut pas ouvrir l'alias Vercel; le statut précis de l'alias et des 18 suivis vient des trois journaux cURL GitHub. Les pages `/domain/` exposées par l'outil Web sont une copie indexée ancienne (crawl 6 mois) et ne sont pas utilisées comme preuve live.
+- Ces preuves établissent la disponibilité des redirections publiques et la réponse HTTP 200; elles ne démontrent pas la conformité UX demandée par le propriétaire pour les routes de repli ni le flux OTP authentifié.
+
