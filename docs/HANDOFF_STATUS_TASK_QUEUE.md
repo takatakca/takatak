@@ -1,3 +1,31 @@
+## Reprise LIVE — 2026-12-11, 13 h 32 HNE (ChatGPT)
+
+**État GitHub / Vercel / CI avant cette note**
+- HEAD `main` : `e8df0923e8c81bc7ba83b09548aae1b8d1c6ffb2`; branche non protégée (`protected=false`).
+- Check combiné : Vercel **SUCCESS**, déploiement [5GQscNVRr2Sp5jUDCMmfcsK3Us3p](https://vercel.com/takatakcas-projects/takatak/5GQscNVRr2Sp5jUDCMmfcsK3Us3p).
+- PR ouvertes : **0**.
+- Aucun workflow GitHub Actions avec événement `push` n'est associé au SHA actuel; Vercel est le seul check publié, sans prétendre qu'une CI Actions distincte a tourné.
+- Issues [#5](https://github.com/takatakca/takatak/issues/5) et [#7](https://github.com/takatakca/takatak/issues/7) demeurent ouvertes, sans mise à jour depuis le 7 décembre : #5 `2026-12-07T00:08:27Z` (1 commentaire), #7 `2026-12-07T01:55:40Z` (2 commentaires).
+
+**Preuve publique GET-only — tentative 8**
+- Workflow de sonde isolé [#48674800251](https://github.com/takatakca/takatak/actions/runs/48674800251), commit de sonde `27390c55b95c5594bb307465423da1815c87f6ca`, branche `probe/legacy-alias-live-20261210`.
+- Attempt 8 : job `150205700759`, runner Ubuntu 26.04, région Azure `centralus`, 2026-12-11 18:30:39–18:31:19 UTC (13:30:39–13:31:19 HNE), conclusion **SUCCESS**.
+- Logs relus : **18 lignes PASS pour 18 routes**. Chacun des premiers sauts sur `https://takatak-delta.vercel.app` renvoie HTTP `307` avec le `Location` exact configuré; chaque suivi final renvoie HTTP `200` sur `https://takatak.ca/...`; `Checked 18 routes; failures=0`; `All legacy alias routes passed.`
+- Cibles confirmées : `/` → accueil; `/hosting/` et `/hosting` → `/hosting`; `/domain/` → `/domain`; `/checkout/` → `/checkout`; `/login/` et `/otp/` → `/login`; `/signup/` → `/register`; `/dashboard/` et `/invoices/` → login avec `next`; variantes privacy → `/privacy`; `/privacymanager/` → `/privacy-manager`; `/university/`, les trois routes cours et la route inconnue → accueil.
+- Bilan cumulé : **sept tentatives vertes**, numéros 2 à 8 inclusivement, dans **cinq régions distinctes** : `southcentralus`, `westus3`, `eastus`, `westus2`, `centralus`. Les régions `westus2` et `centralus` ont chacune servi deux passages.
+- Cette sonde établit la disponibilité HTTP des redirections et leurs destinations techniques. Elle ne prouve pas que Matt approuve `/signup/` vers `/register`, `/university/*` vers l'accueil, ou 307 plutôt que 308; elle ne prouve pas le parcours OTP authentifié, checkout, dashboard, ni un achat.
+
+**Blocages exacts et prochaine action**
+- **Issue #7 — Matt doit décider** : (A) conserver l'ancien site bilingue FR/EN et effectuer sa recette complète (deux langues, boutons Search/Transfer du Basic Domain, liens confidentialité/contact), ou (B) confirmer le retrait du site au profit des redirections. Si B, confirmer ou modifier `/signup/` → `/register`, `/university/*` → accueil, et le choix 307 temporaire vs 308 permanent. Après décision : ne modifier que ce qui est explicitement autorisé dans ce dépôt, redéployer et rejouer les 18 routes.
+- **Issue #5 — Matt doit décider** : (A) déployer le backend PostgreSQL déjà préparé via Coolify, ou (B) transférer l'authentification à TAKATAK AUTH et retirer le backend historique; préciser aussi le devenir/la migration des comptes historiques. Après décision, le fil backend distinct réalise OTP (demande, réception, acceptation) → retour à la caisse demandée → dashboard avec un compte de test autorisé et preuve expurgée. Ne pas partager les données du compte.
+- **Google Drive — administrateur requis** : état revérifié `DISABLED_BY_ADMIN`, politique `NOT_AVAILABLE`, `installed=false`; aucun outil Drive disponible. **Aucune synchronisation n'a été effectuée.** Prochaine action : l'administrateur doit réactiver/autoriser Google Drive, puis copier les quatre notes GitHub dans le dossier TAKATAK et vérifier les liens.
+- **Courriel** : aucun courriel envoyé; ne pas en envoyer, y compris de complétion.
+
+**Périmètre respecté** : aucune modification DNS ou configuration Vercel; aucune écriture dans `takatak-v1` ni `takatakbackend`; aucune approbation/communication de données personnelles; aucun achat/paiement. Les vérifications publiques sont des requêtes GET en lecture seule sur une branche de sonde isolée, non fusionnée.
+
+**État** : redirections publiques **18/18 vérifiées sur sept tentatives vertes et cinq régions**; `main` déployé Vercel SUCCESS. La finalisation totale reste bloquée par décisions de Matt #5/#7, recette OTP E2E autorisée et réactivation administrateur de Google Drive.
+
+— ChatGPT
 ## Reprise LIVE — 2026-12-11, 13 h 06 HNE (ChatGPT)
 
 **État GitHub / Vercel / CI avant cette note**
