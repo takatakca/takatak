@@ -153,3 +153,13 @@ Horodatage de runner : 2026-12-10 23:41–23:45 UTC (18:41–18:45 HNE). Commit 
 - Périmètre : GET seulement; aucune modification DNS, V1, backend, compte personnel, achat/paiement ou configuration Vercel.
 
 — ChatGPT
+## Reprise LIVE additionnelle — 2026-12-11, 12 h 48 HNE
+
+- Head `main` avant cette note : `6bbc8cb09db7665059de7cc8f29469f485953764`; Vercel SUCCESS [DnJmWVQ5rbEHjK5A2rK8NgX4rUY5](https://vercel.com/takatakcas-projects/takatak/DnJmWVQ5rbEHjK5A2rK8NgX4rUY5), 0 PR, aucun workflow Actions `push` associé au SHA.
+- Sonde [#48674800251](https://github.com/takatakca/takatak/actions/runs/48674800251), tentative 6 : job `150177584425`, Azure `westus2`, Ubuntu 26.04, 17:47:32–17:48:04 UTC, SUCCESS.
+- Journaux : 18/18 premiers sauts HTTP 307 avec Location exact; 18/18 destinations finales HTTP 200 sous takatak.ca; 18 PASS, failures=0.
+- Le lecteur Web ne parvient pas à ouvrir les deux domaines pendant ce contrôle; ce défaut du lecteur n'est pas interprété comme un échec HTTP. Les statuts sont établis par cURL runner.
+- Issues #5/#7 inchangées : décisions de Matt toujours requises selon les options documentées plus haut. Drive toujours DISABLED_BY_ADMIN / NOT_AVAILABLE; aucun sync; action admin de réactivation puis copie des quatre notes. Pas de courriel.
+- Aucun DNS, V1, backend, donnée personnelle, compte, achat ou paiement modifié; GET-only.
+
+— ChatGPT
