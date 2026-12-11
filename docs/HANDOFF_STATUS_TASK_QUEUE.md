@@ -1,3 +1,46 @@
+## Vérification LIVE répétée — 2026-12-11, 9 h 42 HNE (ChatGPT)
+
+**État GitHub / Vercel**
+- Tête `main` avant cette note : `3b3bcf944574fd4c39fcfdc9ec67764fca4e974c`; son check combiné Vercel est **SUCCESS**, déploiement [DtKNzwZAQ958i1bged1FiAnrJ98A](https://vercel.com/takatakcas-projects/takatak/DtKNzwZAQ958i1bged1FiAnrJ98A).
+- Ce commit documentaire est le HEAD courant confirmé par l'API GitHub. PR ouvertes : 0.
+- Issues #5 et #7 demeurent **OPEN**; dernière modification respective : 2026-12-07T00:08:27Z et 2026-12-07T01:55:40Z. Aucun nouveau commentaire ni décision du propriétaire.
+
+**Preuve HTTP publique répétée — alias historique vers takatak.ca**
+- Workflow [#48674800251](https://github.com/takatakca/takatak/actions/runs/48674800251), branche isolée `probe/legacy-alias-live-20261210`, commit de sonde `27390c55b95c5594bb307465423da1815c87f6ca`.
+- Deux relances successives du même job GET-only, sans écriture sur les domaines :
+  - Attempt 2 : job `150052721125`, runner GitHub Ubuntu 26.04, région southcentralus, 2026-12-11 14:40:57–14:41:21 UTC; conclusion **SUCCESS**.
+  - Attempt 3 : job `150053504316`, runner GitHub Ubuntu 26.04, région westus3, 2026-12-11 14:42:08–14:42:33 UTC; conclusion **SUCCESS**.
+- Pour les deux relances : **18/18 premières requêtes** de `https://takatak-delta.vercel.app` ont retourné HTTP `307` et le `Location` exact attendu; **18/18 suivis finaux** ont retourné HTTP `200` sur une URL `https://takatak.ca/...`; `failures=0`. Les deux régions sont indépendantes; ce résultat frais remplace les échecs transitoires précédents comme état actuel de disponibilité.
+- Matrice observée identique dans les deux essais :
+  - `/` → `https://takatak.ca/` (1 redirection)
+  - `/hosting/` et `/hosting` → `https://takatak.ca/hosting` (2)
+  - `/domain/` → `https://takatak.ca/domain` (2)
+  - `/checkout/` → `https://takatak.ca/checkout` (2)
+  - `/login/` → `https://takatak.ca/login` (2)
+  - `/signup/` → `https://takatak.ca/register` (3)
+  - `/otp/` → `https://takatak.ca/login` (2)
+  - `/dashboard/` → `https://takatak.ca/login?next=%2Fdashboard` (3)
+  - `/invoices/` → `https://takatak.ca/login?next=%2Fdashboard%2Finvoices` (3)
+  - `/privacy&policy/` et `/privacy%26policy/` → `https://takatak.ca/privacy` (2)
+  - `/privacymanager/` → `https://takatak.ca/privacy-manager` (2)
+  - `/university/`, `/university/course-a/`, `/university/course-b/`, `/university/course-c/`, et `/legacy-live-probe-unknown/` → `https://takatak.ca/` (1)
+- Le chargement web direct de `https://takatak.ca/` est également accessible aujourd'hui et affiche la page d'accueil TAKATAK. Le canal web ne récupère pas de façon fiable toutes les routes individuelles; la preuve de statut ci-dessus vient des deux exécutions cURL sur runners GitHub, pas de ce canal.
+- Important : `/signup/` arrive actuellement sur `/register` et les quatre routes `/university/*` arrivent à l'accueil. HTTP 200 prouve l'accessibilité, pas que ces destinations sont la décision UX attendue par le propriétaire.
+
+**Blocages propriétaires exacts et prochaine action**
+- **Issue #7 — choix à faire par Matt :** confirmer explicitement soit (A) conserver l'ancien site autonome bilingue FR/EN, soit (B) le retirer et confirmer la redirection vers `takatak.ca`. Si B : confirmer que `/university/*` vers l'accueil et `/signup/` vers `/register` sont acceptables, et choisir le maintien des 307 temporaires ou le passage à 308 permanents. Si A : la recette bilingue complète, les vraies destinations Search/Transfer du forfait Basic Domain et les liens de contact/droits de confidentialité restent à valider. Aucun choix n'est présumé.
+- **Issue #5 — choix à faire par Matt :** choisir entre (A) terminer le déploiement du backend PostgreSQL existant (option Coolify préparée) et (B) confier l'authentification à TAKATAK AUTH et retirer le backend historique; préciser aussi le traitement/migration des comptes existants. Ensuite, le chat backend distinct doit exécuter la vérification end-to-end avec un compte autorisé : demande et réception OTP, acceptation du code, retour à la caisse demandée, puis tableau de bord. Les 18 réponses HTTP 200 ne prouvent pas ce parcours authentifié.
+- **Google Drive :** état vérifié via le catalogue d'intégrations : `DISABLED_BY_ADMIN`, politique `NOT_AVAILABLE`, non installé; aucun outil Drive ni possibilité de synchronisation n'est exposé. Copie Drive non mise à jour, sans prétendre le contraire; prochaine action : l'administrateur doit réactiver/autoriser Google Drive, puis synchroniser ces quatre notes.
+- **Courriel :** aucun courriel envoyé et aucun à envoyer dans cette tâche.
+
+**Périmètre respecté :** aucun changement DNS; aucune écriture dans `takatak-v1` ou `takatakbackend`; aucune modification applicative ou des paramètres Vercel; aucun achat/paiement. Les tentatives HTTP sont des GET en lecture seule. La sonde reste sur sa branche isolée et n'est pas fusionnée.
+
+**Conclusion d'étape :** les 18 redirections publiques sont désormais prouvées 18/18 sur deux runners indépendants. Ne pas confondre cette réussite avec la finalisation totale : les décisions propriétaires #5/#7 et le parcours OTP authentifié restent à terminer.
+
+— ChatGPT
+
+---
+
 ## Reprise et vérification — 2026-12-10, 19 h 43 HNE (ChatGPT)
 
 **Contrôle du dépôt**
