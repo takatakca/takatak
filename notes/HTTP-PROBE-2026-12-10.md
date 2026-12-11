@@ -185,3 +185,14 @@ Horodatage de runner : 2026-12-10 23:41–23:45 UTC (18:41–18:45 HNE). Commit 
 - Aucun changement DNS, V1, backend, donnée personnelle, compte, achat/paiement ou configuration Vercel; GET-only.
 
 — ChatGPT
+## Reprise LIVE additionnelle — 2026-12-11, 18 h 01 HNE
+
+- `main` avant note : `11f0aa62143f16621c6ed509204837cf65e0b881`; Vercel **SUCCESS** [42RZYZfzS9X9meE7wz7xKzthGRYL](https://vercel.com/takatakcas-projects/takatak/42RZYZfzS9X9meE7wz7xKzthGRYL); 0 PR; aucun workflow Actions `push` sur le SHA.
+- Workflow [#48674800251](https://github.com/takatakca/takatak/actions/runs/48674800251), attempt 9, job `150368294095`, région Azure `centralus`, Ubuntu 26.04, 23:01:10–23:01:28 UTC (18:01:10–18:01:28 HNE), **SUCCESS**.
+- Logs : 18/18 premiers sauts HTTP 307 + Location exact; 18/18 destinations finales HTTP 200 sous takatak.ca; 18 lignes PASS; `failures=0`.
+- Bilan : huit tentatives vertes (attempts 2–9) dans cinq régions : southcentralus, westus3, eastus, westus2, centralus.
+- Issues #5/#7 toujours ouvertes sans activité nouvelle. Matt : choisir la voie produit sur #7 et l'architecture/comptes sur #5; après décision, recette OTP→checkout→dashboard dans le fil backend avec compte de test autorisé.
+- Google Drive toujours `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; aucune synchronisation. Action administrateur : réactiver puis copier et vérifier les quatre notes GitHub dans Drive. Aucun courriel.
+- Aucun changement DNS, V1, backend, compte/donnée personnelle, achat/paiement ou paramètres Vercel; GET-only.
+
+— ChatGPT
