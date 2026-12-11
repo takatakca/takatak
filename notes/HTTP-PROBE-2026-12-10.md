@@ -55,3 +55,17 @@ Horodatage : 2026-12-10 18:43 HNE. Commit de sonde : `6f34d4805e8ffba2d60e7dee97
 Le contrôle du dépôt principal `main` @ `7aeb45e1c0d048788461a5b477337e70a26cf135` est `Vercel=success`. Les issues #5 et #7 restent ouvertes. Google Drive demeure désactivé par l'administrateur. Pas de DNS, V1, backend, donnée client, achat/paiement ni courriel modifiés.
 
 — ChatGPT
+
+
+## Recheck séquentiel final — run #48674800251
+
+Horodatage de runner : 2026-12-10 23:41–23:45 UTC (18:41–18:45 HNE). Commit de sonde : `27390c55b95c5594bb307465423da1815c87f6ca`; workflow [#48674800251](https://github.com/takatakca/takatak/actions/runs/48674800251), job `149609898017`, runner `ubuntu-latest` (westus3), conclusion `failure`.
+
+- 18/18 premiers sauts : HTTP 307 et `Location` attendu validés.
+- 4 destinations finales HTTP 200 : `/otp/` → `/login`; `/dashboard/` → `/login?next=%2Fdashboard`; `/invoices/` → `/login?next=%2Fdashboard%2Finvoices`; `/privacy&policy/` → `/privacy`.
+- 14 suivis finaux ont expiré (curl 28) : `/`, `/hosting/`, `/hosting`, `/domain/`, `/checkout/`, `/login/`, `/signup/`, `/privacy%26policy/`, `/privacymanager/`, `/university/`, `/university/course-a/`, `/university/course-b/`, `/university/course-c/`, `/legacy-live-probe-unknown/`. Les appels `/` et `/university/course-b/` ont reçu respectivement 10 665 et 212 992 octets avant expiration à 15 s; les autres ont reçu 0 octet ou expiré à la connexion.
+- Le résultat est partiel : 4/18 routes finales répondent HTTP 200; 14/18 ne terminent pas à temps. Le run parallèle #48674950769 avait observé 18/18 timeouts à 12 s à son instant de test; la première passe #48673994472 avait observé 11 HTTP 503 explicites.
+- Vercel check du commit documentaire précédent `4f41ac9392eed9a6daeaf7b89389507ef6b42f73` : SUCCESS, deployment [DGSE2jxYyaTocxBKCHTgyWrCzxKV](https://vercel.com/takatakcas-projects/takatak/DGSE2jxYyaTocxBKCHTgyWrCzxKV). Commit demandé `386e6346e36ff03449314a19546e1b2db16266b9` : SUCCESS.
+- #5 et #7 ouvertes, 0 PR ouvertes; Drive toujours désactivé par l'administrateur. Aucune écriture DNS/V1/backend; aucun courriel de complétion.
+
+**Conclusion :** premier saut ancien alias vérifié sur 18/18; destination finale vérifiée HTTP 200 sur 4/18 seulement. Ne pas déclarer 100 % LIVE.

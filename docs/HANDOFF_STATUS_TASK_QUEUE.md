@@ -1,3 +1,33 @@
+## Reprise et vérification — 2026-12-10, 19 h 43 HNE (ChatGPT)
+
+**Contrôle du dépôt**
+- Le commit documentaire précédent `4f41ac9392eed9a6daeaf7b89389507ef6b42f73` a maintenant le check GitHub/Vercel **success**; déploiement [DGSE2jxYyaTocxBKCHTgyWrCzxKV](https://vercel.com/takatakcas-projects/takatak/DGSE2jxYyaTocxBKCHTgyWrCzxKV).
+- Le commit demandé `386e6346e36ff03449314a19546e1b2db16266b9` demeure **success**; déploiement [4q9Mk6NV4aXzvMKDVAeya4XfQSrg](https://vercel.com/takatakcas-projects/takatak/4q9Mk6NV4aXzvMKDVAeya4XfQSrg).
+- PR ouvertes : 0. Issues #5 et #7 : ouvertes, dernière mise à jour respectivement 2026-12-07T00:08:27Z et 2026-12-07T01:55:40Z; aucune décision nouvelle dans les issues relues.
+
+**Sonde séquentielle terminée**
+- Run [#48674800251](https://github.com/takatakca/takatak/actions/runs/48674800251), job `149609898017`, branche isolée `probe/legacy-alias-live-20261210`, runner GitHub `ubuntu-latest` (westus3), conclusion **failure**.
+- **18/18 premiers sauts** ont passé le contrôle HTTP `307` et le `Location` exact attendu.
+- Suivis finaux : **4/18 HTTP 200** atteints :
+  - `/otp/` → `https://takatak.ca/login` (2 redirections)
+  - `/dashboard/` → `https://takatak.ca/login?next=%2Fdashboard` (3)
+  - `/invoices/` → `https://takatak.ca/login?next=%2Fdashboard%2Finvoices` (3)
+  - `/privacy&policy/` → `https://takatak.ca/privacy` (2)
+- **14/18 suivis finaux ont expiré** (curl 28) : `/`, `/hosting/`, `/hosting`, `/domain/`, `/checkout/`, `/login/`, `/signup/`, `/privacy%26policy/`, `/privacymanager/`, `/university/`, `/university/course-a/`, `/university/course-b/`, `/university/course-c/`, `/legacy-live-probe-unknown/`. Deux expirations ont reçu des octets partiels (10 665 et 212 992) mais n'ont pas terminé avant 15 s; les autres n'ont reçu aucun octet ou ont expiré à la connexion.
+- Cette passe corrige le constat trop général du run parallèle : il existe maintenant quatre destinations finales 200 vérifiées. Elle ne prouve toutefois pas la disponibilité complète du domaine, puisque 14 routes échouent encore au délai. Le run parallèle #48674950769 reste valide pour son instantané antérieur (18/18 timeouts à 12 s); la première passe #48673994472 avait obtenu 11 réponses 503.
+- Le run séquentiel reste sur la branche de sonde isolée; aucun merge ni changement applicatif n'a été fait.
+
+**Blocages et limites**
+- #7 : décision du propriétaire requise (ancien site bilingue ou redirection; parcours /university, /signup et choix 307/308).
+- #5 : décision du propriétaire requise sur architecture et comptes historiques; tout travail backend reste dans son chat distinct.
+- Disponibilité cible : 14 routes sur 18 ne terminent pas la requête dans les 15 s du runner. La prochaine action utile est une nouvelle recette complète depuis un runner après rétablissement/diagnostic du service cible, puis validation du contenu et des routes.
+- Google Drive : toujours indisponible/désactivé par l'administrateur; aucun miroir Drive modifié.
+- Aucun changement à DNS, `takatak-v1`, `takatakbackend`, aux réglages Vercel, aux données, achats ou paiements. Aucun courriel de complétion envoyé.
+
+— ChatGPT
+
+---
+
 ## Sonde distante complète des routes — 2026-12-10, 18 h 43 HNE (ChatGPT)
 
 **Contrôle du dépôt**
