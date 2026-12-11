@@ -1,5 +1,7 @@
 # Work log
 
+- 2026-12-11 | ChatGPT | main → — | probe attempt 5 SUCCESS; quatrième exécution LIVE 18/18 dans une quatrième région; finalisation bloquée par décisions #5/#7 et Drive admin | main @ 5fff88704c51; Vercel SUCCESS; 0 PR; aucun workflow push sur ce SHA; tentative 5 du run #48674800251, job 150162479123, westus2, 18/18 HTTP 307 + Location exact puis 18/18 HTTP 200, failures=0; racine takatak.ca lue publiquement | Matt : trancher #7 (ancien site bilingue ou redirections, /signup, /university/*, 307/308); trancher #5 (Coolify PostgreSQL ou TAKATAK AUTH + comptes historiques); recette OTP E2E dans le fil backend avec compte de test autorisé; administrateur réactiver Drive puis synchroniser les notes; aucun courriel
+
 Newest first, one line per piece of work. Rule: `AGENTS.md` › Work log rule.
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 

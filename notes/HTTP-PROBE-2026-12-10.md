@@ -141,3 +141,15 @@ Horodatage de runner : 2026-12-10 23:41–23:45 UTC (18:41–18:45 HNE). Commit 
 - Lecture directe du domaine racine via navigateur Web le 2026-12-11 : page d'accueil TAKATAK récupérée, titre « TAKATAK — Sites web, hébergement et marketing à Montréal », contenu de la page visible. Le même navigateur ne peut pas ouvrir l'alias Vercel; le statut précis de l'alias et des 18 suivis vient des trois journaux cURL GitHub. Les pages `/domain/` exposées par l'outil Web sont une copie indexée ancienne (crawl 6 mois) et ne sont pas utilisées comme preuve live.
 - Ces preuves établissent la disponibilité des redirections publiques et la réponse HTTP 200; elles ne démontrent pas la conformité UX demandée par le propriétaire pour les routes de repli ni le flux OTP authentifié.
 
+
+## Nouvelle reprise LIVE — 2026-12-11, 12 h 25 HNE
+
+- `main` avant la note : `5fff88704c51796db4106814a777d4fac539aba8`; Vercel **SUCCESS**, deployment [Bfz3jq3CjgK2tztzwbnvaN7zeL2S](https://vercel.com/takatakcas-projects/takatak/Bfz3jq3CjgK2tztzwbnvaN7zeL2S); PR ouvertes 0; aucun workflow Actions `push` sur le SHA.
+- Quatrième exécution verte de la sonde [#48674800251](https://github.com/takatakca/takatak/actions/runs/48674800251) sur quatre régions. Attempt 5, job `150162479123`, Ubuntu 26.04 / Azure `westus2`, 17:24:37–17:25:24 UTC (12:24:37–12:25:24 HNE), **SUCCESS**.
+- Résultat : 18/18 sauts initiaux HTTP 307 + Location exact; 18/18 URLs finales sous `https://takatak.ca/` en HTTP 200; `failures=0`; 18 lignes PASS.
+- Matrice identique aux tentatives précédentes : signup vers `/register`; dashboard et invoices vers login avec `next`; routes privacy vers leurs pages; university et cours vers accueil.
+- `https://takatak.ca/` relu directement le 2026-12-11 : page d'accueil publique accessible.
+- Blocages toujours exacts : Matt doit trancher #7 (ancien site FR/EN ou redirections; valider /signup, /university/*, 307/308) et #5 (Coolify PostgreSQL ou TAKATAK AUTH + comptes historiques); après choix, fil backend séparé exécute OTP→checkout→dashboard avec compte de test autorisé. Google Drive demeure `DISABLED_BY_ADMIN`, politique `NOT_AVAILABLE`; synchronisation impossible jusqu'à réactivation admin. Aucun courriel.
+- Périmètre : GET seulement; aucune modification DNS, V1, backend, compte personnel, achat/paiement ou configuration Vercel.
+
+— ChatGPT
