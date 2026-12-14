@@ -607,3 +607,14 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 - Matt / issue #7: choose keep bilingual site or retire it; approve Search → /domain, Transfer → /transfert, chat → V1 live chat (or alternatives), plus signup/OTP/university mapping and 307 vs 308. No choice inferred.
 - Matt / issue #5: auth architecture, historical-account disposition and authorized OTP → checkout → dashboard test account/environment. Separate V1 owner: restore `takatak.ca` before 18/18 final HTTP 200/content/loop/served-SHA certification.
 - No merge, production deployment, DNS, V1/backend/Coolify/database mutation, form submission, email/external send, purchase/payment, reset or logout.
+
+
+## Cycle 26 — 2026-12-14 06:42 EST — correction transfert V1 + sonde Preview courante
+
+- Correction du Cycle 23 : V1 a une route publique bilingue `/transfert` avec `LegacyTransferRequestForm`, pour site/domaine/les deux. Elle soumet une demande à `POST /api/public/website-requests`; elle ne réalise pas un transfert automatique, ne change pas DNS/registrar et ne prend aucun paiement. C'est la cible candidate du bouton legacy Transfer si Matt approuve.
+- Le Lead Inbox live n'est pas certifié : `docs/00-LEGACY-HOST-TRANSFER-TRANSITION.md` indique que le dernier audit de production (2026-11-20) avait `503 not_enabled`. Le workflow QA et le script existent, mais aucun run main actuel n'a été trouvé dans la liste de runs du commit V1 `d807861...`. Aucun formulaire soumis, aucun lead créé, aucune notification/courriel.
+- Correction owner-facing publiée à issue #7 : https://github.com/takatakca/takatak/issues/7#issuecomment-7697561951.
+- Sonde du Preview exact parent `bb2f478...`: run `49277731121` / job `151612208407`; 18/18 premiers sauts HTTP 307 + Location exacte, 18/18 destinations finales HTTP 503, uppercase fallback 4/4; vérifications HTTP Preview SKIP car SSO 302. Sonde précédente sur `b17ec62`: run `49277319054` / job `151610752895`, mêmes résultats.
+- PR #9 HEAD au checkpoint `64f5465e0c1e3ef1af7e92f852ca2704f609ee70`, base `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`; OPEN / DRAFT / mergeable / unmerged, 48 ahead / 0 behind, cinq fichiers. Preview exact `dpl_BQX9s5QZiYH5fQRdYgSrTwNqFLRU` en file d'attente; parent `9645f18` READY avec 65/65 tests.
+- Candidats sous approbation Matt #7 : Search → V1 `/domain`; Transfer → V1 `/transfert` (demande seulement, Lead Inbox live à prouver); chat Hosting → V1 `openLiveChat`. Matt #5 garde les décisions auth/compte E2E. Propriétaire V1 doit rétablir `takatak.ca` avant certification finale.
+- Aucun merge, déploiement production, DNS, mutation V1/backend/Coolify/base, formulaire, courriel/envoi externe, achat/paiement, reset ou déconnexion.
