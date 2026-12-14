@@ -505,3 +505,21 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 
 ---
 
+
+
+## Cycle 21 — 2026-12-14 06:34 EST — exact legacy redirect query canonicalization
+
+### Exact current PR / Preview
+- PR #9 current parent HEAD `6709526426b2f6f13aa107ff1728001cef6292f1`, base `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`; OPEN / DRAFT / mergeable / unmerged, 35 ahead / 0 behind, five files.
+- Exact-HEAD Preview `dpl_DLvtdr16g3nRekVXabxvgKmfAg8r` READY on `6709526...`; ESLint and Next.js 15.5.29 build passed, 19/19 static pages, 65/65 tests, zero failures/skips/cancellations, deployment completed; combined Vercel status SUCCESS.
+
+### Exact old login-return query — GET only
+- Isolated workflow branch `probe/legacy-alias-query-20261214`, final commit `92540ec9a77df559b7c6e865d36de97da17aec8b`, run `49276683598`, job `151608551144`: **13/13** first-hop HTTP 307 + expected Location, zero mismatches; no downstream target followed.
+- Both encoded `/login/?redirect=%2Fcheckout%2F` and the exact raw legacy form `/login/?redirect=/checkout/` passed. Vercel canonicalizes raw slashes in the query value to `%2F`, so the raw request's Location is `https://takatak.ca/login/?redirect=%2Fcheckout%2F`. The initial byte-for-byte raw-slash expectation failed; the assertion was corrected to this observed canonical form, and the final full 13/13 run passed.
+- This proves the alias's first-hop preserves the semantic `redirect=/checkout/` value. It does not prove V1 consumes it or that the destination is available. The Cycle 19 source finding remains: V1 login/OTP/callback consume `next`, not `redirect`; V1 fallback is `/dashboard`; legacy sessionStorage does not cross the origin boundary. No V1 source or route mapping changed.
+
+### Remaining owner/service gates
+- Matt / issue #7: choose keep bilingual legacy site or retire; approve signup/OTP/university destinations and 307 vs 308. If retaining, Cycle 20 found 10 inert buttons and 84 active placeholder anchors needing an owner-approved action/link spec and FR/EN E2E.
+- Matt / issue #5: choose auth/backend architecture, historical-account disposition and authorize an OTP → checkout → dashboard test account/environment. No OTP request or auth E2E run.
+- Separate V1 service owner: restore `takatak.ca`; latest followed-route probe still showed 18/18 final HTTP 503. Exact Preview HTTP checks remain gated by Vercel SSO 302.
+- No merge, production deployment, DNS, V1/backend/Coolify/database mutation, email/external send, purchase/payment, reset or logout.
