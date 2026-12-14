@@ -452,3 +452,29 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 
 ---
 
+
+
+## Cycle 19 — 2026-12-14 06:30 EST — legacy login return parameter contract
+
+### Fresh evidence
+- PR #9 parent HEAD at this audit: `c58d310f722e90c451db94f61f1e2e7ba853bd69`, base `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`; OPEN / DRAFT / mergeable / unmerged, 31 ahead / 0 behind, five changed files.
+- Exact-HEAD Vercel Preview `dpl_CzY2vU1yKWkhdayFpi5suDqbyu3e` READY on `c58d310...`; ESLint/build passed, Next.js 15.5.29, 19/19 static pages, 65/65 tests, zero fail/skip/cancel; deployment completed.
+- Extended isolated GET-only query workflow branch `probe/legacy-alias-query-20261214`. Commit `e188f3d5d3d6be2bd26dbd5c907d8acac9d4aaab`, run `49275823389`, job `151605616965`: **12/12** first-hop HTTP 307 + exact expected Location, without following the downstream destination. Added the exact old-flow query `/login/?redirect=%2Fcheckout%2F`; observed Location is `https://takatak.ca/login/?redirect=%2Fcheckout%2F`. Corrected the workflow summary count from 11/11 to 12/12 and reran successfully.
+- Latest confirmed downstream availability evidence is still 18/18 final destinations HTTP 503 on `takatak.ca`; no new follow-through probe was made. Exact Preview HTTP requests remain protected by Vercel SSO (302); no bypass attempted.
+
+### Cross-origin login return contract (source audit, read-only)
+- Legacy `ProtectedRoute.jsx` stores `redirectAfterLogin` in sessionStorage and sends `/login?redirect=<pathname>`; legacy `otp/page.jsx` reads the `redirect` query or that sessionStorage value after OTP. Legacy `login/page.jsx` itself pushes `/otp` without forwarding the query; the legacy sessionStorage key carries the path within the old origin.
+- After the 307, the browser is on a different origin (`takatak.ca`), so the old Vercel origin's sessionStorage is not shared with V1. The exact `redirect` query is preserved by the 12/12 live first-hop probe, but V1's `EmailGoogleAuthForm` reads only `searchParams.get("next")` and sanitizes that value; V1 `OtpForm` and `/auth/callback` likewise use only `next`. With `redirect` but no `next`, V1's sanitizer fallback is `/dashboard`. Therefore the old `redirect=/checkout/` return intent is not carried into the V1 OTP/OAuth flow by the current source contract.
+- V1 `/checkout` is now public for domain/hosting plans; sign-in is gated only for marketplace package-order submission. This differs from the legacy `/checkout` page, which is wrapped in `ProtectedRoute`. The desired migrated behavior needs an owner/product decision rather than silently restoring the old auth gate.
+- Safe candidate, **not applied**: either teach V1 login to accept `redirect` as a legacy alias for `next` only after passing it through `sanitizeNextPath`, or approve a mapping/flow change that uses the V1 `next` contract. Do not accept absolute or protocol-relative destinations. V1 is a separate owner-controlled repository and was not modified.
+
+### Exact source references
+- Legacy `ProtectedRoute`: https://github.com/takatakca/takatak/blob/582116ec14ef4cf6eb9dc5e95046cd7df9984b69/src/app/components/ProtectedRoute.jsx
+- Legacy login / OTP / checkout: https://github.com/takatakca/takatak/blob/582116ec14ef4cf6eb9dc5e95046cd7df9984b69/src/app/login/page.jsx ; https://github.com/takatakca/takatak/blob/582116ec14ef4cf6eb9dc5e95046cd7df9984b69/src/app/otp/page.jsx ; https://github.com/takatakca/takatak/blob/582116ec14ef4cf6eb9dc5e95046cd7df9984b69/src/app/checkout/page.jsx
+- V1 login contract / sanitizer / OTP / callback / checkout: https://github.com/takatakca/takatak-v1/blob/d807861abd15748d081d37f6f33cae568382ae65/src/components/auth/email-google-auth-form.tsx ; https://github.com/takatakca/takatak-v1/blob/d807861abd15748d081d37f6f33cae568382ae65/src/lib/security/safe-redirect.ts ; https://github.com/takatakca/takatak-v1/blob/d807861abd15748d081d37f6f33cae568382ae65/src/components/auth/otp-form.tsx ; https://github.com/takatakca/takatak-v1/blob/d807861abd15748d081d37f6f33cae568382ae65/src/app/auth/callback/route.ts ; https://github.com/takatakca/takatak-v1/blob/d807861abd15748d081d37f6f33cae568382ae65/src/app/(website)/checkout/page.tsx
+
+### Blockers / safety
+- Matt / issue #7: decide retain the bilingual legacy site or retire it; if retiring, approve signup/OTP/university targets and 307 vs 308. No route config changed.
+- Matt / issue #5: choose auth/backend architecture, historical-account disposition, and authorize a test account/environment for OTP → checkout → dashboard. No auth request or E2E attempt made.
+- Separate V1 service owner: restore `takatak.ca` before final 18/18 HTTP 200/content/loop/served-SHA certification.
+- No V1/backend/Coolify/database write, no DNS/config/runtime change, no merge or production deploy, no email/external send, no purchase/payment, no reset or logout.
