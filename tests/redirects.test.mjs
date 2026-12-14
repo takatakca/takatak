@@ -57,6 +57,11 @@ const expectedMappings = [
   ['/university(/?)', 'https://takatak.ca/'],
 ];
 
+test('redirect table contains only the approved specific rules in order before the catch-all', () => {
+  const expectedSources = [...expectedMappings.map(([source]) => source), '/(.*)'];
+  assert.deepEqual(redirects.map((rule) => rule.source), expectedSources);
+});
+
 test('every documented specific route has exactly one exact source rule and destination', () => {
   for (const [source, destination] of expectedMappings) {
     const matchingRules = redirects.filter((rule) => rule.source === source);
