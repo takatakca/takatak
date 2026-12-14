@@ -1,0 +1,61 @@
+name: Legacy alias path normalization and redirect-origin probe
+
+on:
+  push:
+    branches:
+      - probe/legacy-alias-path-hardening-20261214
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  path-hardening:
+    name: Verify malformed paths cannot redirect off-origin
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Probe unusual paths without following redirects
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://takatak-delta.vercel.app"
+          routes=(
+            "/../login/"
+            "/%2e%2e/login/"
+            "/%2E%2E/login/"
+            "/login%2f..%2fhosting/"
+            "//evil.example/path"
+            "/%2f%2fevil.example/path"
+            "/%5cevil.example/path"
+            "/\\evil.example/path"
+            "/%252f%252fevil.example/path"
+            "/%3a%2f%2fevil.example/path"
+          )
+          failures=0
+          for route in "${routes[@]}"; do
+            headers="$(mktemp)"
+            if code="$(curl --silent --show-error --connect-timeout 4 --max-time 12 --path-as-is --output /dev/null --dump-header "$headers" --write-out '%{http_code}' "${base}${route}")"; then
+              rc=0
+            else
+              rc=$?
+            fi
+            location="$(awk 'tolower($1) == "location:" { sub(/\r$/, ""); $1 = ""; sub(/^[[:space:]]+/, ""); value = $0 } END { print value }' "$headers")"
+            rm -f "$headers"
+
+            if [[ "$rc" -ne 0 ]]; then
+              echo "FAIL transport: $route curl_exit=$rc"
+              failures=$((failures + 1))
+            elif [[ "$code" =~ ^3 ]]; then
+              if [[ "$location" =~ ^https://takatak\.ca/ ]]; then
+                echo "PASS same-origin redirect: $route => $code $location"
+              else
+                echo "FAIL off-origin redirect: $route => $code $location"
+                failures=$((failures + 1))
+              fi
+            else
+              echo "SAFE no redirect: $route => HTTP $code"
+            fi
+          done
+          echo "Malformed-path checks: ${#routes[@]}; failures: $failures"
+          [[ "$failures" -eq 0 ]]
