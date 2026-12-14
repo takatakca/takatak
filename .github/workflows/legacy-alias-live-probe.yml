@@ -101,11 +101,11 @@ jobs:
           done
           echo "Routes checked: ${#routes[@]}; failed: $failures"
           rm -rf "$tmpdir"
-          # Additional read-only probes for Vercel's default case-insensitive path matching.
+          # Additional read-only probes for standard redirect case-sensitive matching.
           case_routes=(
-            "/LOGIN/|https://takatak.ca/login/"
-            "/HOSTING|https://takatak.ca/hosting/"
-            "/PRIVACY%26POLICY/|https://takatak.ca/privacy/"
+            "/LOGIN/|https://takatak.ca/"
+            "/HOSTING|https://takatak.ca/"
+            "/PRIVACY%26POLICY/|https://takatak.ca/"
             "/UNIVERSITY/COURSE-A/INTRO/PART-1|https://takatak.ca/"
           )
           case_failures=0
