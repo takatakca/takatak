@@ -1,3 +1,18 @@
+## Cycle 40 — 2026-12-14 08:13 EST — correction: exact Preview SHA and queued probe
+
+- PR #9 remains OPEN / DRAFT / mergeable / unmerged. Branch checkpoint before this documentation correction: `4952e95c71cc80a67c56785bf90ed2a2707448ac`; prior Cycle 39 commits are documentation-only.
+- **Correction to Cycle 39 Preview statement:** Vercel deployment [dpl_6cE9ALSt69jFmJRjsKizYWUEmaYN](https://vercel.com/takatakcas-projects/takatak/6cE9ALSt69jFmJRjsKizYWUEmaYN) is READY for commit `15502932da8bad1b2c39de6e94807231c6af09eb`, not `6806d35`. Vercel's deployment metadata and build logs identify `15502932`; it runs `npm run lint && npm test`, Next.js 15.5.29, static pages 19/19 and export 2/2. It is a Preview (target=null), not Production.
+- A fresh branch-filtered Vercel deployment listing after 2026-12-14 13:10 UTC returned no deployment for `6806d35` or current checkpoint `4952e95c71cc80a67c56785bf90ed2a2707448ac`. Therefore exact current-HEAD Preview is NOT established; only the parent Preview at `15502932` is READY. Vercel SSO 302 continues to prevent unauthenticated route checks; no bypass.
+- PR merge-validation run [49289100490](https://github.com/takatakca/takatak/actions/runs/49289100490), job `151651522732`, passed 66/66 on the PR merge ref before the later documentation-only notes commits. No separate push run exists for the docs-only SHA.
+- Latest completed live alias probe remains run [49281236900](https://github.com/takatakca/takatak/actions/runs/49281236900), attempt 2 / job `151650395433`: 36/36 first hops HTTP 307 with exact Location, 36/36 followed destinations HTTP 503, uppercase fallback 4/4 PASS. Attempt 3 / job `151665874787` is QUEUED; no result is claimed and no duplicate rerun was started.
+- V1 health observation remains run [49281329749](https://github.com/takatakca/takatak-v1/actions/runs/49281329749): `/api/health` and `/api/health/ready` HTTP 503 Coolify HTML, no `X-TAKATAK-Release`. The V1/Coolify owner must inspect resource-domain attachment, app/container state, health-check and runtime logs.
+- Matt #7 and #5 decisions remain open: legacy bilingual-site retention vs retirement/mappings/307-vs-308; backend/auth architecture, historical-account disposition and authorized OTP E2E test account/environment.
+- No merge, production deployment, DNS/Coolify/V1/backend/database mutation, form, email/external send, purchase/payment, reset, logout, account change or SSO bypass.
+
+Next: inspect attempt 3 only after job `151665874787` leaves QUEUED; after V1 recovery, require 36/36 final HTTP 200, correct content, no loops and attested served SHA. Keep PR #9 DRAFT/unmerged until Matt decides #5/#7.
+
+---
+
 ## Cycle 39 — 2026-12-14 08:07 EST — exact Preview restored; live origin still blocked
 
 - PR #9 remains OPEN/DRAFT/unmerged; checkpoint HEAD 6806d35b79bdf2092072942c7bb1821079fccc09. From tested code commit f2bddcb, only documentation files changed (5 commits ahead / 0 behind).
