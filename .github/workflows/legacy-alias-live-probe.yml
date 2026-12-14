@@ -120,13 +120,45 @@ jobs:
             location="$(awk 'tolower($1) == "location:" { sub(/\r$/, ""); $1 = ""; sub(/^[[:space:]]+/, ""); value = $0 } END { print value }' "$headers")"
             rm -f "$headers"
             if [[ "$rc" -ne 0 || "$code" != "307" || "$location" != "$expected" ]]; then
-              echo "FAIL case-insensitive: $route expected 307 $expected got code=$code Location=$location curl_exit=$rc"
+              echo "FAIL uppercase fallback: $route expected 307 $expected got code=$code Location=$location curl_exit=$rc"
               case_failures=$((case_failures + 1))
             else
-              echo "PASS case-insensitive: $route => 307 $location"
+              echo "PASS uppercase fallback: $route => 307 $location"
             fi
           done
-          echo "Case-insensitive routes checked: ${#case_routes[@]}; failed: $case_failures"
+          echo "Uppercase fallback routes checked: ${#case_routes[@]}; failed: $case_failures"
           total_failures=$((failures + case_failures))
           echo "Total failed checks: $total_failures"
+          # Probe the exact PR Preview without following the redirect to the unavailable target.
+          preview_base="https://takatak-qq66srygf-takatakcas-projects.vercel.app"
+          preview_routes=(
+            "/login/|https://takatak.ca/login/"
+            "/LOGIN/|https://takatak.ca/"
+            "/hosting/|https://takatak.ca/hosting/"
+            "/HOSTING|https://takatak.ca/"
+            "/privacy%26policy/|https://takatak.ca/privacy/"
+            "/PRIVACY%26POLICY/|https://takatak.ca/"
+            "/university/course-a/intro/part-1|https://takatak.ca/"
+          )
+          preview_failures=0
+          for entry in "${preview_routes[@]}"; do
+            IFS='|' read -r route expected <<< "$entry"
+            headers="$(mktemp)"
+            if code="$(curl --silent --show-error --connect-timeout 4 --max-time 12 --output /dev/null --dump-header "$headers" --write-out '%{http_code}' "${preview_base}${route}")"; then
+              rc=0
+            else
+              rc=$?
+            fi
+            location="$(awk 'tolower($1) == "location:" { sub(/\r$/, ""); $1 = ""; sub(/^[[:space:]]+/, ""); value = $0 } END { print value }' "$headers")"
+            rm -f "$headers"
+            if [[ "$rc" -ne 0 || "$code" != "307" || "$location" != "$expected" ]]; then
+              echo "FAIL exact-preview: $route expected 307 $expected got code=$code Location=$location curl_exit=$rc"
+              preview_failures=$((preview_failures + 1))
+            else
+              echo "PASS exact-preview: $route => 307 $location"
+            fi
+          done
+          echo "Exact Preview routes checked: ${#preview_routes[@]}; failed: $preview_failures"
+          total_failures=$((total_failures + preview_failures))
+          echo "All probe failures: $total_failures"
           [[ "$total_failures" -eq 0 ]]
