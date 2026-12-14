@@ -1,3 +1,36 @@
+## Cycle 18 — 2026-12-14 06:27 EST — cross-repository legacy route compatibility audit
+
+### Sources and confidence
+- Read-only current `takatakca/takatak-v1` main: `d807861abd15748d081d37f6f33cae568382ae65`; recursive App Router tree was complete (`truncated=false`). Read-only legacy app source: `takatakca/takatak` main `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`.
+- This is source-level route existence/flow evidence only; `takatak.ca` still returns HTTP 503 on the latest 18 final destinations, so no V1 route was certified live.
+
+### Route compatibility findings (no changes made)
+| Legacy path | Current redirect target | V1 source finding | Assessment |
+|---|---|---|---|
+| `/hosting`, `/domain`, `/checkout`, `/login` | same path | Corresponding public App Router pages exist | Source route exists |
+| `/signup` | `/signup/` | V1 `/signup` calls `redirect("/register")`; the six-line redirect does not forward `searchParams`. V1 `/register` accepts and sanitizes `next`. | Extra hop; `next` query can be dropped. Direct `/register/` mapping is a candidate only; owner approval required. |
+| `/otp` | `/login/` | V1 has a dedicated `/otp` email-code entry page. Legacy `/signup` and `/login` both route users to `/otp` after requesting a code. | Current mapping bypasses the code-entry route; candidate target `/otp/` requires owner approval and runtime verification. |
+| `/dashboard` | `/dashboard/` | V1 dashboard exists; dashboard layout redirects unauthenticated users to `/login`. | Source route exists, authenticated gate expected. |
+| `/invoices` | `/dashboard/invoices/` | V1 route exists and calls `requireWorkspacePermission("manage_settings", "/dashboard/invoices")`. | Source route exists but requires workspace permission. |
+| `/privacy&policy` | `/privacy/` | V1 privacy policy page exists with canonical `/privacy`. | Source route exists. |
+| `/privacymanager` | `/privacy-manager/` | V1 privacy-manager page exists with canonical `/privacy-manager`. | Source route exists. |
+| `/university/*` | `/` | Legacy `/university` is a ProtectedRoute area (Activities, Calendar, Summary, Waitlist, Documents, Transactions, Profile); course-a has an exam landing page. V1 has no public `/university` route. V1 `/dashboard/academy` is a different learning-hub page under authenticated dashboard; it depends on `TAKATAK_ACADEMY_URL` for its external link. | No equivalent public destination found; homepage fallback loses route intent. Requires owner/product decision. |
+
+### Exact files inspected
+- Legacy: `src/app/otp/page.jsx`, `src/app/signup/page.jsx`, `src/app/login/page.jsx`, `src/app/university/page.jsx`, `src/app/university/course-a/page.jsx`.
+- V1: `src/app/(website)/signup/page.tsx`, `src/app/(website)/register/page.tsx`, `src/app/(website)/otp/page.tsx`, `src/app/dashboard/layout.tsx`, `src/app/dashboard/invoices/page.tsx`, `src/app/dashboard/academy/page.tsx`, `src/app/privacy/page.tsx`, `src/app/(website)/privacy-manager/page.tsx`, plus `next.config.ts` and `vercel.json`.
+- V1 `vercel.json` contains cron definitions only; the relevant host redirects are in `next.config.ts` and are scoped to `review.takatak.ca`.
+
+### Owner gate / next action
+- Matt must decide issue #7: keep the bilingual legacy site or retire it; if retiring, explicitly approve signup and OTP remapping, university fallback/target, and 307 vs 308. No route mapping was changed.
+- Separate V1 owner must restore `takatak.ca` (18/18 final HTTP 503) before live route/content/loop/served-SHA certification.
+- Preview HTTP route checks remain gated by Vercel SSO 302; no bypass attempted.
+- No merge, production deployment, DNS, V1/Coolify/backend/database mutation, email/external send, purchase, reset or logout.
+
+— ChatGPT
+
+---
+
 ## Cycle 17 — 2026-12-14 06:25 EST — malformed-path and redirect-origin security probe
 
 ### Exact-HEAD Preview / PR state
