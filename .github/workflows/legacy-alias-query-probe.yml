@@ -51,9 +51,9 @@ jobs:
           # Edge cases: repeated keys, empty values, plus signs and percent-encoded delimiters.
           check "/login?next=%2Fcheckout&tag=one&tag=two" "https://takatak.ca/login/?next=%2Fcheckout&tag=one&tag=two"
           check "/hosting/?empty=&flag&x=1" "https://takatak.ca/hosting/?empty=&flag&x=1"
-          check "/domain/?q=two+words&literal=%2B" "https://takatak.ca/domain/?q=two+words&literal=%2B"
+          check "/domain/?q=two+words&literal=%2B" "https://takatak.ca/domain/?q=two%20words&literal=%2B" # Vercel URL canonicalizes space from + to %20; encoded literal plus stays %2B
           check "/privacy%26policy/?return=%2Fdashboard%3Ftab%3Dbilling%26x%3D1" "https://takatak.ca/privacy/?return=%2Fdashboard%3Ftab%3Dbilling%26x%3D1"
           check "/university/course-a/?tag=a&tag=b&empty=" "https://takatak.ca/?tag=a&tag=b&empty="
           check "/legacy-query-probe-unknown/?x=1&x=2&encoded=%26%3D%2B" "https://takatak.ca/?x=1&x=2&encoded=%26%3D%2B"
 
-          echo "Query passthrough checked: 11/11; failed: 0"
+          echo "Query preservation/canonicalization checked: 11/11; failed: 0"
