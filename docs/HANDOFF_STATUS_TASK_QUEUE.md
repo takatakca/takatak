@@ -1,3 +1,17 @@
+## Cycle 42 — 2026-12-14 08:19 EST — V1 automatic pipeline readback / no release proof
+
+- Redirect PR #9 checkpoint before this documentation-only update: `063203e98b35291650c11ff7be467816bddc602c`, OPEN / DRAFT / mergeable / unmerged; code/test state unchanged. Latest redirect live attempt 3 (run [49281236900](https://github.com/takatakca/takatak/actions/runs/49281236900), job `151665874787`) completed: 36/36 first-hop HTTP 307 with exact Location, 0 first-hop/Location mismatches, 36/36 final HTTP 503, uppercase fallback 4/4 PASS.
+- V1 main is `74b314a9d75b6689cd91802dc37adf5af0a834c5`; exact-main CI [49291947049](https://github.com/takatakca/takatak-v1/actions/runs/49291947049), job `151661402915`, completed SUCCESS (145 substantive steps plus cleanup).
+- Current-main production artifact validation [49294874587](https://github.com/takatakca/takatak-v1/actions/runs/49294874587), job `151671485885`, completed CANCELLED. A newer validation [49295277663](https://github.com/takatakca/takatak-v1/actions/runs/49295277663), job `151672892278`, remains QUEUED.
+- Coolify production deploy [49294874584](https://github.com/takatakca/takatak-v1/actions/runs/49294874584), job `151671485460`, remains QUEUED; a newer workflow run `49295277827` is PENDING with no job yet. Neither was dispatched by this redirect continuation; no Coolify request/deployment receipt is established. The current deploy workflow waits for exact artifact validation before the Coolify POST.
+- Related staging migration run [49294874592](https://github.com/takatakca/takatak-v1/actions/runs/49294874592), job `151671485537`, FAILED at `Refuse stale main release`; approval and migration steps were SKIPPED. No staging migration was applied.
+- V1 healthcheck candidate PR [#603](https://github.com/takatakca/takatak-v1/pull/603) remains OPEN / DRAFT / unmerged, head `94fd9708d7a874cf43d8dc637e2b945a38b19a48`, base `d807861abd15748d081d37f6f33cae568382ae65`; CI `49205460674` and image build `49205460738` passed. Compared with current main `74b314a`, it is diverged 6 ahead / 2 behind. It proposes liveness-only container health while keeping strict readiness, but it is not rebased, merged, deployed or proven to resolve the current generic Coolify 503. No V1 source/CI change was made.
+- No merge, production deployment, DNS/Coolify/V1/backend/database mutation, form, email/external send, purchase/payment, reset, logout, account change or SSO bypass.
+
+Next: monitor existing validation/deploy workflow states read-only; do not dispatch or bypass. After an owner-authorized V1 recovery, rerun final 36/36 HTTP 200/content/no-loop/served-SHA checks. Keep PR #9 DRAFT/unmerged pending Matt #5/#7 decisions.
+
+---
+
 ## Cycle 41 — 2026-12-14 08:16 EST — live rerun complete; V1 recovery candidate identified
 
 - Redirect PR #9 checkpoint before this documentation-only update: `7b13b161a2df0357f59ddc92391da79708c7bc70`, OPEN / DRAFT / mergeable / unmerged. Code/test state unchanged since the validated parent `15502932da8bad1b2c39de6e94807231c6af09eb`.
