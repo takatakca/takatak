@@ -1,3 +1,18 @@
+## Cycle 13 — 2026-12-14 06:13 EST — correct case-sensitivity model from live evidence
+
+- The added read-only case probe (run `49273103522`, job `151596166955`) showed that uppercase `/LOGIN/`, `/HOSTING` and `/PRIVACY%26POLICY/` receive 307 to the catch-all root, not the lowercase specific destinations. Uppercase university also receives root, but its destination is identical to the catch-all, so that result cannot identify which rule matched.
+- Correction to Cycle 12: the `caseSensitive:false` row seen in Vercel docs is under the **Bulk redirect field definition** (lines 1084–1089), not the standard `redirects` object definition (lines 980–988). It must not be applied as a default to this ordinary `vercel.json.redirects` array. Source: https://vercel.com/docs/project-configuration/vercel-json.
+- Corrected the PR's local matcher back to case-sensitive and changed the uppercase regression to assert the observed catch-all behavior. The strict exact HTTPS origin test remains. This is tests-only; no redirect configuration, target, production behavior, or owner decision was changed.
+- Previous exact-HEAD Preview `dpl_CjaGceVNZb29SbWtmhuvr7HtM4di` for `6b6ec6c` had lint/build success and 65/65 tests, but it contained the incorrect case-insensitive expectation. The corrected HEAD requires a fresh exact-SHA Preview before acceptance.
+- The same live job still showed 18/18 first hops correct (no first-hop/Location failures) and 18/18 final destinations HTTP 503 on `takatak.ca`.
+- Matt's issue #7 remains OPEN with no new owner decision; no A/B choice or 307/308 change is inferred.
+
+No merge, production deployment, DNS, V1/Coolify/backend/database mutation, email/external send, purchase, reset or logout.
+
+— ChatGPT
+
+---
+
 ## Cycle 12 — 2026-12-14 06:08 EST — independent redirect safety and case-fold coverage
 
 ### Fresh blocker check

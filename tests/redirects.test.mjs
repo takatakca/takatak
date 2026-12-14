@@ -14,12 +14,12 @@ const routes = [
   'university/course-b', 'university/course-c', 'university/course-a/intro/part-1',
 ];
 
-// Minimal matcher for the patterns used here: Vercel's default case-insensitive matching, "(/?)" optional slash, ":path*" and "(.*)" wildcards.
+// Minimal case-sensitive matcher for the standard Vercel redirect patterns used here: "(/?)" optional slash, ":path*" and "(.*)" wildcards.
 const toRegExp = (source) => new RegExp('^' + source
   .replace(/[.+^$${}[\\]\\\\|]/g, '\\$&')
   .replace('(\\\\.*)', '(.*)')
   .replace('/:path*', '(?:/.*)?')
-  .replace('(/?)', '/?') + '$', 'i');
+  .replace('(/?)', '/?') + '$');
 const firstMatch = (path) => redirects.find((rule) => toRegExp(rule.source).test(path));
 
 test('build command still runs lint and tests', () => {
@@ -92,12 +92,12 @@ for (const route of routes) {
 }
 
 
-test('Vercel default case-insensitive matching is represented for legacy routes', () => {
+test('standard redirect matching is case-sensitive; uppercase legacy paths use the catch-all', () => {
   const cases = [
-    ['/LOGIN/', '/login(/?)'],
-    ['/HOSTING', '/hosting(/?)'],
-    ['/PRIVACY%26POLICY/', '/privacy%26policy(/?)'],
-    ['/UNIVERSITY/COURSE-A/INTRO/PART-1', '/university/:path*'],
+    ['/LOGIN/', '/(.*)'],
+    ['/HOSTING', '/(.*)'],
+    ['/PRIVACY%26POLICY/', '/(.*)'],
+    ['/UNIVERSITY/COURSE-A/INTRO/PART-1', '/(.*)'],
   ];
   for (const [path, source] of cases) {
     assert.equal(firstMatch(path)?.source, source, path);
