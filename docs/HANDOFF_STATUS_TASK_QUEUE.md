@@ -888,3 +888,14 @@ Le blob courant de `vercel.json` lu pendant cette passe était `6839467176ef4067
 - Legacy Search → V1 /domain/DomainSearchOverlay est candidat; legacy Transfer → V1 /transfert request intake est candidat. Aucune route modifiée.
 - PR #9 HEAD bb2f478... : Preview exact en construction; parent b17ec62 READY 65/65. Matt #7 doit approuver le choix A/B et les destinations; le service V1 reste 18/18 final HTTP 503.
 - Aucun changement V1/legacy runtime, aucune demande Lead Inbox, aucun courriel, achat, paiement, DNS, merge, déploiement production, reset ou déconnexion.
+
+
+## Cycle 25 — 2026-12-14 06:40 EST — probe live et destinations CTA corrigées
+
+- Run GET-only 49277319054 / job 151610752895 : 18/18 premiers sauts 307 + Location exacte; 18/18 destinations finales HTTP 503; fallback uppercase 4/4; requêtes HTTP Preview SKIP car SSO 302. Aucun chemin HTTP 200.
+- Query 13/13; sécurité de chemin malformé 10/10. Aucun nouveau suivi des destinations tant que le service V1 est en 503.
+- Correction Cycle 23/24 : V1 /transfert existe comme formulaire public bilingue de demande accompagnée (site/domaine/les deux), sans transfert automatique, paiement, DNS ou action registrar. Il poste vers Lead Inbox; réception live non certifiée (dernier audit documenté 2026-11-20 : 503 not_enabled). Aucun formulaire soumis.
+- Candidats si Matt choisit de garder/migrer les actions : Search -> V1 /domain (DomainSearchOverlay); Transfer -> V1 /transfert (demande seulement); chat Hosting -> action openLiveChat V1. Aucune destination appliquée.
+- PR #9 HEAD 9645f180... OPEN / DRAFT / mergeable / non fusionnée; Preview exact en construction; parent b17ec READY 65/65.
+- Matt #7 : décision A/B, destinations, signup/OTP/university, 307/308. Matt #5 : architecture auth/comptes et test account E2E. Propriétaire V1 : rétablir takatak.ca.
+- Aucun merge, production, DNS, mutation V1/backend/Coolify/base, formulaire, courriel, achat, reset ou déconnexion.
