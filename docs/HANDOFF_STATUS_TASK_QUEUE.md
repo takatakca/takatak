@@ -1,3 +1,14 @@
+## Cycle 10 — 2026-12-14 04:54 EST — Preview rejection corrected
+
+- The first Cycle 9 commit `d38e2ed0636454c524fa3b17f3b2ac1e33f38506` was rejected by Vercel before build: deployment `dpl_k86Y3eGdGuzow6o1UJtkdFdxxQHB` state ERROR, message `Invalid vercel.json file provided`. Inspection found an extra opening brace left before the catch-all when removing the duplicate rule. No tests were run by that rejected deployment and no production environment was touched.
+- Corrected the JSON structure and parsed it before publishing this checkpoint. It now contains 13 rules total: 12 specific rules plus the final catch-all; `/university(/?)` is absent and `/university/:path*` remains, with the exact same target `https://takatak.ca/` and `permanent:false`. All other rules remain unchanged.
+- The regression test introduced in Cycle 9 remains: bare `/university`, slash variant, course path, and deep nested course path must resolve to the single wildcard rule; exact rule inventory rejects a shadowed duplicate.
+- New correction is documentation/config-only in this repository; Vercel Preview will be re-created on the corrected exact SHA. No merge, production deployment, DNS, Coolify/V1/backend/database write, email, purchase, reset or logout.
+
+— ChatGPT
+
+---
+
 ## Cycle 9 — 2026-12-14 04:50 EST — shadowed university rule cleanup
 
 ### Fresh checkpoint and independent code/test review

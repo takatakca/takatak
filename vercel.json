@@ -62,7 +62,6 @@
       "permanent": false
     },
     {
-    {
       "source": "/(.*)",
       "destination": "https://takatak.ca/",
       "permanent": false
