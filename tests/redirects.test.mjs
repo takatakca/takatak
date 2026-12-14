@@ -143,3 +143,9 @@ test('root and unknown paths are handled only by the final catch-all', () => {
     assert.equal(firstMatch(path)?.source, '/(.*)', path);
   }
 });
+
+test('unapproved /transfert paths stay on the catch-all until the owner approves a destination', () => {
+  for (const path of ['/transfert', '/transfert/']) {
+    assert.equal(firstMatch(path)?.source, '/(.*)', path);
+  }
+});
