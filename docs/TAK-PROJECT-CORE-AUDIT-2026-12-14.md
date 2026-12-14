@@ -704,3 +704,19 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 - Current PR #9 HEAD `345c96f9e20528efb65cc1fbc462e641c47dad29`, OPEN / DRAFT / mergeable / unmerged. Its prior Cycle 34 records the Vercel free daily deployment cap: new docs-only HEAD could not get a Preview; no retry, paid upgrade or purchase. Code-bearing parent `f5dd235` Preview remains READY with 19/19 pages and 66/66 tests.
 - GitHub live evidence: [Coolify 503 observation](https://github.com/takatakca/takatak-v1/actions/runs/49281329749), [DNS/TLS observation](https://github.com/takatakca/takatak-v1/actions/runs/49281562890), [IPv6 route qualification](https://github.com/takatakca/takatak-v1/actions/runs/49281840119), [scheduler failure](https://github.com/takatakca/takatak-v1/actions/runs/49271294221), [V1 auth test PR](https://github.com/takatakca/takatak-v1/pull/618).
 - No merge, production deployment, DNS/Coolify/V1/backend/database mutation, form submission, email/external send, purchase/payment, reset or logout.
+
+
+## Cycle 35 — 2026-12-14 07:09 EST — exact-head GitHub CI verification
+
+- Added `.github/workflows/redirect-regression.yml` on PR branch `agent/tak-project-core-tests-20261214`, source HEAD `f2bddcb3b15a5630a582952209c5fe8e94f41986`. Workflow has read-only `contents: read`, Node 22, locked `npm ci`, ESLint and `npm test` (Next.js static export + Node regression suite); no secrets or deployment step.
+- Exact branch push run `49282609169`, job `151629034421`: SUCCESS; Next.js 15.5.29 compiled, 19/19 static pages generated, export 2/2, **66/66 tests**, zero fail/cancel/skip. The source-SHA assertion passed with `VERCEL_GIT_COMMIT_SHA=f2bddcb3b15a5630a582952209c5fe8e94f41986`.
+- PR merge-validation run `49282620202`, job `151629070891`: SUCCESS; same 66/66 result and build.
+- This provides independent exact-HEAD code/build/test proof despite Vercel's current `build-rate-limit` status and no Preview deployment for newer docs-only commits. No paid upgrade attempted.
+- Live production blocker unchanged: 36/36 first-hop redirects correct, 36/36 final destinations HTTP 503; V1 health/readiness HTTP 503, no release SHA.
+- PR comment: https://github.com/takatakca/takatak/pull/9#issuecomment-7698309233
+- PR #9 remains OPEN / DRAFT / unmerged. No production, DNS, V1/backend/Coolify/database mutation, email/external send, purchase/payment, form submission, reset or logout.
+
+— ChatGPT
+
+---
+
