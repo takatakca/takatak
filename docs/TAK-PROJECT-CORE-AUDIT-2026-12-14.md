@@ -833,3 +833,29 @@ No merge, production deploy, DNS/Coolify/V1/backend/database mutation, form, ema
 - No merge, production deploy, DNS/Coolify/V1/backend/database mutation, form, email/external send, purchase/payment, reset, logout, account change or SSO bypass. Completion remains NOT VERIFIED until final destinations return expected HTTP 200/content with no loops and exact served SHA.
 
 — ChatGPT
+
+
+## Cycle 43 — 2026-12-14 08:22 EST — V1 release pipeline: exact fail-closed blockers
+
+### Redirect project
+- PR #9 checkpoint before this documentation-only update: `44b07ce3cf51e76d36c2bee2fbe06d2114721918`, OPEN / DRAFT / mergeable / unmerged. No redirect source/test/config changes. Latest completed live alias attempt 3 remains 36/36 first-hop HTTP 307 with exact Location, zero first-hop/Location mismatch, 36/36 final HTTP 503, uppercase fallback 4/4 PASS.
+
+### V1 exact-main build and artifact
+- Current V1 main: `74b314a9d75b6689cd91802dc37adf5af0a834c5`.
+- Exact-main CI [49291947049](https://github.com/takatakca/takatak-v1/actions/runs/49291947049), job `151661402915`: SUCCESS.
+- Exact immutable artifact validation [49295277663](https://github.com/takatakca/takatak-v1/actions/runs/49295277663), job `151672892278`: SUCCESS. Artifact ID `16754123402`, name `takatak-ci-74b314a9d75b6689cd91802dc37adf5af0a834c5`, 363,403,154 bytes, expected/downloaded SHA-256 `f740ea340d3489f726df6f5c1ae8b3b8e2727e210791b1272047ffa888a751ab`. Archive paths, Linux Node 22 profile, BUILD_ID, metadata and artifact contents passed. This is CI artifact proof, not production serving proof.
+
+### Why no Coolify deploy occurred
+- Deploy run [49294874584](https://github.com/takatakca/takatak-v1/actions/runs/49294874584), job `151671485460`: FAILED at the exact-main guard. Log shows `VERIFIED_CI_SHA=d0e26009a257c1a69eac4c508e8fcb4946a80e0c`; current main was `74b314a`. Error: `Main has moved since CI: refusing stale production deploy.` Artifact wait, Coolify POST and live readiness were SKIPPED.
+- Deploy run [49295277827](https://github.com/takatakca/takatak-v1/actions/runs/49295277827), job `151674535944`: exact-main guard passed, but `Wait for exact production artifact validation` failed with `Production artifact validation for 74b314... concluded skipped.` The exact artifact validation run `49295277663` succeeded; however, another matching validation run `49295501558` is SKIPPED. Current `.github/workflows/coolify-production-deploy.yml` uses `response.data.workflow_runs.find(item => item.head_sha === expectedSha)` without filtering for a completed SUCCESS conclusion. A newer skipped run can therefore mask the successful artifact validation. Coolify POST and live readiness were SKIPPED. No Coolify POST, deployment or served-SHA receipt occurred in either deploy run.
+- This is a reproducible fail-closed selector defect in V1's deploy workflow, not a redirect-code failure. Correct behavior should select a completed successful artifact validation for the exact SHA (and appropriate workflow/event), not the first matching SHA regardless of conclusion. **No source/workflow fix was made** because the V1 source/CI hold is active.
+- Staging reconciliation [49295277582](https://github.com/takatakca/takatak-v1/actions/runs/49295277582), job `151674183308`: `RECONCILE_MODE=audit`; human approval step SKIPPED; final output `AUDIT PASS. No staging mutation performed.` No migration was applied.
+
+### Related V1 health candidate / live blocker
+- Existing PR [#603](https://github.com/takatakca/takatak-v1/pull/603) remains OPEN / DRAFT / unmerged, head `94fd9708d7a874cf43d8dc637e2b945a38b19a48`, base `d807861abd15748d081d37f6f33cae568382ae65`; CI `49205460674` and image build `49205460738` passed. It is 6 ahead / 2 behind current main `74b314a`; candidate separates process-only `/api/health/live` from strict `/api/health/ready`. Current Docker healthcheck still calls `/api/health/ready`. This may be a liveness/readiness coupling, but the generic Coolify 503 does not prove it is the root cause. No rebase, merge or deploy.
+- Public `/api/health` and `/api/health/ready` still return Coolify HTML 503 with no `X-TAKATAK-Release`. Authorized V1/Coolify owner must inspect resource-domain attachment, app/container state, health-check and runtime logs.
+
+### Safety / next
+No merge, production deploy, DNS/Coolify/V1/backend/database mutation, form, email/external send, purchase/payment, reset, logout, account change or SSO bypass. Keep PR #9 DRAFT/unmerged pending Matt #5/#7. V1 pipeline fix requires explicit source/CI unlock; after owner recovery, re-run 36/36 final HTTP 200, expected content, no loops and exact served SHA.
+
+— ChatGPT
