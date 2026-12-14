@@ -963,3 +963,13 @@ Le blob courant de `vercel.json` lu pendant cette passe était `6839467176ef4067
 - PR #9 HEAD d73e223... Preview exact READY, 65/65 tests. Le dernier probe aval 49277731121 garde 18/18 final HTTP 503, uppercase 4/4, Preview SSO 302 skip.
 - V1 /transfert est une demande gérée seulement; Lead Inbox live non certifié. Matt #7 doit décider A/B et les mappings; Matt #5 auth/test account; V1 owner rétablit takatak.ca.
 - Aucun merge, production, DNS, V1/backend/Coolify/base, formulaire, courriel, achat, reset ou déconnexion.
+
+
+## Cycle 35 — 2026-12-14 07:06 EST — diagnostic DNS/TLS + auth-return matrix
+
+- V1 GET-only run 49281329749/job 151624625661: /api/health and /api/health/ready both HTTP 503, text/html, no X-TAKATAK-Release; Coolify generic Site not available page lists resource-domain/DNS, stopped/deploying/crashed app, or failing health check. Not V1 JSON readiness.
+- DNS/TLS run 49281562890/job 151625428955: A 31.220.96.134 matches current runbook; AAAA 2605:a144:2362:1936::1; Let's Encrypt CN takatak.ca valid 2026-10-16 to 2027-01-14. IPv4 hits 31.220.96.134 and returns Coolify 503. IPv6 remains unverified: runner lacks IPv6 route (49281840119/job 151626397255), so no conclusion on AAAA; no DNS change.
+- Existing scheduler run 49271294221/job 151589935559 failed at POST /api/cron/scheduler-claim HTTP 503 before any scheduled route work. Coolify deploy run 49280735641 SKIPPED; no deploy request. Owner/operator must inspect resource domain, app status/logs, health check and runtime DB/Supabase config.
+- Independent V1 auth work: draft PR #618 adds only adversarial same-origin next-path tests; Authentication tests step in CI 49280779979 passed, overall run still in progress at 137/147 with webpack build active. No auth runtime change, OTP, test account or email.
+- PR #9 Vercel daily deployment cap is recorded in Cycle 34; no paid upgrade/retry. Code-bearing f5dd235 Preview READY 66/66; docs-only follow-up has no exact Preview.
+- No merge, production, DNS/Coolify/V1/backend/database write, form, email, purchase, reset or logout.
