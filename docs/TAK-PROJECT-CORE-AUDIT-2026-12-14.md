@@ -30,9 +30,9 @@ No product choice is inferred. Issue #7 still leaves the owner choice open: reta
 
 ## Validation status
 
-- Source readback: PASS. The updated test file was fetched again from the work branch; the returned blob SHA is `7d7a85623ba6a8c6a8fa2c544ee41bb04a186a6c`.
+- Source readback: PASS. The corrected test file was fetched again from the work branch after the wildcard-precedence adjustment. A deterministic Node check of the route matcher passed 28 explicit route/slash variants plus 3 root/unknown catch-all paths. This is a focused matcher check, not the full npm suite.
 - Local `npm ci`, lint and tests: NOT RUN. The execution environment could not resolve `github.com` (`Could not resolve host: github.com`), so a local clone could not be obtained.
-- Vercel preview for branch `agent/tak-project-core-tests-20261214`: queued at deployment `dpl_GEmq12Hx8vPPPzmcGJS35y1zBxuG`, commit `afce30e21a3723cdb20be9efc42269534b8bec00`, preview URL `https://takatak-9jl8ul06f-takatakcas-projects.vercel.app`. At the last read it remained `QUEUED`; no build logs or test result were available. Therefore the test change is not yet CI-verified.
+- Vercel preview attempt 1: deployment `dpl_GEmq12Hx8vPPPzmcGJS35y1zBxuG`, commit `afce30e21a3723cdb20be9efc42269534b8bec00`, ended `ERROR`; Next build generated 19/19 static pages, but tests reported 56 pass / 1 fail because the test expected `/university(/?)` to win while the existing earlier `/university/:path*` wildcard matches the base path first. This was a test expectation issue, not a production route failure. The expectation was corrected without changing `vercel.json` or redirect behavior. Vercel preview attempt 2: deployment `dpl_BGtU4vPDWufo5B6r16RYRfudZ6QE`, corrected commit `a321cb83d155d6828e1dd0ae1149a2bb676fd60b`, preview URL `https://takatak-h19s5p6jx-takatakcas-projects.vercel.app`; at last read it remained `QUEUED`, with no corrected build/test result yet. Therefore the test change is not yet CI-verified.
 - Production deployment was not triggered or changed.
 
 ## Exact remaining blockers
@@ -41,7 +41,7 @@ No product choice is inferred. Issue #7 still leaves the owner choice open: reta
 - Issue #5 — owner decision required: choose the existing PostgreSQL/Coolify backend path or the TAKATAK AUTH path, and specify the disposition/migration/archival of historical accounts. The former Render/MongoDB path is obsolete and MongoDB is excluded by fleet policy.
 - Authenticated journey remains unverified: authorized test-account OTP request/receipt/acceptance, return to requested checkout, and dashboard.
 - Current route matrix needs a fresh external GET receipt after the current production release; the last recorded 18/18 pass is dated 2026-12-11.
-- No new Drive synchronization or update is claimed by this GitHub branch note.
+- A matching dated Google Doc was created and read back: https://docs.google.com/document/d/1cSQtuWpo_SW18MkDfCstJrAyHgPHGDd-5_WFIi6cyOU/edit. It records the same source, PR, test and owner-gate status.
 
 ## Safety
 
