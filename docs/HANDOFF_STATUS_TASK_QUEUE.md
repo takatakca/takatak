@@ -832,3 +832,13 @@ Le blob courant de `vercel.json` lu pendant cette passe était `6839467176ef4067
 - Preview exact HEAD parent `c58d310...` READY, 65/65; PR #9 toujours OPEN / DRAFT / non fusionnée.
 - Matt: issue #7 (garder le site bilingue ou rediriger, routes signup/OTP/university, 307/308); issue #5 (architecture, comptes historiques, compte test E2E). Propriétaire V1: rétablir `takatak.ca`, dernier relevé 18/18 destinations aval HTTP 503.
 - Aucun merge, déploiement production, DNS, V1/backend/Coolify/base, courriel/envoi externe, achat/paiement, reset ou déconnexion.
+
+
+## Cycle 21 — 2026-12-14 06:34 EST — canonicalisation du paramètre redirect
+
+- Run GET-only isolé `49276683598` / job `151608551144`: 13/13 premiers sauts HTTP 307 + Location attendue. Les deux formes encodée et brute de `redirect=/checkout/` passent.
+- Vercel normalise les slashs bruts de la valeur query en `%2F`. La première assertion octet-par-octet a échoué; la forme canonique observée a été fixée, puis la matrice complète 13/13 a réussi. Aucune destination aval n'a été suivie.
+- Le paramètre est préservé jusqu'à V1, mais V1 login/OTP/callback ne lit que `next`; le fallback reste `/dashboard`. Aucun changement V1 ni mapping métier sans approbation.
+- HEAD PR #9 `6709526...` : Preview exact READY, 65/65 tests; PR OPEN / DRAFT / non fusionnée.
+- Blocages: Matt #7 (site bilingue ou redirections, signup/OTP/university, 307/308); Matt #5 (architecture, comptes historiques, compte test E2E); propriétaire V1 (rétablir `takatak.ca`, 18/18 destinations finales HTTP 503). SSO 302 empêche la vérification HTTP anonyme du Preview.
+- Aucun merge, déploiement production, DNS, écriture V1/backend/Coolify/base, courriel/envoi externe, achat/paiement, reset ou déconnexion.
