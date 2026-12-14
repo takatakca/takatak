@@ -765,3 +765,22 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 - Independent homepage CTA inventory is complete and documented; the separate V1 auth sanitizer test PR #618 is already complete and was not duplicated or modified.
 - Next safe step: inspect attempt 3 only after job 151665874787 leaves QUEUED; once the V1 owner restores a healthy release, rerun the 36-route GET-only matrix and require HTTP 200, correct final content, no redirect loops, and an attested served SHA.
 - No merge, production deployment, DNS/Coolify/V1/backend/database mutation, form submission, email or external message, purchase/payment, reset, logout, or account change.
+
+## Cycle 40 — 2026-12-14 08:13 EST — correction to Preview attribution / current live queue
+
+### Corrected deployment identity
+- PR #9 checkpoint before this note-only correction: `4952e95c71cc80a67c56785bf90ed2a2707448ac`, OPEN / DRAFT / mergeable / unmerged. No runtime source or redirect/test changes were made in the intervening notes commits.
+- **Correction:** Vercel deployment [dpl_6cE9ALSt69jFmJRjsKizYWUEmaYN](https://vercel.com/takatakcas-projects/takatak/6cE9ALSt69jFmJRjsKizYWUEmaYN) belongs to commit `15502932da8bad1b2c39de6e94807231c6af09eb`, not `6806d35`. The deployment API returns source SHA `15502932...`, branch `agent/tak-project-core-tests-20261214`, state READY, target=null (Preview). Its build log confirms `npm run lint && npm test`, Next.js 15.5.29, 19/19 static pages and export 2/2.
+- A Vercel branch-filtered deployment listing after 2026-12-14 13:10 UTC returned no deployments for `6806d35` or `4952e95c71cc80a67c56785bf90ed2a2707448ac`. Exact-current-HEAD Preview is therefore NOT established; only the parent SHA `15502932` Preview is READY. The earlier Cycle 39 sentence attributing dpl_6cE9 to `6806d35` is superseded by this correction.
+- PR merge-validation run [49289100490](https://github.com/takatakca/takatak/actions/runs/49289100490), job `151651522732`, passed 66/66 on the PR merge ref before the subsequent documentation-only commits. There is no separate push workflow run for those docs-only commits.
+
+### Current live queue
+- Latest completed live alias probe: [49281236900](https://github.com/takatakca/takatak/actions/runs/49281236900), attempt 2 / job `151650395433`: 36/36 first-hop HTTP 307 with exact Location, 36/36 final HTTP 503, uppercase fallback 4/4 PASS.
+- One read-only attempt 3 was already queued by the preceding cycle: job `151665874787` is still QUEUED at this check. No new result is claimed; no duplicate rerun was launched.
+- V1 health remains GET-only run [49281329749](https://github.com/takatakca/takatak-v1/actions/runs/49281329749): both health endpoints HTTP 503 Coolify HTML, no `X-TAKATAK-Release`. Root cause remains unproven; V1/Coolify owner must inspect resource-domain attachment, app/container state, health-check and runtime logs.
+- Matt #7 and #5 remain owner gates. No decision is present in the latest issue comments.
+
+### Safety / next action
+No merge, production deploy, DNS/Coolify/V1/backend/database mutation, form, email/external send, purchase/payment, reset, logout, account change or SSO bypass. Inspect queued job `151665874787` only after it completes; after V1 recovery, require 36/36 final HTTP 200, correct content, no loops and attested served SHA. Keep PR #9 DRAFT/unmerged pending Matt's decisions.
+
+— ChatGPT
