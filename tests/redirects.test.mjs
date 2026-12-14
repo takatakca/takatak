@@ -14,12 +14,12 @@ const routes = [
   'university/course-b', 'university/course-c', 'university/course-a/intro/part-1',
 ];
 
-// Minimal matcher for the patterns used here: "(/?)" optional slash, ":path*" and "(.*)" wildcards.
+// Minimal matcher for the patterns used here: Vercel's default case-insensitive matching, "(/?)" optional slash, ":path*" and "(.*)" wildcards.
 const toRegExp = (source) => new RegExp('^' + source
   .replace(/[.+^$${}[\\]\\\\|]/g, '\\$&')
   .replace('(\\\\.*)', '(.*)')
   .replace('/:path*', '(?:/.*)?')
-  .replace('(/?)', '/?') + '$');
+  .replace('(/?)', '/?') + '$', 'i');
 const firstMatch = (path) => redirects.find((rule) => toRegExp(rule.source).test(path));
 
 test('build command still runs lint and tests', () => {
@@ -31,6 +31,19 @@ test('every rule goes to https://takatak.ca and is temporary (307) during the tr
   for (const rule of redirects) {
     assert.ok(rule.destination.startsWith('https://takatak.ca/'), rule.source);
     assert.equal(rule.permanent, false, `${rule.source} must stay 307 until the owner moves to 308`);
+  }
+});
+
+
+test('every redirect target is a fixed HTTPS URL on the exact primary origin', () => {
+  for (const rule of redirects) {
+    const destination = new URL(rule.destination);
+    assert.equal(destination.protocol, 'https:', rule.source);
+    assert.equal(destination.origin, 'https://takatak.ca', rule.source);
+    assert.equal(destination.username, '', rule.source);
+    assert.equal(destination.password, '', rule.source);
+    assert.equal(destination.search, '', rule.source);
+    assert.equal(destination.hash, '', rule.source);
   }
 });
 
@@ -77,6 +90,19 @@ for (const route of routes) {
     });
   }
 }
+
+
+test('Vercel default case-insensitive matching is represented for legacy routes', () => {
+  const cases = [
+    ['/LOGIN/', '/login(/?)'],
+    ['/HOSTING', '/hosting(/?)'],
+    ['/PRIVACY%26POLICY/', '/privacy%26policy(/?)'],
+    ['/UNIVERSITY/COURSE-A/INTRO/PART-1', '/university/:path*'],
+  ];
+  for (const [path, source] of cases) {
+    assert.equal(firstMatch(path)?.source, source, path);
+  }
+});
 
 test('university wildcard covers the bare prefix and nested paths without a shadowed duplicate', () => {
   const universityRules = redirects.filter((rule) => rule.source.startsWith('/university'));

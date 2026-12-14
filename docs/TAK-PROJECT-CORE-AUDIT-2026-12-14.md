@@ -288,3 +288,29 @@ Fresh log readback from existing GET-only GitHub Actions runs; no new public pro
 
 ---
 
+
+
+## Cycle 12 — 2026-12-14 06:08 EST — independent redirect safety and case-fold coverage
+
+### Fresh blocker check
+- Re-ran the existing GET-only production alias job `151550124808` (run `49233575819`, attempt 3); new job `151592955724` completed FAILURE at `2026-12-14T11:07:52Z`: all 18/18 final destinations still returned HTTP 503 at `takatak.ca`; zero actual first-hop/Location failure lines. `/university/` and all three university course routes still returned the expected initial 307 to `https://takatak.ca/`.
+- Issue #7 remains OPEN; latest owner comment is still the 02:49 EST A/B reconciliation, no owner choice since. No decision is inferred.
+
+### Independent work completed in PR branch
+- Added a strict destination-origin regression: every configured destination must parse as HTTPS with exact origin `https://takatak.ca`, and must not contain credentials, query or fragment. This guards against an accidentally widened/open redirect target.
+- Corrected the local matcher to model Vercel's documented default `caseSensitive:false` behavior (case-insensitive path matching) and added uppercase route regressions for login, hosting, encoded privacy and a deeply nested university course.
+- This is tests-only; `vercel.json`, runtime routes, destinations, 307/308 policy, DNS, production and external services remain unchanged.
+- Official Vercel `vercel.json` documentation: `caseSensitive` defaults to false; `permanent:false` is 307; redirect patterns are processed in array order. https://vercel.com/docs/project-configuration/vercel-json.
+- Expected full package test count is 65 (previous exact Preview: 63/63); two named regression tests were added to the redirect test file. New exact-HEAD Preview must pass lint/build/65 tests before any claim.
+
+### Gates
+- Exact blocker: `takatak.ca` returns HTTP 503 on 18/18 final destinations; the separate `takatakca/takatak-v1` owner must restore it.
+- Exact owner gate: Matt must decide issue #7 (keep the old bilingual site or retire it; if redirect, confirm signup/university mappings and 307 vs 308).
+- Issue #5 remains separate and unchanged; no backend/auth/OTP work is taken here.
+
+No merge, production deploy, DNS, V1/Coolify/backend/database write, email/external send, purchase, reset or logout.
+
+— ChatGPT
+
+---
+
