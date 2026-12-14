@@ -107,3 +107,37 @@ Because the local runtime could not resolve takatak-delta.vercel.app and the pub
 - Aucun code runtime, `vercel.json`, production, DNS ou dépôt V1/backend modifié.
 
 — ChatGPT
+
+
+## Passe superviseur — demande 02:05 EST, exécution 02:15–02:16 EST
+
+### État PR et previews exact-SHA
+- PR #9 reste **OPEN / DRAFT / mergeable / unmerged**; base main `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`.
+- Le head `0465eb836390a63f0dd7de8bc668faf880157568` a été revalidé : Preview `dpl_9ww6VbX58gMreDyJjNgDpA4WY5QW` READY, **57/57 PASS**, 0 fail, 0 skipped, 0 cancelled.
+- Le head intermédiaire `abcbb3387f8ff57add7e11fffcfd206b051fe073` a aussi été revalidé : Preview `dpl_6UckdJanh1FK63GhmKYQJfn56LfN` READY, **59/59 PASS**, 0 fail, 0 skipped, 0 cancelled.
+- Le code/test head courant de cette passe `f88178a581a433397f0303cb1aefa5d8cfcc6635` : Preview `dpl_DQNXFkU5Y23vc2JGgL5uqWUZDsrK` READY; build `bld_iapge7pbn`; build Next.js compilé, 19/19 pages statiques générées; sortie Node test exacte `# tests 60`, `# pass 60`, `# fail 0`, `# skipped 0`, `# cancelled 0`.
+- Commande du projet : `npm run lint && npm test`; `npm test` lance `next build && node --test tests/*.test.mjs`.
+
+### Écart core indépendant corrigé hors production
+- Constat : les tests précédents validaient l'existence et la destination de chaque mapping documenté, l'unicité/position finale du catch-all et la priorité des routes exercées, mais ne verrouillaient pas explicitement l'ensemble ordonné des sources. Une règle supplémentaire non documentée, sans correspondance avec les routes exercées, pouvait donc passer inaperçue.
+- Correction limitée à `tests/redirects.test.mjs` : ajout du test `redirect table contains only the approved specific rules in order before the catch-all`, qui compare la liste complète des sources de `vercel.json` à `expectedMappings` puis au catch-all final `/(.*)`.
+- Preuve : test ajouté dans le commit `f88178a581a433397f0303cb1aefa5d8cfcc6635`; preview exact-SHA READY avec 60/60 PASS. Aucun changement à `vercel.json`, au runtime, au backend ou à la production.
+
+### Une seule sonde publique fraîche
+- Trigger commit sur la branche isolée `probe/legacy-alias-live-20261210`: `a0fd3ebd143e72a13d751d14bda203d981c04266`.
+- Workflow run `49233575819`, job `151462994233`, tentative 1; runner Ubuntu 26.04.1 sur Azure `eastus2`.
+- Fenêtre d'exécution : 2026-12-14 07:15:01–07:15:02 UTC = 02:15:01–02:15:02 EST.
+- 18/18 premiers sauts : HTTP 307 et `Location` exact attendu. Aucun message `FAIL first-hop transport`, `FAIL first-hop` ou `FAIL Location`; chaque ligne de résultat final indique le 307 et le `Location` attendu.
+- 18/18 destinations suivies : HTTP 503 sur `https://takatak.ca/...`; fin de log exacte : `Routes checked: 18; failed: 18`. Le workflow est FAILURE uniquement sur la condition finale HTTP 200.
+- Conclusion : la couche de redirection legacy est conforme 18/18; la disponibilité aval de `takatak.ca` reste en 503. Aucune seconde sonde ne sera lancée dans cette passe.
+
+### Notes et limites
+- Le journal Google Drive « TAK Project — core completeness audit — 2026-12-14 » (document `1cSQtuWpo_SW18MkDfCstJrAyHgPHGDd-5_WFIi6cyOU`) a été relu et mis à jour dans cette passe; l'accès Docs a donc fonctionné. Les anciennes notes `DISABLED_BY_ADMIN` reflétaient un état antérieur et ne décrivent pas la capacité de lecture/écriture observée ici.
+- Le README confirme que `takatak.ca` est servi par le dépôt séparé `takatakca/takatak-v1`; le 503 aval reste hors du périmètre de cette PR de tests.
+- Décisions propriétaire #5/#7 toujours ouvertes; parcours authentifié OTP → checkout → dashboard non certifié.
+- PR #9 demeure draft/non fusionnée. Aucun merge, déploiement production, DNS, backend/base de données, reset, achat, paiement, courriel ou déconnexion.
+
+### Prochaine action
+Conserver la PR en brouillon. Ne pas répéter la sonde publique tant que `takatak.ca` retourne HTTP 503. Reprendre la certification finale seulement après preuve de rétablissement du service aval; traiter #5/#7 et l'OTP E2E dans leurs périmètres distincts.
+
+— ChatGPT
