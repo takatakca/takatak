@@ -86,7 +86,7 @@ test('each non-root documented route is handled by its specific rule before the 
     ['invoices', '/invoices(/?)'],
     ['privacymanager', '/privacymanager(/?)'],
     ['privacy&policy', '/privacy&policy(/?)'],
-    ['university', '/university(/?)'],
+    ['university', '/university/:path*'],
     ['university/course-a', '/university/:path*'],
     ['university/course-b', '/university/:path*'],
     ['university/course-c', '/university/:path*'],
