@@ -1,3 +1,25 @@
+## Cycle 7 — 2026-12-14, 03 h 41 HNE (ChatGPT)
+
+### Validation exacte du HEAD et étape LIVE suivante
+- PR #9 relue : OPEN / DRAFT / mergeable / non fusionnée; HEAD `3b269674017c95a8296168d511ed3e96fa3c4311`, base `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`; compare = 21 ahead / 0 behind; 4 fichiers seulement : WORKLOG.md, HANDOFF_STATUS_TASK_QUEUE.md, TAK-PROJECT-CORE-AUDIT-2026-12-14.md et tests/redirects.test.mjs.
+- Vercel Preview exact-HEAD : deployment `dpl_nLtRHRgaFddzj5HkDFjbxzHh8cNE`, URL `https://takatak-8uiopmfn6-takatakcas-projects.vercel.app`, alias de branche `https://takatak-git-agent-tak-project-core-t-27ffa0-takatakcas-projects.vercel.app`, target preview, état READY, commit SHA exact `3b269674017c95a8296168d511ed3e96fa3c4311`, projet Next.js `takatak`. Vercel build logs relus : `npm run lint && npm test`; Next.js 15.5.29; 19/19 pages statiques; 60 tests, 60 pass, 0 fail, 0 skipped, 0 cancelled; build completed / deployment completed. Aucun workflow GitHub Actions pull_request associé au SHA.
+- Contrôle HTTP indépendant de `https://takatak.ca/` via lecteur web : erreur interne de l'outil, sans réponse HTTP observable. Cette erreur n'est pas interprétée comme un statut 503 ni comme une récupération. Aucun suivi de route aval ni nouvelle matrice finale n'a été lancé.
+- Dernière preuve réseau exploitable reste run `49233575819` / job `151462994233`: 18/18 premiers sauts 307 + Location exacte, puis 18/18 destinations HTTP 503; query-only `49237595787` / job `151476110801`: SUCCESS 5/5. Ne pas répéter les suivis aval tant que le propriétaire de `takatakca/takatak-v1` n'a pas fourni une preuve indépendante de rétablissement de `takatak.ca`.
+
+### État exact des blocages
+- **Matt / issue #7** : décision explicite requise entre conserver le site autonome FR/EN (avec recette bilingue et correction des actions/liens incomplets) ou retirer l'ancien site par redirection. Si retrait : confirmer `/signup/* → /register`, `/university/* → /` et 307 temporaire vs 308 permanent. Aucun choix n'est présumé.
+- **Propriétaire du service takatak-v1** : rétablir `takatak.ca` et fournir une preuve de disponibilité avant la certification finale 18/18 HTTP 200, contenu/destination, absence de boucle et SHA servi. Ce service est hors du dépôt et hors des écritures de cette PR.
+- **Issue #5** : architecture PostgreSQL/Coolify vs TAKATAK AUTH, disposition des comptes historiques et compte/environnement test OTP→checkout→dashboard restent des gates distincts; aucun test authentifié n'est lancé dans ce chantier.
+- **Google Drive** : le statut du répertoire de plugins avait indiqué DISABLED_BY_ADMIN, mais les actions directes Google Docs sont utilisables dans cette session : lecture du document canonique réussie. Le journal Drive sera synchronisé séparément après ce commit.
+
+### Action et limites
+- Mise à jour documentaire seulement sur la branche PR existante; aucun runtime, `vercel.json`, destination, code 307, DNS, backend/V1, base, secret ou réglage Vercel modifié.
+- PR #9 reste brouillon/non fusionnée; aucun déploiement production, courriel/envoi externe, achat/paiement, reset ou déconnexion.
+
+— ChatGPT
+
+---
+
 ## Cycle 6 — 2026-12-14, 03 h 32 HNE (ChatGPT)
 
 ### Revalidation des blocages externes
