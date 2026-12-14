@@ -587,3 +587,23 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 - PR #9 current HEAD at this correction: `bb2f478356abcc08fe6c960a1c77d8e9e99091ba`, OPEN / DRAFT / mergeable / unmerged. Exact Preview `dpl_J9H7aXw4EGRcdCPpUSzkR8QjZPp7` is BUILDING; parent `b17ec62` Preview was READY with 65/65.
 - Matt / issue #7 still must choose A/B and approve the Search/Transfer/chat mapping or redirect set and 307/308. V1 service owner still must restore `takatak.ca` (latest 18/18 final HTTP 503); Vercel SSO still blocks unauthenticated Preview HTTP.
 - No code change in V1 or legacy runtime, no form submission, no email, no payment, no registrar/DNS operation, no merge, production deployment, reset or logout.
+
+
+## Cycle 25 — 2026-12-14 06:40 EST — final live probe + corrected CTA destination inventory
+
+### Fresh live evidence
+- GET-only run `49277319054`, job `151610752895`, tested the exact READY Preview parent `b17ec629af914806c12afe9ae8cad639ac52542f`: 18/18 legacy routes returned first-hop HTTP 307 + exact expected Location; 18/18 final destinations returned HTTP 503 on `takatak.ca`; uppercase fallback 4/4 passed. Exact Preview HTTP route checks were skipped because Vercel SSO returned HTTP 302; no bypass attempted. No route reached HTTP 200.
+- Query/login-return matrix `49276683598`: 13/13; malformed-path origin matrix: 10/10. No further downstream probe until the separate target service is restored.
+
+### Corrected destination inventory (read-only V1 source)
+- Legacy Search candidate: V1 `/domain` → `CategorySalesPage` → `DomainSearchDialog/DomainSearchOverlay`, which launches availability/price search on `/checkout` and has a managed-request fallback.
+- Legacy Transfer candidate: V1 public bilingual `/transfert` → `LegacyTransferRequestForm`; supports website/domain/both and posts a request to `POST /api/public/website-requests`. It is a request intake only, not an automatic registrar/site transfer; page/form explicitly state no payment and no DNS/registrar change. Do not confuse it with the V1 domain pricing tier or Marketplace CTA.
+- Runtime caveat: V1 `docs/00-LEGACY-HOST-TRANSFER-TRANSITION.md` says live Lead Inbox receipt is not confirmed; last documented production audit (2026-11-20) recorded `503 not_enabled`. The workflow `Managed transfer intake (read-only quote)` is active and a source QA script exists, but no current-main run was surfaced in the commit workflow list; no form was submitted. No email/notification triggered.
+- Legacy Hosting chat candidate: legacy `/hosting` button has no handler; V1 `/hosting` secondary CTA calls `openLiveChat`. Candidate only, no mapping applied.
+- Correction to Cycle 23: a dedicated V1 `/transfert` request route **does** exist. Its live intake is not certified, and it does not perform the transfer automatically. Candidate mapping still requires Matt's approval.
+
+### Exact PR / owner gates
+- PR #9 HEAD at note time `9645f180e425b5e77bfb26fc6ad42b761a675695`, base `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`; OPEN / DRAFT / mergeable / unmerged, 45 ahead / 0 behind, five files. Exact Preview `dpl_8TNGL5FfAyQVec9DrJC6Y4ucnJNS` was BUILDING at note time; parent `b17ec62` Preview READY with 65/65.
+- Matt / issue #7: choose keep bilingual site or retire it; approve Search → /domain, Transfer → /transfert, chat → V1 live chat (or alternatives), plus signup/OTP/university mapping and 307 vs 308. No choice inferred.
+- Matt / issue #5: auth architecture, historical-account disposition and authorized OTP → checkout → dashboard test account/environment. Separate V1 owner: restore `takatak.ca` before 18/18 final HTTP 200/content/loop/served-SHA certification.
+- No merge, production deployment, DNS, V1/backend/Coolify/database mutation, form submission, email/external send, purchase/payment, reset or logout.
