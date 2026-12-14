@@ -226,3 +226,26 @@ Fresh log readback from existing GET-only GitHub Actions runs; no new public pro
 
 ---
 
+
+
+## Cycle 9 — 2026-12-14 04:50 EST — shadowed university rule cleanup
+
+### Fresh checkpoint and independent code/test review
+- Re-read PR #9, latest PR discussion, issues #5/#7, WORKLOG top, shared TAKATAK skills index, redirect audit/handoff, `vercel.json`, `tests/redirects.test.mjs`, `docs/REDIRECT_MAP.md` and the canonical Drive journal. PR remained OPEN / DRAFT / unmerged at HEAD `763789ba05d629c91ee98103f7640f693bc48095`; 22 ahead / 0 behind before this change; owner decisions #5/#7 remain absent.
+- Found a redundant/shadowed route: `/university/:path*` is a zero-or-more wildcard and already covers `/university`, `/university/`, and nested paths. The later `/university(/?)` rule had the same destination but could never be the first match. Official Vercel configuration describes `:path*` as a wildcard; Next.js path-pattern docs define `*` as zero-or-more. Sources: https://vercel.com/docs/project-configuration/vercel-json and https://nextjs.org/docs/app/api-reference/file-conventions/proxy.
+- A local deterministic check of the existing test matcher confirmed the first match for bare prefix, trailing slash, and nested paths is always `/university/:path*`; the separate base rule is unreachable. This is a test/config hygiene issue, not an owner policy choice: no destination, status, query handling, or product route intent changes.
+
+### Change made on PR branch
+- Removed only the redundant `/university(/?)` entry from `vercel.json`; kept `/university/:path*` before catch-all, with unchanged destination `https://takatak.ca/` and `permanent:false` (307).
+- Strengthened `tests/redirects.test.mjs`: exact source inventory now rejects the shadowed duplicate; explicit regression test covers `/university`, `/university/`, a course path and a deeper nested course path; added the deep path to the general route matrix.
+- No change to any other redirect, query semantics, runtime app code, dependency, DNS, V1/Coolify/backend or production setting. PR remains draft/unmerged; only a Preview will be allowed.
+- Existing external evidence remains separate: previous GET-only probe passed 18/18 first-hop 307 + exact Location, then all 18 final targets were HTTP 503; query-only run passed 5/5. A new direct curl attempt to the Vercel Preview could not resolve DNS in the execution container, so no new HTTP result is claimed. This did not stop local/code/test work.
+
+### Next checks
+- Vercel exact-HEAD Preview must finish; read logs for lint, build, full tests and route count.
+- If successful, re-read the exact HEAD and PR diff, run a no-follow live request through an available independent runner if one exists, and retry target verification only after an independently observed recovery signal. Keep #7 owner choices explicit and unchanged.
+
+— ChatGPT
+
+---
+

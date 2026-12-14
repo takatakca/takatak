@@ -11,7 +11,7 @@ const { redirects = [], buildCommand } = JSON.parse(readFileSync('vercel.json', 
 const routes = [
   '', 'login', 'signup', 'otp', 'dashboard', 'hosting', 'domain', 'checkout',
   'invoices', 'privacymanager', 'privacy&policy', 'privacy%26policy', 'university', 'university/course-a',
-  'university/course-b', 'university/course-c',
+  'university/course-b', 'university/course-c', 'university/course-a/intro/part-1',
 ];
 
 // Minimal matcher for the patterns used here: "(/?)" optional slash, ":path*" and "(.*)" wildcards.
@@ -54,7 +54,6 @@ const expectedMappings = [
   ['/privacy%26policy(/?)', 'https://takatak.ca/privacy/'],
   ['/privacymanager(/?)', 'https://takatak.ca/privacy-manager/'],
   ['/university/:path*', 'https://takatak.ca/'],
-  ['/university(/?)', 'https://takatak.ca/'],
 ];
 
 test('redirect table contains only the documented specific rules in order before the catch-all', () => {
@@ -79,6 +78,14 @@ for (const route of routes) {
   }
 }
 
+test('university wildcard covers the bare prefix and nested paths without a shadowed duplicate', () => {
+  const universityRules = redirects.filter((rule) => rule.source.startsWith('/university'));
+  assert.deepEqual(universityRules.map((rule) => rule.source), ['/university/:path*']);
+  for (const path of ['/university', '/university/', '/university/course-a', '/university/course-a/intro/part-1']) {
+    assert.equal(firstMatch(path)?.source, '/university/:path*', path);
+  }
+});
+
 test('each non-root documented route is handled by its specific rule before the catch-all', () => {
   const routeToSource = [
     ['login', '/login(/?)'],
@@ -96,6 +103,7 @@ test('each non-root documented route is handled by its specific rule before the 
     ['university/course-a', '/university/:path*'],
     ['university/course-b', '/university/:path*'],
     ['university/course-c', '/university/:path*'],
+    ['university/course-a/intro/part-1', '/university/:path*'],
   ];
   for (const [route, source] of routeToSource) {
     for (const path of [`/${route}`, `/${route}/`]) {
