@@ -784,3 +784,26 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 No merge, production deploy, DNS/Coolify/V1/backend/database mutation, form, email/external send, purchase/payment, reset, logout, account change or SSO bypass. Inspect queued job `151665874787` only after it completes; after V1 recovery, require 36/36 final HTTP 200, correct content, no loops and attested served SHA. Keep PR #9 DRAFT/unmerged pending Matt's decisions.
 
 — ChatGPT
+
+
+## Cycle 41 — 2026-12-14 08:16 EST — latest live attempt and V1 health-check dependency
+
+### Redirect project: newest measured result
+- PR #9 checkpoint before this documentation-only update: `7b13b161a2df0357f59ddc92391da79708c7bc70`, OPEN / DRAFT / mergeable / unmerged. No redirect code, tests or runtime configuration changed.
+- Latest live alias attempt 3, run [49281236900](https://github.com/takatakca/takatak/actions/runs/49281236900), job `151665874787`, COMPLETED FAILURE. Runtime log confirms 36/36 first-hop HTTP 307 with exact Location, zero first-hop/Location mismatches, 36/36 final-target HTTP 503, and uppercase fallback 4/4 PASS. The failures are exclusively final-target status.
+- Vercel Preview [dpl_6cE9ALSt69jFmJRjsKizYWUEmaYN](https://vercel.com/takatakcas-projects/takatak/6cE9ALSt69jFmJRjsKizYWUEmaYN) is READY for parent SHA `15502932da8bad1b2c39de6e94807231c6af09eb`, target=null. The branch-filtered deployment listing after 13:10 UTC returned no Preview for later docs-only commits `6806d35`, `4952e95` or `7b13b16`; exact current-HEAD Preview is not established. SSO 302 blocks Preview route checks.
+- PR merge-validation run [49289100490](https://github.com/takatakca/takatak/actions/runs/49289100490), job `151651522732`, passed 66/66 on the PR merge ref before subsequent docs-only commits. No separate push workflow run exists for the later docs-only commits.
+
+### Related V1/Coolify dependency — source evidence, not a proven root cause
+- Current V1 main is `74b314a9d75b6689cd91802dc37adf5af0a834c5`. Read-only source readback: `scripts/container-healthcheck.cjs` still calls `/api/health/ready`; the route returns HTTP 503 unless PostgreSQL and Supabase checks are `ok`. This creates a plausible liveness/readiness coupling that could make a live container unhealthy during dependency outage, but the generic public Coolify 503 does not prove this is the actual cause.
+- Existing V1 PR [#603](https://github.com/takatakca/takatak-v1/pull/603) is OPEN / DRAFT / unmerged, head `94fd9708d7a874cf43d8dc637e2b945a38b19a48`, base `d807861abd15748d081d37f6f33cae568382ae65`. CI [49205460674](https://github.com/takatakca/takatak-v1/actions/runs/49205460674) and image build [49205460738](https://github.com/takatakca/takatak-v1/actions/runs/49205460738) are SUCCESS. Compare with current main `74b314a`: branch diverged, 6 ahead / 2 behind, merge base `d807861`. Candidate adds process-only `/api/health/live` and changes Docker HEALTHCHECK to liveness while preserving strict `/api/health/ready`; it is not merged, not built into a production release and not live-certified. No rebase/merge/change was made; the separate V1 source/CI hold remains active.
+- Current-main Coolify production deploy run [49294874584](https://github.com/takatakca/takatak-v1/actions/runs/49294874584), job `151671485460`, and artifact validation [49294874587](https://github.com/takatakca/takatak-v1/actions/runs/49294874587), job `151671485885`, were QUEUED at the latest read. These were not triggered by this redirect continuation; no production deployment result is claimed. Read-only monitoring only.
+- V1 health run [49281329749](https://github.com/takatakca/takatak-v1/actions/runs/49281329749) continues to show `/api/health` and `/api/health/ready` HTTP 503 Coolify HTML, missing `X-TAKATAK-Release`. The V1/Coolify owner must inspect resource-domain attachment, app/container state, health-check and runtime logs.
+
+### Remaining owner gates / safety
+- Matt #7: retain bilingual legacy site or retire by redirect; approve ambiguous destinations and 307 vs 308.
+- Matt #5: choose backend/auth architecture and historical-account disposition; authorize OTP E2E test account/environment.
+- No merge, production deployment, DNS/Coolify/V1/backend/database mutation, form submission, email/external send, purchase/payment, reset, logout, account change or SSO bypass.
+- Next: monitor the already-queued runs read-only; after V1 owner recovery, require 36/36 final HTTP 200, expected content, no loops and exact served SHA. Keep PR #9 DRAFT/unmerged pending owner decisions.
+
+— ChatGPT
