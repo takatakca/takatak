@@ -868,3 +868,13 @@ Le blob courant de `vercel.json` lu pendant cette passe était `6839467176ef4067
 - HEAD PR #9 `6709526...` : Preview exact READY, 65/65 tests; PR OPEN / DRAFT / non fusionnée.
 - Blocages: Matt #7 (site bilingue ou redirections, signup/OTP/university, 307/308); Matt #5 (architecture, comptes historiques, compte test E2E); propriétaire V1 (rétablir `takatak.ca`, 18/18 destinations finales HTTP 503). SSO 302 empêche la vérification HTTP anonyme du Preview.
 - Aucun merge, déploiement production, DNS, écriture V1/backend/Coolify/base, courriel/envoi externe, achat/paiement, reset ou déconnexion.
+
+
+## Cycle 23 — 2026-12-14 06:37 EST — domain/hosting CTA comparison
+
+- Legacy /domain has no active search widget (Upmind block commented out); only its /checkout link is active. V1 /domain uses CategorySalesPage and a working DomainSearchDialog/DomainSearchOverlay; its live search opens /checkout with a typed domain and has a managed-request fallback.
+- V1 domain secondary CTA points to /marketplace/post-project; although pricing lists a transfer tier, no dedicated transfer-in action was established. Do not map legacy Transfer without Matt's approval.
+- Legacy /hosting chat button is inert; V1 /hosting's shared CTA invokes openLiveChat. Candidate only, no mapping changed.
+- Exact current PR HEAD b17ec629 Preview READY 65/65. Fresh alias run 49276828334: 18/18 first hops 307, 18/18 final 503, uppercase 4/4; Preview HTTP SSO 302 SKIP. Query 13/13; malformed-path 10/10.
+- Matt #7: decide A/B and approve Search/Transfer/chat targets or redirect mappings/307-308. Matt #5: auth architecture, account disposition and E2E test account. V1 owner: restore takatak.ca before final certification.
+- No merge, production deployment, DNS, V1/backend/Coolify/database change, email, purchase, reset or logout.
