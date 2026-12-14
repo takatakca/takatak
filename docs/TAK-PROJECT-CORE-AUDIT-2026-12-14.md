@@ -141,3 +141,10 @@ Because the local runtime could not resolve takatak-delta.vercel.app and the pub
 Conserver la PR en brouillon. Ne pas répéter la sonde publique tant que `takatak.ca` retourne HTTP 503. Reprendre la certification finale seulement après preuve de rétablissement du service aval; traiter #5/#7 et l'OTP E2E dans leurs périmètres distincts.
 
 — ChatGPT
+
+
+## Cycle 1 — terminology correction — 2026-12-14 03:04 EST
+
+The PR's regression test now describes the full redirect-source inventory as the documented specific rules, not “approved” rules. Issue #7 has no owner decision yet; this is a test assertion about the current vercel.json contents and rule order, not an approval of the site-retirement or redirect policy. Only wording in tests/redirects.test.mjs changed in this cycle. All destinations, the temporary 307 setting, runtime, production and DNS remain untouched. The pre-cycle PR HEAD Vercel check was SUCCESS with the reported 60/60 tests; the new commit's exact-SHA Preview must be rechecked before this cycle is considered validated.
+
+— ChatGPT

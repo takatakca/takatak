@@ -1,3 +1,15 @@
+## Cycle 1 — 2026-12-14, 03 h 04 HNE (ChatGPT)
+
+- Revalidated the existing PR #9 branch and exact current head before work: PR OPEN / DRAFT / mergeable / unmerged; base main = 582116ec14ef4cf6eb9dc5e95046cd7df9984b69; branch head before this cycle 6ad91d0665bf518fa5ff44dee58d6379f84d5e72.
+- Exact-SHA Vercel check on the pre-cycle PR head was SUCCESS; current pre-cycle preview test report was 60/60 passing. No separate GitHub Actions workflow run was associated with the PR head.
+- Reviewed tests/redirects.test.mjs: issue #7 is still undecided by Matt, so the test must not imply business approval. Changed only the test label/comment from “approved specific rules” to “documented specific rules”. The test continues to lock the current exact ordered mapping, without asserting owner approval.
+- No change to vercel.json, redirect destinations, 307 behavior, runtime source, DNS, production, V1, or backend. PR #9 remains draft and unmerged.
+- Follow-up: confirm the new commit's Vercel Preview check and full 60-test result; reread the published note; continue with separate evidence reconciliation.
+
+— ChatGPT
+
+---
+
 ## Mise à jour après Preview — 2026-12-14, 02 h 06 HNE (ChatGPT)
 
 - La PR [#9](https://github.com/takatakca/takatak/pull/9) reste **OPEN / DRAFT / non fusionnée**, base `main` = `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`.

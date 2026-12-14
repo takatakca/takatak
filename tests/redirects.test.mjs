@@ -39,7 +39,7 @@ test('the catch-all rule is last and unique', () => {
   assert.equal(redirects.filter((rule) => rule.source === '/(.*)').length, 1);
 });
 
-// Lock the complete existing mapping table, rather than allowing the catch-all to
+// Lock the complete current documented mapping table, rather than allowing the catch-all to
 // make a missing or misdirected specific rule look like a passing route.
 const expectedMappings = [
   ['/hosting(/?)', 'https://takatak.ca/hosting/'],
@@ -57,7 +57,7 @@ const expectedMappings = [
   ['/university(/?)', 'https://takatak.ca/'],
 ];
 
-test('redirect table contains only the approved specific rules in order before the catch-all', () => {
+test('redirect table contains only the documented specific rules in order before the catch-all', () => {
   const expectedSources = [...expectedMappings.map(([source]) => source), '/(.*)'];
   assert.deepEqual(redirects.map((rule) => rule.source), expectedSources);
 });
