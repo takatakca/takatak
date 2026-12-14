@@ -1,3 +1,27 @@
+## Cycle 11 — 2026-12-14 05:00 EST — exact Preview + fresh GET-only live reruns
+
+### Code, configuration and Preview
+- PR #9 current code/config HEAD `729ede32a361ffef9f2a042ae52f2ae0c4786fb6`; PR OPEN / DRAFT / mergeable / unmerged. Compare before this note: 24 ahead / 0 behind; five files in diff.
+- The corrected Vercel Preview for exact SHA `729ede32a361ffef9f2a042ae52f2ae0c4786fb6` is READY: deployment `dpl_RZ9qH1TB2JFGVeJCGxPnPQ2dz8eN`, URL https://takatak-420b80f21-takatakcas-projects.vercel.app, target preview, exact commit SHA verified.
+- Logs: `npm run lint && npm test`; ESLint passed; Next.js 15.5.29 compiled; 19/19 static pages; `# tests 63`, `# pass 63`, `# fail 0`, `# skipped 0`, `# cancelled 0`; Build Completed and Deployment completed.
+- The config is valid JSON with 12 specific redirects + one final catch-all. The only university rule is `/university/:path*`; removed the shadowed duplicate `/university(/?)` without changing the target `https://takatak.ca/` or temporary 307. Regression test 61 asserts bare prefix, slash, course, and deep nested paths all select the wildcard; the general route matrix includes the deeper path.
+- A prior interim commit `d38e2ed` had been rejected before build with `Invalid vercel.json file provided` due to an extra brace. This was corrected in `729ede3`, JSON parsed successfully, and the corrected exact-SHA Preview is READY. The rejected commit never deployed to production.
+
+### Fresh direct GET-only production-alias probes
+- Re-ran the existing read-only workflow job `151462994233` (run `49233575819`, attempt 2); new job `151550124808`; completed FAILURE because the final target failed, not because of the legacy redirect. At `2026-12-14T09:57:13Z`, 18/18 routes passed the initial HTTP 307 + exact Location assertions (zero actual first-hop/Location failure lines); 18/18 followed destinations then returned HTTP 503 on `takatak.ca`, one redirect each. The run checks root, hosting, domain, checkout, login, signup, OTP, dashboard, invoices, both privacy encodings, privacy manager, university and three courses, and unknown path.
+- Re-ran the existing query-only workflow job `151476110801` (run `49237595787`, attempt 2); new job `151551473130`; SUCCESS. Logs show 5/5 first-hop 307 + exact query-preserving Location for hosting, login/next, encoded privacy, university course and unknown path, timestamp `2026-12-14T09:59:28Z`.
+- Direct access to the PR Preview from the execution container could not resolve its hostname (DNS resolution failure); web reader also returned internal error for both Preview and `takatak.ca`. No HTTP status is claimed from those two attempts. The GitHub-hosted runner provides the fresh direct first-hop and destination evidence above; the Preview itself is verified by Vercel state and build logs.
+
+### Remaining gates and boundaries
+- Target status is still HTTP 503 on the fresh runner attempt; therefore no 18-route final HTTP 200/content/revision certification and no 100% LIVE completion claim.
+- Matt / issue #7 still must choose the old bilingual site vs retirement by redirect, and explicitly confirm `/signup/* → /register`, `/university/* → /`, and 307 vs 308. No choice inferred.
+- The separate `takatakca/takatak-v1` owner must restore `takatak.ca`; continue independent tests and documentation rather than touching that service.
+- No merge, production deployment, DNS, V1/Coolify/backend/database mutation, external email/send, purchase, reset or logout.
+
+— ChatGPT
+
+---
+
 ## Cycle 10 — 2026-12-14 04:54 EST — Preview rejection corrected
 
 - The first Cycle 9 commit `d38e2ed0636454c524fa3b17f3b2ac1e33f38506` was rejected by Vercel before build: deployment `dpl_k86Y3eGdGuzow6o1UJtkdFdxxQHB` state ERROR, message `Invalid vercel.json file provided`. Inspection found an extra opening brace left before the catch-all when removing the duplicate rule. No tests were run by that rejected deployment and no production environment was touched.
