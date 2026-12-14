@@ -45,7 +45,7 @@ jobs:
           check "/hosting/?takatak_probe=keepme" "https://takatak.ca/hosting/?takatak_probe=keepme"
           check "/login/?next=%2Fcheckout&takatak_probe=keepme" "https://takatak.ca/login/?next=%2Fcheckout&takatak_probe=keepme"
           check "/login/?redirect=%2Fcheckout%2F" "https://takatak.ca/login/?redirect=%2Fcheckout%2F"
-          check "/login/?redirect=/checkout/" "https://takatak.ca/login/?redirect=/checkout/"
+          check "/login/?redirect=/checkout/" "https://takatak.ca/login/?redirect=%2Fcheckout%2F" # Vercel canonicalizes raw slashes in query values to %2F
           check "/privacy%26policy/?takatak_probe=keepme" "https://takatak.ca/privacy/?takatak_probe=keepme"
           check "/university/course-a/?takatak_probe=keepme" "https://takatak.ca/?takatak_probe=keepme"
           check "/legacy-query-probe-unknown/?takatak_probe=keepme" "https://takatak.ca/?takatak_probe=keepme"
