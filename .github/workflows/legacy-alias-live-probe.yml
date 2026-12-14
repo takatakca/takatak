@@ -101,4 +101,32 @@ jobs:
           done
           echo "Routes checked: ${#routes[@]}; failed: $failures"
           rm -rf "$tmpdir"
-          [[ "$failures" -eq 0 ]]
+          # Additional read-only probes for Vercel's default case-insensitive path matching.
+          case_routes=(
+            "/LOGIN/|https://takatak.ca/login/"
+            "/HOSTING|https://takatak.ca/hosting/"
+            "/PRIVACY%26POLICY/|https://takatak.ca/privacy/"
+            "/UNIVERSITY/COURSE-A/INTRO/PART-1|https://takatak.ca/"
+          )
+          case_failures=0
+          for entry in "${case_routes[@]}"; do
+            IFS='|' read -r route expected <<< "$entry"
+            headers="$(mktemp)"
+            if code="$(curl --silent --show-error --connect-timeout 4 --max-time 12 --output /dev/null --dump-header "$headers" --write-out '%{http_code}' "${base}${route}")"; then
+              rc=0
+            else
+              rc=$?
+            fi
+            location="$(awk 'tolower($1) == "location:" { sub(/\r$/, ""); $1 = ""; sub(/^[[:space:]]+/, ""); value = $0 } END { print value }' "$headers")"
+            rm -f "$headers"
+            if [[ "$rc" -ne 0 || "$code" != "307" || "$location" != "$expected" ]]; then
+              echo "FAIL case-insensitive: $route expected 307 $expected got code=$code Location=$location curl_exit=$rc"
+              case_failures=$((case_failures + 1))
+            else
+              echo "PASS case-insensitive: $route => 307 $location"
+            fi
+          done
+          echo "Case-insensitive routes checked: ${#case_routes[@]}; failed: $case_failures"
+          total_failures=$((failures + case_failures))
+          echo "Total failed checks: $total_failures"
+          [[ "$total_failures" -eq 0 ]]
