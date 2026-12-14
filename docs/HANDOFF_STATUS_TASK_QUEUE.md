@@ -1,3 +1,20 @@
+## Mise à jour après Preview — 2026-12-14, 02 h 06 HNE (ChatGPT)
+
+- La PR [#9](https://github.com/takatakca/takatak/pull/9) reste **OPEN / DRAFT / non fusionnée**, base `main` = `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`.
+- Le head de code/test `802dbaf24dfefa2c85b08389410ba363c55fee7a` a le statut Vercel **SUCCESS**, déploiement Preview [8QxG8R3hXZBE5guNsoCagqCLsFhX](https://vercel.com/takatakcas-projects/takatak/8QxG8R3hXZBE5guNsoCagqCLsFhX), terminé à 2026-12-14 07:05:08 UTC (02:05:08 HNE). Le build command du dépôt est `npm run lint && npm test`; `npm test` exécute `next build && node --test tests/*.test.mjs`.
+- Comptage actuel du suite : **59 tests** (build.test.mjs 19; config.test.mjs 3; redirects.test.mjs 37). Les deux variantes `/privacy%26policy` et `/privacy%26policy/` ont été ajoutées au matcher. Preview green signifie que la commande de build/lint/tests sur le code de test a terminé en succès; ce résultat n'est pas une preuve d'accessibilité du domaine final.
+- Relecture après publication : branche `agent/tak-project-core-tests-20261214` contient les 4 fichiers modifiés (tests, worklog, handoff, audit); vérification de présence des passages mis à jour effectuée. Le matcher autonome réussit 31/31 variantes route/slash et 3/3 cas root/inconnu.
+- Sonde GET-only la plus récente [#49231073978](https://github.com/takatakca/takatak/actions/runs/49231073978), job `151454912980`, us-west-2, 01:56:48–01:56:49 HNE : 18/18 premiers sauts `HTTP 307` + `Location` exact; après suivi, 18/18 destinations finales `HTTP 503` sur `takatak.ca`. La disponibilité finale reste donc KO. Ne pas répéter la sonde jusqu'au rétablissement de la cible.
+- Le README de ce dépôt confirme que `takatak.ca` est servi par le service distinct `takatakca/takatak-v1`; la réparation du 503 doit se faire dans son fil/service propriétaire, hors de ce dépôt.
+- `main` reste `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`, check Vercel SUCCESS mais aucun workflow Actions `push` trouvé pour ce SHA. Le check de déploiement seul ne remplace pas la preuve HTTP.
+- Google Drive / Docs : connecteur recherché à nouveau, `status=DISABLED_BY_ADMIN`, `installation_policy=NOT_AVAILABLE`, `installed=false`. Aucun connecteur disponible dans cette session; aucune sync ni relecture du document Google Docs précédemment référencé. Action admin : réactiver le connecteur, lire le document existant, mettre à jour puis relire les notes dans le dossier TAKATAK.
+- Matt : décision #7 (maintien bilingue ou retrait, cibles /signup et /university/*, 307 vs 308); décision #5 (Coolify PostgreSQL ou TAKATAK AUTH et sort des comptes historiques). Parcours authentifié OTP → checkout demandé → dashboard toujours non testé, compte test à autoriser explicitement.
+- Aucun merge, déploiement production, changement DNS/configuration Vercel, écriture V1/backend, secret/donnée personnelle, achat/paiement, reset/déconnexion ou courriel.
+
+— ChatGPT
+
+---
+
 ## Reprise de continuité — 2026-12-14, 02 h 04 HNE (ChatGPT)
 
 **Périmètre et état GitHub**

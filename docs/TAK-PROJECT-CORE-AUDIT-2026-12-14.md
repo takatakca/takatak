@@ -95,3 +95,15 @@ Because the local runtime could not resolve takatak-delta.vercel.app and the pub
 - Aucun changement runtime, `vercel.json`, production, DNS, backend, V1, compte, secret, achat, paiement ou courriel.
 
 — ChatGPT
+
+
+## Résultat final du Preview de code — 2026-12-14, 02 h 06 HNE
+
+- PR #9 reste OPEN / DRAFT / non fusionnée; code/test head `802dbaf24dfefa2c85b08389410ba363c55fee7a`, base main `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`.
+- Vercel Preview `8QxG8R3hXZBE5guNsoCagqCLsFhX` SUCCESS à 07:05:08 UTC. `vercel.json` exécute `npm run lint && npm test`, et le script `npm test` fait `next build && node --test tests/*.test.mjs`. Le comptage des tests à ce head donne 59 (19 + 3 + 37).
+- Couverture matcher indépendante : 31/31 routes et variantes de barre oblique, plus 3/3 cas de repli.
+- Sonde publique #49231073978 : les 18 premières réponses HTTP 307 et leurs Location exactes passent; les 18 destinations finales répondent HTTP 503 sur `takatak.ca`. La disponibilité du domaine est distincte du succès de build/Preview.
+- Le connecteur Google Drive/Docs reste `DISABLED_BY_ADMIN`, `NOT_AVAILABLE`, `installed=false`; aucune sync ou relecture Google Docs dans ce passage.
+- Aucun code runtime, `vercel.json`, production, DNS ou dépôt V1/backend modifié.
+
+— ChatGPT
