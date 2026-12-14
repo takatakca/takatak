@@ -618,3 +618,22 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 - PR #9 HEAD au checkpoint `64f5465e0c1e3ef1af7e92f852ca2704f609ee70`, base `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`; OPEN / DRAFT / mergeable / unmerged, 48 ahead / 0 behind, cinq fichiers. Preview exact `dpl_BQX9s5QZiYH5fQRdYgSrTwNqFLRU` en file d'attente; parent `9645f18` READY avec 65/65 tests.
 - Candidats sous approbation Matt #7 : Search → V1 `/domain`; Transfer → V1 `/transfert` (demande seulement, Lead Inbox live à prouver); chat Hosting → V1 `openLiveChat`. Matt #5 garde les décisions auth/compte E2E. Propriétaire V1 doit rétablir `takatak.ca` avant certification finale.
 - Aucun merge, déploiement production, DNS, mutation V1/backend/Coolify/base, formulaire, courriel/envoi externe, achat/paiement, reset ou déconnexion.
+
+
+## Cycle 27 — 2026-12-14 06:45 EST — /transfert catch-all behavior verified
+
+### Exact current PR / Preview
+- PR #9 HEAD `d73e22367c030ce5d3bdc6d357b11c794d004c28`, base `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`; OPEN / DRAFT / mergeable / unmerged, 51 ahead / 0 behind, five files.
+- Exact-HEAD Vercel Preview `dpl_987i7xb77a9nXZbNRFDdhnaxzPuJ` READY. Logs: ESLint/build passed, Next.js 15.5.29, 19/19 static pages, 65/65 tests, zero fail/skip/cancel; combined status Vercel SUCCESS.
+
+### Exact legacy alias behavior for transfer path
+- Current branch `vercel.json` has 13 redirects, no explicit source/destination containing `transfert`; final catch-all is `/(.*) → https://takatak.ca/` (temporary 307). Main also has no explicit `transfert` rule.
+- Isolated first-hop workflow branch `probe/legacy-alias-query-20261214`, commit `11d2995a95b50d2378c3b938faf6ca85c317c443`, run `49278477095`, job `151614798512`: **15/15** HTTP 307 + exact expected Location, zero mismatches. New checks prove both `/transfert` and `/transfert/` currently go to `https://takatak.ca/`, not `/transfert`.
+- Therefore, if Matt chooses Option A and wants the legacy Transfer button to open the V1 request form, a relative `/transfert` link on the old alias is wrong. Use an absolute `https://takatak.ca/transfert` link or approve an explicit Vercel redirect rule; no such mapping was added.
+
+### Related evidence / blockers
+- V1 `/transfert` exists as a public bilingual request-only form for site/domain/both; no automatic transfer/payment/DNS/registrar action. Live Lead Inbox intake remains unverified (last documented production audit 2026-11-20: 503 not_enabled); no form submitted.
+- Query/login-return matrix now 15/15, including encoded/raw `redirect=/checkout/`, slash canonicalization and the two transfer paths. Malformed-path origin checks 10/10.
+- Latest full live route run `49277731121` / job `151612208407`: 18/18 first-hop 307 + exact Location, 18/18 final destinations HTTP 503, uppercase fallback 4/4; exact Preview HTTP checks skipped due Vercel SSO 302. No final HTTP 200.
+- Matt / issue #7: choose A/B and approve Search/Transfer/chat mappings or redirects, plus signup/OTP/university and 307/308. Matt / issue #5: auth architecture, historical accounts, authorized E2E account. V1 service owner: restore `takatak.ca`.
+- No merge, production deployment, DNS, V1/backend/Coolify/database mutation, form submission, email/external send, purchase/payment, reset or logout.
