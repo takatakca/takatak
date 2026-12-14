@@ -50,3 +50,36 @@ No email, SMS, external message, purchase, payment, reset, disconnect, DNS chang
 Next: allow the queued preview build to complete; inspect its build logs and exact test result; then request owner review of the draft PR. Do not merge or change production redirect behavior until issues #5/#7 are decided.
 
 — ChatGPT
+
+
+## Fresh public-route verification — 2026-12-14 01:56–01:57 EST
+
+This section supersedes the earlier preview status in this file.
+
+### Preview/test result
+- Corrected preview dpl_BGtU4vPDWufo5B6r16RYRfudZ6QE on commit a321cb83d155d6828e1dd0ae1149a2bb676fd60b reached READY.
+- Exact suite result: 57 tests, 57 passed, 0 failed, 0 skipped, 0 cancelled.
+- Later docs-only preview dpl_7ibq6Fnz6msSsGaEkpHheggEVMKv on commit 402c1a06fc581542fd59251e077ec720e8ba5845 also reached READY with 57/57 PASS, fail=0, skipped=0, cancelled=0.
+- No production deployment was triggered.
+
+### Fresh public-route probe
+Because the local runtime could not resolve takatak-delta.vercel.app and the public web reader also could not access that alias, the existing isolated GitHub Actions probe was used instead of repeating the same local network failure.
+
+- Probe branch: probe/legacy-alias-live-20261210.
+- Trigger commit: 8c3c281fb934f5041928da52758f8e0ec96532a5.
+- Workflow run: 49231073978 (Legacy alias live HTTP probe).
+- Job: 151454912980, Ubuntu 26.04.1, GitHub hosted compute in AWS us-west-2.
+- Runner execution: 2026-12-14 06:56:48–06:56:49 UTC = 01:56:48–01:56:49 EST.
+- Workflow conclusion: FAILURE, caused by final target availability.
+- All 18/18 configured legacy routes advanced past the first-hop checks, which require HTTP 307 plus the exact expected Location. There were no FAIL first-hop or FAIL Location lines.
+- All 18/18 then failed only after following the redirect, with HTTP 503 on https://takatak.ca/....
+- The log line for every route is of the form: first 307 <expected-location> => HTTP 503.
+
+### Interpretation
+- Legacy redirect mapping: verified 18/18 for current 307 + Location behavior.
+- Final public target availability: 0/18 HTTP 200; 18/18 HTTP 503 on takatak.ca.
+- This does not approve owner-gated product choices for /signup, /university/*, or 307 versus 308.
+- Authenticated OTP → checkout → dashboard remains unverified.
+- PR #9 remains OPEN / DRAFT / unmerged. Keep it draft; do not merge or change production redirect policy while downstream takatak.ca is unavailable.
+
+— ChatGPT
