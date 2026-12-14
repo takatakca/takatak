@@ -573,3 +573,17 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 - Matt / issue #5 still owns auth architecture, historical-account disposition and test-account/E2E authorization.
 - Separate V1 owner must restore `takatak.ca` before final 18/18 HTTP 200/content/loop/served-SHA certification.
 - No merge, production deployment, DNS, V1/backend/Coolify/database mutation, email/external send, purchase/payment, reset or logout.
+
+
+## Cycle 24 — 2026-12-14 06:39 EST — correction: V1 transfer request route exists
+
+### Correction to Cycle 23
+- V1 does have a dedicated public route `/transfert`: `src/app/(website)/transfert/page.tsx` renders `LegacyTransferRequestForm` in French and English. The form supports website only, domain only, or both; collects provider/contact/declared renewal date/email preference; validates consent; and submits to the existing `POST /api/public/website-requests` Lead Inbox intake.
+- This is a **request for a managed transfer**, not an automatic registrar/site transfer: the page says no automatic changes and no payment; the form does not collect passwords, EPP codes or bank details, and it does not call registrar/DNS or create checkout. The candidate mapping for the legacy Transfer CTA is therefore `/transfert`, subject to Matt's approval—not `/marketplace/post-project`.
+- Runtime caveat: V1's own `docs/00-LEGACY-HOST-TRANSFER-TRANSITION.md` says live Lead Inbox receipt is not confirmed; the last documented production audit on 2026-11-20 had `POST /api/public/website-requests` returning `503 not_enabled`. No request was submitted in this pass; no email or Lead Inbox notification was triggered. Current live intake remains unverified.
+- Revised assessment: legacy /domain Search can map to V1 /domain's DomainSearchOverlay if approved; legacy Transfer can map to V1 /transfert request intake if approved and only after live Lead Inbox availability is independently proven. Neither route is changed in this PR.
+
+### Exact PR / safety state
+- PR #9 current HEAD at this correction: `bb2f478356abcc08fe6c960a1c77d8e9e99091ba`, OPEN / DRAFT / mergeable / unmerged. Exact Preview `dpl_J9H7aXw4EGRcdCPpUSzkR8QjZPp7` is BUILDING; parent `b17ec62` Preview was READY with 65/65.
+- Matt / issue #7 still must choose A/B and approve the Search/Transfer/chat mapping or redirect set and 307/308. V1 service owner still must restore `takatak.ca` (latest 18/18 final HTTP 503); Vercel SSO still blocks unauthenticated Preview HTTP.
+- No code change in V1 or legacy runtime, no form submission, no email, no payment, no registrar/DNS operation, no merge, production deployment, reset or logout.
