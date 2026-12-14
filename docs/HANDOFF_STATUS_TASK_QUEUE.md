@@ -878,3 +878,13 @@ Le blob courant de `vercel.json` lu pendant cette passe était `6839467176ef4067
 - Exact current PR HEAD b17ec629 Preview READY 65/65. Fresh alias run 49276828334: 18/18 first hops 307, 18/18 final 503, uppercase 4/4; Preview HTTP SSO 302 SKIP. Query 13/13; malformed-path 10/10.
 - Matt #7: decide A/B and approve Search/Transfer/chat targets or redirect mappings/307-308. Matt #5: auth architecture, account disposition and E2E test account. V1 owner: restore takatak.ca before final certification.
 - No merge, production deployment, DNS, V1/backend/Coolify/database change, email, purchase, reset or logout.
+
+
+## Cycle 24 — 2026-12-14 06:39 EST — correction sur le transfert V1
+
+- Correction du Cycle 23 : V1 possède une route publique bilingue /transfert, qui rend LegacyTransferRequestForm. Elle accepte site seulement, domaine seulement ou les deux et transmet une demande au Lead Inbox via POST /api/public/website-requests.
+- Ce formulaire est une demande de transfert accompagné, pas un transfert automatique : aucun changement DNS/registrar, aucun paiement; aucun mot de passe/code EPP/donnée bancaire demandé. /transfert est la cible candidate du bouton legacy Transfer, sous réserve de l'approbation de Matt.
+- La réception live Lead Inbox n'est pas certifiée : le document V1 00-LEGACY-HOST-TRANSFER-TRANSITION indique que le dernier audit de production (2026-11-20) avait 503 not_enabled. Aucun formulaire soumis dans cette passe; aucun courriel ou notification déclenché.
+- Legacy Search → V1 /domain/DomainSearchOverlay est candidat; legacy Transfer → V1 /transfert request intake est candidat. Aucune route modifiée.
+- PR #9 HEAD bb2f478... : Preview exact en construction; parent b17ec62 READY 65/65. Matt #7 doit approuver le choix A/B et les destinations; le service V1 reste 18/18 final HTTP 503.
+- Aucun changement V1/legacy runtime, aucune demande Lead Inbox, aucun courriel, achat, paiement, DNS, merge, déploiement production, reset ou déconnexion.
