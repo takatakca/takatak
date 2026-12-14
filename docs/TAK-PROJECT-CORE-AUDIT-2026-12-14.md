@@ -637,3 +637,36 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 - Latest full live route run `49277731121` / job `151612208407`: 18/18 first-hop 307 + exact Location, 18/18 final destinations HTTP 503, uppercase fallback 4/4; exact Preview HTTP checks skipped due Vercel SSO 302. No final HTTP 200.
 - Matt / issue #7: choose A/B and approve Search/Transfer/chat mappings or redirects, plus signup/OTP/university and 307/308. Matt / issue #5: auth architecture, historical accounts, authorized E2E account. V1 service owner: restore `takatak.ca`.
 - No merge, production deployment, DNS, V1/backend/Coolify/database mutation, form submission, email/external send, purchase/payment, reset or logout.
+
+
+## Cycle 32–33 — 2026-12-14 07:02 EST — expanded live matrix, V1 origin observation and homepage CTA inventory
+
+### Redirect verification — exact current alias
+- Expanded isolated query workflow branch `probe/legacy-alias-query-20261214`, commit `3fc9bc386727b73e14d01d0c3a04495c68a649ed`, run `49281071317`, job `151623765551`: **28/28** first-hop HTTP 307 + exact Location assertions passed. The added cases cover all remaining explicit routes, deep university paths, repeated/encoded values, and external-looking `next`/`redirect` query values. Values remain opaque query parameters on the fixed `takatak.ca` origin.
+- Expanded full live route probe branch `probe/legacy-alias-live-20261210`, commit `8797fc689d12fd53838686b17ee086e02c8840e1`, run `49281236900`, job `151624319091`: **36/36** tested paths returned first-hop HTTP 307 with the expected exact Location, including slashless/slash forms, `/transfert`, deep university paths and unknown paths. All **36/36** final destinations returned HTTP 503 at `takatak.ca`; uppercase fallback **4/4** passed; exact Preview HTTP checks were skipped due Vercel SSO HTTP 302 (no bypass attempted). Job failure is exclusively final-target availability.
+- The 18 added route forms confirm that slashless paths are also handled as expected. `/transfert` and `/transfert/` remain catch-all to V1 root; no unapproved mapping was introduced.
+
+### Independent V1 production health observation
+- GET-only production observation run `49281241040`, job `151624332015`, and fresh run `49281329749`, job `151624625661`: both `GET /api/health` and `GET /api/health/ready` return HTTP 503; `X-TAKATAK-Release` is missing/unattested. Response is Coolify's 503 page identifying the application health check as failing / no available server.
+- V1 main remains `d807861abd15748d081d37f6f33cae568382ae65`. Production deploy and artifact-validation workflow runs `49281142928` and `49281143005` were SKIPPED, so no live release SHA is proven. A separate V1 live-readiness branch and an auth-next redirect-matrix branch are active; neither was modified. V1 PR #515 is closed draft; no production deployment was attempted.
+
+### Independent legacy CTA inventory — no owner decisions inferred
+- Legacy homepage chain is `src/app/page.js → Homebar → Homechoose`; layout mounts `ClientNavbar → Navbar`. `LeadServices` and `Bottomhome` are commented out.
+- `Homechoose.jsx` contains 10 active JSX button definitions (excluding the commented “Explore pricing” button), rendering **20 button instances** across hero, six Marketplace cards and Domain/Pro/Portfolio cards. None has an `onClick`, `href`, form action or navigation behavior.
+- Navbar: Domain/Hosting are links; the other category options only select a search type. Generic non-Domain submit only logs to console; Domain uses the Upmind widget. “Today's Deals” is inert despite public V1 `/deals`; Cart is static.
+- Public V1 candidates: Get Started → `/register`; Explore Marketplace → `/marketplace`; Domain Search → `/domain`; Hosting → `/hosting`; Mobile Apps → `/services/mobile-apps`; Local Listings → `/services/local-listings`; Deals → `/deals`.
+- Partial/non-equivalent: Social Platform → `/services/social-media` (V1 availability `early`); VoIP → `/services/voip` (explicitly `planned`); Lead Finder → `/services/lead-generation` is FLEXS business lead generation, not a local-provider finder. `/marketplace/search` searches packages and `/freelancers` is a recruitment form.
+- No V1 public service equivalent found for Dating, Cuba Travel or Property Management. Pro Bundle has no public one-to-one page (`/pricing` is generic; `ALL_IN_BUNDLE` is in an authenticated growth-pricing area). Portfolio Manager has no public one-to-one page (public `/seo` is a product sales page; actual `/dashboard/seo/portfolio` is access-gated).
+- Transfer candidate remains absolute `https://takatak.ca/transfert` only; it is a managed request, not an automatic registrar transfer, and Lead Inbox live receipt is unverified. Relative `/transfert` on legacy alias still catches to V1 root.
+- These are candidates for a possible Option A retention only. No code or destination mapping changed.
+
+### Owner / server blockers and safety
+- Separate V1 service owner must restore `takatak.ca` and produce a healthy exact served release SHA before final content/loop/SHA certification.
+- Matt / issue #7 still controls Option A/B and ambiguous CTA/route destinations; issue #5 controls auth architecture, historical-account disposition and authorized OTP test account/environment.
+- GitHub evidence: [PR #9 Cycle 32–33](https://github.com/takatakca/takatak/pull/9#issuecomment-7698115813), [issue #7 CTA inventory](https://github.com/takatakca/takatak/issues/7#issuecomment-7698114121), [issue #5 live blocker](https://github.com/takatakca/takatak/issues/5#issuecomment-7698114981).
+- No merge, production deploy, DNS, V1/backend/Coolify/database mutation, form submission, email/external send, purchase/payment, reset or logout.
+
+— ChatGPT
+
+---
+
