@@ -871,3 +871,33 @@ No merge, production deploy, DNS/Coolify/V1/backend/database mutation, form, ema
 - Latest live redirect result remains attempt 3: 36/36 first-hop HTTP 307 exact Location, 36/36 final HTTP 503, uppercase fallback 4/4. V1 deploy workflows failed closed before Coolify POST; artifact validation succeeded; staging reconciliation was audit-only with no mutation. Details are in Cycle 43 above.
 
 — ChatGPT
+
+
+## Cycle 45 — 2026-12-14 08:28 EST — current-head CI, Vercel rate limit and owner-issue reconciliation
+
+### Current redirect PR / CI / Preview
+- PR [#9](https://github.com/takatakca/takatak/pull/9) checkpoint before this documentation-only update: `b154f8051f0b8539c2a067223be80be39a912cbb`, OPEN / DRAFT / mergeable / unmerged; 6 changed files. The requested SHA `155029d28a2a9c8d0f6f0b2f2df0a91be07ebce5` is not present in this repository; current HEAD is authoritative.
+- Current-head PR merge-validation [49296902635](https://github.com/takatakca/takatak/actions/runs/49296902635), job `151678770042`: SUCCESS; Node 22, ESLint, Next.js 15.5.29, 19/19 static pages, `# pass 66`, `# fail 0`.
+- Combined Vercel status on `b154f8051f0b8539c2a067223be80be39a912cbb` is FAILURE with target URL `upgradeToPro=build-rate-limit`; no exact-current-HEAD Preview exists. Earlier Preview [dpl_AySMWUzUbCjgoUKZ3EAroXmFSNde](https://vercel.com/takatakcas-projects/takatak/dpl_AySMWUzUbCjgoUKZ3EAroXmFSNde) is READY for docs-only commit `e6f9785e7c7d1f48787582f1e533d6b792724bf8` (same app code/config), but later handoff/audit commits are not represented by a Preview. Earlier parent Preview dpl_6cE9 remains READY for `15502932`. SSO 302 still prevents route-level Preview checks; no bypass.
+- Vercel project-domain readback contains only verified `takatak-delta.vercel.app`; no custom `takatak.ca` or `www.takatak.ca` domain is attached to this Vercel project. No apex/www DNS or redirect change was made.
+
+### Latest live origin proof
+- Redirect alias attempt 3 [49281236900](https://github.com/takatakca/takatak/actions/runs/49281236900), job `151665874787`: 36/36 first-hop HTTP 307 with exact Location, zero first-hop/Location mismatch, 36/36 final HTTP 503, uppercase fallback 4/4 PASS.
+- Independent V1 public smoke [49279064887](https://github.com/takatakca/takatak-v1/actions/runs/49279064887), job `151665782612`: 34 locale/path pairs (17 FR + 17 EN) across 18 unique paths all HTTP 503 with HTML title “This site is not available at the moment”. This confirms the downstream outage is broad, not one redirect mapping.
+- V1 public `/api/health` and `/api/health/ready` remain Coolify HTML 503 with no `X-TAKATAK-Release`.
+
+### Exact owner-issue reconciliation
+- **Issue #7** title is “Statuer sur le rôle de l’ancien site Vercel et valider les parcours publics associés.” Matt must decide whether to retain the bilingual legacy site or retire it by redirect, and if redirecting approve ambiguous mappings (including `/signup`, `/university/*`) and 307 vs 308. The 503 is the separate downstream V1 outage; it is not the issue's title/decision.
+- **Issue #5** title is “Valider une connexion avec code et le retour vers la caisse sur l’alias Vercel.” It concerns the legacy login → checkout flow, backend/auth architecture, historical-account disposition and an authorized OTP E2E test account/environment. Latest issue comments contain no Matt decision.
+- The supplied parenthetical labels “#7 (503)” and “#5 (www→apex)” do not match the canonical issue bodies/comments in `takatakca/takatak`. No `www apex` issue was found in this repository search; the Vercel project-domain list has no custom apex/www domains. Any separate www→apex decision must be located in its own canonical record; no DNS/domain action was taken.
+
+### V1 pipeline state carried forward
+- Main CI `74b314a` and artifact validation `49295277663` passed; the immutable artifact digest/size are in Cycle 43.
+- Production deploy run `49294874584` failed the stale-main guard; deploy run `49295277827` failed because a skipped validation run `49295501558` masked successful validation `49295277663`. Both Coolify POST steps were SKIPPED; no production deploy occurred.
+- Staging reconciliation `49295277582` was audit-only and reported no mutation. Staging build/deploy run `49296105461` succeeded only through “Report unavailable staging build”; all build/upload/activate/health steps were SKIPPED. No staging deployment occurred.
+- V1 PR #603 remains a green but unmerged liveness-only candidate, 6 ahead / 2 behind current main; no rebase or V1 source/CI changes under the active hold.
+
+### Safety / next
+No merge, production deploy, DNS/Coolify/V1/backend/database mutation, form, email/external send, purchase/payment, reset, logout, account change or SSO bypass. Keep PR #9 DRAFT/unmerged. V1 owner must restore the served origin; Matt must resolve #7 and #5; the separate www→apex reference must be identified if it is a distinct decision. After origin recovery, rerun final 36/36 HTTP 200/content/no-loop/served-SHA checks.
+
+— ChatGPT
