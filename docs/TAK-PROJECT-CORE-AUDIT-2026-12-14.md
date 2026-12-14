@@ -523,3 +523,31 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 - Matt / issue #5: choose auth/backend architecture, historical-account disposition and authorize an OTP → checkout → dashboard test account/environment. No OTP request or auth E2E run.
 - Separate V1 service owner: restore `takatak.ca`; latest followed-route probe still showed 18/18 final HTTP 503. Exact Preview HTTP checks remain gated by Vercel SSO 302.
 - No merge, production deployment, DNS, V1/backend/Coolify/database mutation, email/external send, purchase/payment, reset or logout.
+
+
+## Cycle 22 — 2026-12-14 06:35 EST — fresh live alias availability recheck
+
+### Exact PR / Preview state
+- PR #9 remains OPEN / DRAFT / mergeable / unmerged. Parent HEAD `1bbc72d60f8f53a90f3e7491161fdf6cfab6292a`; base `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`; 38 ahead / 0 behind; five changed files.
+- Exact-HEAD Preview for `6709526426b2f6f13aa107ff1728001cef6292f1` was READY: ESLint/Next.js 15.5.29 pass, 19/19 static pages, 65/65 tests, zero fail/skip/cancel. New current docs HEAD `1bbc72d60f8f53a90f3e7491161fdf6cfab6292a` Preview `dpl_4ZwnJM3GqAA79MKW2xYsryxwcdXK` is QUEUED at note time.
+
+### Fresh live route evidence
+- Updated isolated GET-only workflow to target the exact Preview `https://takatak-1b7g251tz-takatakcas-projects.vercel.app`; workflow commit `0e16febc8f9e50160a10e723a35ba6f9ba0522e3`.
+- Run `49276828334`, job `151609047952`, completed FAILURE solely because final destinations are unavailable:
+  - 18/18 original paths returned first-hop HTTP 307 with exact expected Location.
+  - 18/18 final targets returned HTTP 503 on `takatak.ca`.
+  - Uppercase fallback checks: 4/4 passed (307 to root).
+  - Exact Preview route checks: SKIP because Vercel SSO returned HTTP 302; no bypass credentials used.
+- No final target returned HTTP 200; content, loop and served-SHA certification remain impossible until the downstream service is restored.
+
+### Other checks / owner decisions
+- Latest query matrix in Cycle 21: 13/13 exact first-hop HTTP 307 + expected Location, including raw `redirect=/checkout/` canonicalized by Vercel to `redirect=%2Fcheckout%2F`; V1 consumes `next`, not legacy `redirect`.
+- Malformed-path/open-redirect matrix: 10/10 same-origin/no-ambiguous redirects. Option A static source audit: 10 inert buttons and 84 active placeholder anchors; no actions implemented.
+- Matt must decide issue #7 (retain bilingual legacy site or retire; approve signup/OTP/university mapping and 307 vs 308). Issue #5 separately blocks auth/OTP E2E until architecture, historical-account disposition and test account/environment are approved.
+- Separate `takatakca/takatak-v1` owner must restore `takatak.ca`; no action in this repository can repair that independent service.
+- No merge, production deployment, DNS, V1/Coolify/backend/database mutation, email/external send, purchase, reset or logout.
+
+— ChatGPT
+
+---
+
