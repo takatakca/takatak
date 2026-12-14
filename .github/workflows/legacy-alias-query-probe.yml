@@ -57,4 +57,4 @@ jobs:
           check "/university/course-a/?tag=a&tag=b&empty=" "https://takatak.ca/?tag=a&tag=b&empty="
           check "/legacy-query-probe-unknown/?x=1&x=2&encoded=%26%3D%2B" "https://takatak.ca/?x=1&x=2&encoded=%26%3D%2B"
 
-          echo "Query preservation/canonicalization checked: 11/11; failed: 0"
+          echo "Query preservation/canonicalization checked: 12/12; failed: 0"
