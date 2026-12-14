@@ -1,3 +1,29 @@
+## Cycle 16 — 2026-12-14 06:20 EST — extended live query preservation edge matrix
+
+### Exact PR Preview / PR state
+- PR #9 remains OPEN / DRAFT / mergeable / unmerged; exact current HEAD before this docs-only note: `f32882ae1d2788ee4a2096728cff304352402e7e`; base `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`.
+- Exact-HEAD Vercel Preview `dpl_2b7HbFf1uYT5m2BsqFi9jKNi3Av6` is READY for `f32882ae1d2788ee4a2096728cff304352402e7e`: ESLint passed, Next.js 15.5.29 compiled, 19/19 static pages, 65/65 tests, zero failures/skips/cancellations, deployment completed.
+- Preview route HTTP requests remain gated by Vercel SSO: unauthenticated GETs returned 302 to `vercel.com/sso-api`; recorded as SKIP, no bypass credential used.
+
+### Independent live query-string checks
+- Extended the separate read-only workflow `.github/workflows/legacy-alias-query-probe.yml` on branch `probe/legacy-alias-query-20261214`, commit `19288d09c87ec523828c42ac2c73537945facac2`.
+- Run `49274350645`, job `151600486156`, completed SUCCESS. Eleven first-hop GET-only checks all returned HTTP 307 and the expected Location (11/11, zero mismatches). The test does not follow the unavailable final destinations.
+- Coverage: baseline hosting/login/privacy/university/unknown routes; missing trailing slash; repeated query keys and their order; empty and valueless fields; nested percent-encoded reserved delimiters; repeated values on university and catch-all routes.
+- Observed canonicalization: `q=two+words` is emitted in Location as `q=two%20words`; a literal plus encoded as `%2B` remains `%2B`. The expected assertion explicitly records this normalization. The preceding attempt `49274238538` correctly exposed the raw-byte difference; it was not counted as a pass.
+- No runtime/config/destination change. Query probe is isolated workflow-only.
+
+### Live alias and remaining gates
+- Latest route probe `49273791082` / job `151598548906`: 18/18 original first hops 307 + exact Location; 18/18 final destinations HTTP 503 at `takatak.ca`; uppercase fallback checks 4/4 to the catch-all root.
+- Exact blocker: separate `takatakca/takatak-v1` owner must restore `takatak.ca` before 18/18 final HTTP 200/content/loop/served-SHA certification.
+- Exact owner gate: Matt must decide issue #7 (keep old bilingual site or retire by redirect) and explicitly confirm signup/university mapping plus 307 vs 308. No choice inferred.
+- Preview SSO gate remains; no auth bypass or settings change attempted. Issue #5 remains separate.
+
+No merge, production deployment, DNS, V1/Coolify/backend/database mutation, email/external send, purchase, reset or logout.
+
+— ChatGPT
+
+---
+
 ## Cycle 14 — 2026-12-14 06:18 EST — corrected matcher, exact Preview and latest live evidence
 
 ### Exact-HEAD Preview
