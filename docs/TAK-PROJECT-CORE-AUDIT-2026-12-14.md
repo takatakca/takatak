@@ -148,3 +148,16 @@ Conserver la PR en brouillon. Ne pas répéter la sonde publique tant que `takat
 The PR's regression test now describes the full redirect-source inventory as the documented specific rules, not “approved” rules. Issue #7 has no owner decision yet; this is a test assertion about the current vercel.json contents and rule order, not an approval of the site-retirement or redirect policy. Only wording in tests/redirects.test.mjs changed in this cycle. All destinations, the temporary 307 setting, runtime, production and DNS remain untouched. The pre-cycle PR HEAD Vercel check was SUCCESS with the reported 60/60 tests; the new commit's exact-SHA Preview must be rechecked before this cycle is considered validated.
 
 — ChatGPT
+
+
+## Cycle 2 — public probe evidence reconciliation — 2026-12-14 03:06 EST
+
+Fresh log readback from existing GET-only GitHub Actions runs; no new public probe was launched:
+
+- Run 49233575819 / job 151462994233 is completed FAILURE because all 18 followed destinations on takatak.ca returned HTTP 503. The logs show 18 final-target failure records; no emitted first-hop failure or Location mismatch record was found. Each first hop passed HTTP 307 plus its exact expected Location.
+- Run 49237595787 / job 151476110801 is completed SUCCESS: 5/5 query passthrough cases passed, including `/hosting/`, `/login/?next=%2Fcheckout`, encoded privacy, a university course, and an unknown route. This probe intentionally stopped at the first hop and does not prove destination availability.
+- Therefore the old alias's current redirect mapping/query preservation are verified, while current destination service availability is blocked at the separate `takatakca/takatak-v1` target. The older 2026-12-11 18/18 final HTTP 200 result remains historical only.
+- `main` remains `582116ec14ef4cf6eb9dc5e95046cd7df9984b69` with Vercel SUCCESS; this deployment metadata is not a new public HTTP receipt. PR #9 remains OPEN / DRAFT / unmerged.
+- No change to production, DNS, V1/backend, redirect config, application runtime, accounts, payment, order, reset or email. Do not repeat a followed-target probe until V1 recovery is evidenced independently.
+
+— ChatGPT

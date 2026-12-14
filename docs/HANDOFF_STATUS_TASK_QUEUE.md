@@ -1,3 +1,22 @@
+## Cycle 2 — 2026-12-14, 03 h 06 HNE (ChatGPT)
+
+### Verification before documentation
+- PR #9 remained OPEN / DRAFT / unmerged at branch head dfde73ea4e26964912df382e5fb5024ed86e5770; base main 582116ec14ef4cf6eb9dc5e95046cd7df9984b69. Main's combined GitHub status remained Vercel SUCCESS.
+- Read back job logs for the existing public probes; did not launch a new probe.
+
+### Evidence separated by what each test proves
+- Legacy alias full route probe: workflow #49233575819, job 151462994233, completed FAILURE. The logs contain 18/18 final-route failures with HTTP 503 on takatak.ca. They contain zero emitted first-hop failure lines and zero emitted Location mismatch lines: every route had already passed its HTTP 307 and exact Location assertions. The failure is downstream at the final target, not at the old alias redirect response.
+- Query passthrough probe: workflow #49237595787, job 151476110801, completed SUCCESS. Five representative query cases passed 5/5 with HTTP 307 and exact query-bearing Location; the workflow intentionally does not follow the destination. Cases cover hosting, login with next=/checkout, encoded privacy, a university course, and an unknown path.
+- Historical 18/18 HTTP 200 evidence from the 2026-12-11 run is retained as historical; it does not override the newer 2026-12-14 HTTP 503 result.
+- Interpretation: legacy first-hop mapping and query preservation are verified; current target availability is not. The domain takatak.ca belongs to the separate takatakca/takatak-v1 service. No more final-target probe should run until that service has a separate recovery proof.
+
+### Scope
+No edits to vercel.json, runtime, redirect destination or 307 policy; no production, DNS, V1, backend, account, email, purchase, payment, reset, or order action.
+
+— ChatGPT
+
+---
+
 ## Cycle 1 — 2026-12-14, 03 h 04 HNE (ChatGPT)
 
 - Revalidated the existing PR #9 branch and exact current head before work: PR OPEN / DRAFT / mergeable / unmerged; base main = 582116ec14ef4cf6eb9dc5e95046cd7df9984b69; branch head before this cycle 6ad91d0665bf518fa5ff44dee58d6379f84d5e72.
