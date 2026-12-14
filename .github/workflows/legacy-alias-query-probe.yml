@@ -1,0 +1,62 @@
+name: Legacy alias query passthrough probe
+
+on:
+  push:
+    branches:
+      - probe/legacy-alias-query-20261214
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  query:
+    name: Verify first-hop query passthrough only
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check 307 Location and query string without following redirects
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://takatak-delta.vercel.app"
+          cases=(
+            "/hosting/?takatak_probe=keepme|https://takatak.ca/hosting/?takatak_probe=keepme"
+            "/login/?next=%2Fcheckout&takatak_probe=keepme|https://takatak.ca/login/?next=%2Fcheckout&takatak_probe=keepme"
+            "/privacy%26policy/?takatak_probe=keepme|https://takatak.ca/privacy/?takatak_probe=keepme"
+            "/university/course-a/?takatak_probe=keepme|https://takatak.ca/?takatak_probe=keepme"
+            "/legacy-query-probe-unknown/?takatak_probe=keepme|https://takatak.ca/?takatak_probe=keepme"
+          )
+
+          passed=0
+          for entry in "${cases[@]}"; do
+            IFS='|' read -r route expected <<< "$entry"
+            headers="$(mktemp)"
+            code="$(curl --silent --show-error --connect-timeout 4 --max-time 12 --path-as-is --output /dev/null --dump-header "$headers" --write-out '%{http_code}' "${base}${route}")"
+            location="$(awk 'tolower($1) == "location:" { sub(/\r$/, ""); $1 = ""; sub(/^[[:space:]]+/, ""); value = $0 } END { print value }' "$headers")"
+            rm -f "$headers"
+
+            if [[ "$code" != "307" ]]; then
+              echo "FAIL status: $route expected 307 got $code"
+              exit 1
+            fi
+
+            python3 - "$route" "$location" "$expected" <<'PY'
+import sys
+from urllib.parse import urlsplit, parse_qsl
+
+route, actual, expected = sys.argv[1:]
+a = urlsplit(actual)
+e = urlsplit(expected)
+if (a.scheme, a.netloc, a.path) != (e.scheme, e.netloc, e.path):
+    raise SystemExit(f"FAIL Location path: {route} expected {e.scheme}://{e.netloc}{e.path} got {actual}")
+aq = parse_qsl(a.query, keep_blank_values=True)
+eq = parse_qsl(e.query, keep_blank_values=True)
+if aq != eq:
+    raise SystemExit(f"FAIL query: {route} expected {eq!r} got {aq!r} in {actual}")
+print(f"PASS {route} => 307 {actual}")
+PY
+            passed=$((passed + 1))
+          done
+
+          echo "Query passthrough checked: $passed/5; failed: 0"
