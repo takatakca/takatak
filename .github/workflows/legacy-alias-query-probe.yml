@@ -20,6 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           base="https://takatak-delta.vercel.app"
+          checks=0
 
           check() {
             route="$1"
@@ -39,6 +40,7 @@ jobs:
               echo "  got:      $location"
               return 1
             fi
+            checks=$((checks + 1))
             echo "PASS $route => 307 $location"
           }
 
@@ -60,4 +62,19 @@ jobs:
           check "/university/course-a/?tag=a&tag=b&empty=" "https://takatak.ca/?tag=a&tag=b&empty="
           check "/legacy-query-probe-unknown/?x=1&x=2&encoded=%26%3D%2B" "https://takatak.ca/?x=1&x=2&encoded=%26%3D%2B"
 
-          echo "Query and unmapped-path checks: 15/15; failed: 0"
+          # Complete the explicit-rule matrix and keep external-looking query values opaque.
+          check "/checkout/?next=%2Fdashboard%2Fbilling&source=legacy" "https://takatak.ca/checkout/?next=%2Fdashboard%2Fbilling&source=legacy"
+          check "/signup/?plan=social&next=%2Fdashboard%2Fbilling" "https://takatak.ca/signup/?plan=social&next=%2Fdashboard%2Fbilling"
+          check "/otp/?next=%2Fcheckout" "https://takatak.ca/login/?next=%2Fcheckout"
+          check "/dashboard/?tab=billing&return=%2Finvoices" "https://takatak.ca/dashboard/?tab=billing&return=%2Finvoices"
+          check "/invoices/?page=2&sort=desc" "https://takatak.ca/dashboard/invoices/?page=2&sort=desc"
+          check "/privacymanager/?from=footer" "https://takatak.ca/privacy-manager/?from=footer"
+          check "/privacy&policy/?from=legacy" "https://takatak.ca/privacy/?from=legacy"
+          check "/university/course-a/intro/part-1?tag=deep" "https://takatak.ca/?tag=deep"
+          check "/login/?next=%2F%2Fevil.example" "https://takatak.ca/login/?next=%2F%2Fevil.example"
+          check "/login/?redirect=https%3A%2F%2Fevil.example" "https://takatak.ca/login/?redirect=https%3A%2F%2Fevil.example"
+          check "/domain/?next=https%3A%2F%2Fevil.example" "https://takatak.ca/domain/?next=https%3A%2F%2Fevil.example"
+          check "/login/?next=%2Fcheckout%3Fcoupon%3Dabc%26x%3D1" "https://takatak.ca/login/?next=%2Fcheckout%3Fcoupon%3Dabc%26x%3D1"
+          check "/legacy-query-probe-unknown/?next=%2F%2Fevil.example" "https://takatak.ca/?next=%2F%2Fevil.example"
+
+          echo "Query and unmapped-path checks: ${checks}/${checks}; failed: 0"
