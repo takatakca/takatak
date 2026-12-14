@@ -899,3 +899,13 @@ Le blob courant de `vercel.json` lu pendant cette passe était `6839467176ef4067
 - PR #9 HEAD 9645f180... OPEN / DRAFT / mergeable / non fusionnée; Preview exact en construction; parent b17ec READY 65/65.
 - Matt #7 : décision A/B, destinations, signup/OTP/university, 307/308. Matt #5 : architecture auth/comptes et test account E2E. Propriétaire V1 : rétablir takatak.ca.
 - Aucun merge, production, DNS, mutation V1/backend/Coolify/base, formulaire, courriel, achat, reset ou déconnexion.
+
+
+## Cycle 26 — 2026-12-14 06:42 EST — transfer request route correction
+
+- V1 /transfert exists as a public bilingual managed-transfer request form for website/domain/both. It posts to the existing Lead Inbox API; it does not perform an automatic transfer, DNS/registrar change or payment. Candidate legacy Transfer target only with Matt approval.
+- Live Lead Inbox receipt remains unverified; last documented production audit (2026-11-20) recorded 503 not_enabled. No form was submitted, no lead created and no email/notification triggered.
+- Fresh exact Preview parent bb2f probe 49277731121/job 151612208407: 18/18 first-hop 307 + exact Location, 18/18 final destinations 503, uppercase fallback 4/4, Preview HTTP skipped by Vercel SSO 302. Earlier b17ec probe 49277319054 gave the same result.
+- PR #9 current HEAD 18e56e38287737f3eeef5f5fb44e072f6a224eed; Preview exact is building; parent 64f5465 Preview READY 65/65. PR remains OPEN/DRAFT/mergeable/unmerged.
+- Search -> V1 /domain; Transfer -> V1 /transfert request-only; Hosting chat -> V1 openLiveChat are candidates, not approved mappings. Matt #7 owns A/B and mapping choices; Matt #5 owns auth architecture and test-account E2E; V1 owner must restore takatak.ca.
+- No merge, production deploy, DNS, V1/backend/Coolify/database write, form submission, email, purchase, reset or logout.
