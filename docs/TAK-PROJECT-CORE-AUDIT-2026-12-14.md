@@ -161,3 +161,14 @@ Fresh log readback from existing GET-only GitHub Actions runs; no new public pro
 - No change to production, DNS, V1/backend, redirect config, application runtime, accounts, payment, order, reset or email. Do not repeat a followed-target probe until V1 recovery is evidenced independently.
 
 — ChatGPT
+
+
+## Cycle 3 — owner gates and Google Drive blocker — 2026-12-14 03:08 EST
+
+- Issues #5 and #7 were re-read and remain OPEN; their latest owner comments are dated 2026-12-14 02:49 EST and record no decision. #5 needs an architecture choice (PostgreSQL/Coolify vs TAKATAK AUTH), a disposition for historical accounts, and an explicitly authorized test account/environment for OTP → requested checkout → dashboard. #7 needs a choice between preserving the bilingual old site or retiring it, and if retiring it, explicit confirmation of `/signup/*`, `/university/*`, and 307 vs 308.
+- `takatak.ca` returned HTTP 503 after all 18 correct alias first hops on the latest followed-route probe. README says the domain is served by the separate `takatakca/takatak-v1`; its owner must restore it before final-target verification is retried. This repository cannot remediate the downstream service.
+- Google Drive plugin availability was freshly searched: `status=DISABLED_BY_ADMIN`, `installation_policy=NOT_AVAILABLE`, `installed=false`. Exact blocker: administrator has disabled Google Drive and installation is unavailable. No Drive synchronization occurred in this cycle. Historical notes describing prior Drive access are not current proof of access.
+- Next steps: Matt records #5/#7 decisions in their respective issues; V1 owner restores takatak.ca; administrator re-enables Drive; only then the separated OTP E2E and final 18-route HTTP 200 certification can proceed under the stated authorizations.
+- PR #9 remains OPEN / DRAFT / unmerged. No email, payment, order, reset, secret, DNS, runtime, V1, backend, database, or production change.
+
+— ChatGPT

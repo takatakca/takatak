@@ -1,3 +1,25 @@
+## Cycle 3 — 2026-12-14, 03 h 08 HNE (ChatGPT)
+
+### Owner-controlled blockers rechecked
+- Issue #5 remains OPEN; latest owner comment is 2026-12-14 02:49 EST. Matt must choose either (1) PostgreSQL/Coolify for the legacy backend or (2) TAKATAK AUTH through takatak-v1 and subsequent retirement of the legacy backend. Matt must also choose how historical accounts are handled (migration/reconciliation or archive); no deletion is authorized or proposed. No authenticated journey is proven.
+- Exact remaining evidence for #5: an expressly authorized test account and approved environment must complete OTP request → receipt → acceptance → return to requested checkout → dashboard, with redacted proof and served revision. This Takatak legacy-site thread does not execute the separate backend work.
+- Issue #7 remains OPEN; latest owner comment is 2026-12-14 02:49 EST. Matt must choose either (A) keep the old standalone bilingual FR/EN site and authorize its complete functional acceptance, including working Basic Domain Search/Transfer destinations and privacy/contact/droits links, or (B) retire it by redirect. Under option B, Matt must explicitly approve/correct `/signup/* → /register`, `/university/* → /`, and temporary 307 versus permanent 308. No choice is inferred from existing redirects or tests.
+- Separate downstream blocker: the 2026-12-14 followed-route probe reached the target after correct 307 redirects, but all 18 target requests returned HTTP 503 on `takatak.ca`. The README says that domain is served by `takatakca/takatak-v1`, outside this repository. The V1 owner must restore the public service; only after independent recovery evidence should this repository's 18-route final-target matrix be repeated.
+
+### Exact Google Drive blocker
+- Rechecked plugin availability in this cycle: `status=DISABLED_BY_ADMIN`; `installation_policy=NOT_AVAILABLE`; `installed=false` for Google Drive.
+- Exact blocker: the administrator has disabled Google Drive and its installation policy is unavailable. This session cannot read/update Docs or synchronize the GitHub notes. No Drive write or sync was performed in this cycle; the older journal entry that described a previous Drive read/write is historical, not evidence of access now.
+- Precise next step: an administrator must re-enable/authorize the Google Drive connector. After it becomes available, read the TAK Project journal and synchronize the current GitHub handoff, audit, and worklog; then re-read the Drive copy for parity.
+
+### Exit state and safety
+- PR #9 remains OPEN / DRAFT / unmerged; no merge or production deployment.
+- No email, SMS, customer account access, OTP, database, DNS, V1/backend writes, payment, purchase, order, reset, disconnect, or production configuration change.
+- Not 100% finalized and no final LIVE completion claim. Current known public final target result remains HTTP 503.
+
+— ChatGPT
+
+---
+
 ## Cycle 2 — 2026-12-14, 03 h 06 HNE (ChatGPT)
 
 ### Verification before documentation
