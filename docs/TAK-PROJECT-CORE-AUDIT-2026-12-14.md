@@ -389,3 +389,31 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 
 ---
 
+
+
+## Cycle 17 — 2026-12-14 06:25 EST — malformed-path and redirect-origin security probe
+
+### Exact-HEAD Preview / PR state
+- PR #9 remains OPEN / DRAFT / mergeable / unmerged. Parent HEAD before this docs-only update: `b3f733347b190724acbc57a237d02f04adb5d748`; base `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`.
+- Exact-HEAD Vercel Preview for `b3f733347b190724acbc57a237d02f04adb5d748`: deployment `dpl_7pAxoHpp2bvoEkbJKB8ofvB4E4YP`, READY. Logs: ESLint passed, Next.js 15.5.29 compiled, 19/19 static pages, 65/65 tests, zero fail/skip/cancel. This docs-only note will create a new exact-HEAD Preview.
+- Preview route HTTP checks remain blocked by Vercel SSO (302 to `vercel.com/sso-api`); no bypass attempted.
+
+### Independent malformed-path / open-redirect probe
+- New isolated workflow branch `probe/legacy-alias-path-hardening-20261214`, final workflow commit `420490f1fb7632fccf8ba9f2dc78b71b11fdaa09`.
+- Run `49275160952`, job `151603293563`, completed SUCCESS. Ten unusual-path GETs were tested without following redirects; zero off-origin or ambiguous redirect locations.
+- Three dot-segment variants (`/../login/`, `/%2e%2e/login/`, `/%2E%2E/login/`) returned HTTP 400 with no redirect.
+- Encoded slash/backslash, nested encoding, encoded scheme delimiters, and traversal-like paths redirected to the fixed primary origin `https://takatak.ca/`.
+- Protocol-relative-looking path `//evil.example/path` received HTTP 308 with root-relative Location `/evil.example/path`; that is same-origin when resolved by the browser, not an external `//evil.example` Location. The initial assertion was too strict because it rejected all relative Location values; it failed safely, was corrected to accept a single-root-slash relative path while still rejecting `//host` and non-primary absolute origins, then the full 10/10 run passed. No external redirect observed.
+- This is a read-only first-hop check against the legacy Vercel alias; no target redirect was followed.
+
+### Query preservation and remaining gates
+- Query edge workflow run `49274350645` / job `151600486156`: 11/11 first-hop 307 + expected Location. Duplicate keys/order, empty and valueless fields, no trailing slash, nested encoded delimiters and university/catch-all paths checked. `+` space canonicalizes to `%20`; literal plus `%2B` remains `%2B`.
+- Latest full alias probe `49273791082` / job `151598548906`: 18/18 first hops 307 + exact Location; 18/18 final destinations HTTP 503; uppercase fallback 4/4. No new downstream availability claim.
+- Exact blocker: separate `takatakca/takatak-v1` owner must restore `takatak.ca` before final 18/18 HTTP 200/content/loop/served-SHA certification.
+- Owner gate: Matt must decide issue #7 (keep old bilingual site or retire by redirect), confirm signup/university mapping and 307 vs 308. No decision inferred.
+- No merge, production deployment, DNS, V1/Coolify/backend/database mutation, email/external send, purchase, reset or logout.
+
+— ChatGPT
+
+---
+
