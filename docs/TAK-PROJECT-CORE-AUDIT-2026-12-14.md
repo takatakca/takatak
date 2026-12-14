@@ -739,3 +739,29 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 - No merge, production deployment, DNS/Coolify/V1/backend/database mutation, scheduler rerun, form submission, email/external send, purchase/payment, reset or logout.
 
 — ChatGPT
+
+
+## Cycle 39 — 2026-12-14 08:07 EST — exact-HEAD Preview READY; fresh GET-only rerun queued
+
+### Canonical state and code validation
+- Re-read the canonical GitHub notes (WORKLOG.md, this audit, and docs/HANDOFF_STATUS_TASK_QUEUE.md) and the canonical Google Drive journal before continuing.
+- PR [#9](https://github.com/takatakca/takatak/pull/9) remains OPEN / DRAFT / mergeable / unmerged on agent/tak-project-core-tests-20261214; checkpoint HEAD 6806d35b79bdf2092072942c7bb1821079fccc09.
+- Compare from code/test-validated commit f2bddcb3b15a5630a582952209c5fe8e94f41986 to this HEAD: 5 commits ahead / 0 behind, and only three documentation files changed (WORKLOG.md, docs/HANDOFF_STATUS_TASK_QUEUE.md, docs/TAK-PROJECT-CORE-AUDIT-2026-12-14.md). No redirect code, tests, or runtime configuration changed.
+- Exact-HEAD GitHub Actions [run 49289100490](https://github.com/takatakca/takatak/actions/runs/49289100490), job 151651522732: SUCCESS; ESLint and static export/build passed; 66/66 regression tests passed, 0 failed / skipped / cancelled.
+- Vercel exact-HEAD Preview deployment [dpl_6cE9ALSt69jFmJRjsKizYWUEmaYN](https://vercel.com/takatakcas-projects/takatak/6cE9ALSt69jFmJRjsKizYWUEmaYN) is READY, URL https://takatak-fic77oyr8-takatakcas-projects.vercel.app, exact commit 6806d35b79bdf2092072942c7bb1821079fccc09. This supersedes the earlier note that the newer docs-only HEAD had no Preview due to the free daily deployment cap; the cap is not currently blocking this exact SHA.
+- Unauthenticated HTTP reading of the exact current Preview URL was not accessible through the available web reader; this is not an HTTP status. No SSO/protection bypass or account change was attempted. The existing probe workflow's Preview leg still references an older deployment URL, so it does not certify this current Preview.
+
+### Fresh live probe and production result
+- The latest completed public GET-only matrix remains run [49281236900](https://github.com/takatakca/takatak/actions/runs/49281236900), attempt 2, job 151650395433, at 07:42 EST: 36/36 first hops HTTP 307 with exact expected Location; uppercase fallback 4/4 PASS; all 36/36 followed destinations HTTP 503 at takatak.ca.
+- One rerun of that existing read-only job was requested at 08:07 EST. Run 49281236900 attempt 3 / job 151665874787 is QUEUED at the latest check; no new live result is claimed.
+- Inspected workflow .github/workflows/legacy-alias-live-probe.yml on branch probe/legacy-alias-live-20261210, blob a3abdbab1deccc494c937d165f275adaf93ed075: permissions contents: read; only curl GET requests against the alias, followed targets, uppercase fallbacks and a Preview URL; no secrets, forms, deployment, or mutation step.
+- Latest separate V1 health evidence remains GET-only run [49281329749](https://github.com/takatakca/takatak-v1/actions/runs/49281329749): /api/health and /api/health/ready both HTTP 503 Coolify HTML, no X-TAKATAK-Release. DNS/TLS run [49281562890](https://github.com/takatakca/takatak-v1/actions/runs/49281562890) recorded A 31.220.96.134 matching the V1 runbook and a Let's Encrypt certificate valid through 2027-01-14; IPv6 remains unverified from the runner. No DNS change.
+- The available web reader also could not access https://takatak.ca/api/health or /api/health/ready; that tool response is not a new HTTP result and does not replace the GitHub runner evidence.
+
+### Remaining blockers and next action
+- V1/Coolify service owner: inspect the resource-domain attachment, application/container state and deployment logs, health-check configuration, and runtime DB/Supabase configuration; restore a healthy V1 release and expose an attested served SHA. The generic Coolify page does not prove which underlying cause is responsible.
+- Matt / issue #7: decide whether to retain the bilingual legacy site or retire it by redirects; if redirecting, approve ambiguous signup/OTP/university destinations and temporary 307 vs permanent 308. No choice or CTA mapping is inferred.
+- Matt / issue #5: decide auth architecture and historical-account disposition, and authorize a test account/environment before OTP → checkout → dashboard E2E. This separate decision gate remains open.
+- Independent homepage CTA inventory is complete and documented; the separate V1 auth sanitizer test PR #618 is already complete and was not duplicated or modified.
+- Next safe step: inspect attempt 3 only after job 151665874787 leaves QUEUED; once the V1 owner restores a healthy release, rerun the 36-route GET-only matrix and require HTTP 200, correct final content, no redirect loops, and an attested served SHA.
+- No merge, production deployment, DNS/Coolify/V1/backend/database mutation, form submission, email or external message, purchase/payment, reset, logout, or account change.

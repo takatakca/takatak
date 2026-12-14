@@ -1,3 +1,15 @@
+## Cycle 39 — 2026-12-14 08:07 EST — exact Preview restored; live origin still blocked
+
+- PR #9 remains OPEN/DRAFT/unmerged; checkpoint HEAD 6806d35b79bdf2092072942c7bb1821079fccc09. From tested code commit f2bddcb, only documentation files changed (5 commits ahead / 0 behind).
+- Exact HEAD CI 49289100490 SUCCESS, 66/66 tests. Vercel exact-SHA Preview dpl_6cE9ALSt69jFmJRjsKizYWUEmaYN is READY. Public HTTP access to that Preview was not established; no protection bypass.
+- Latest completed live matrix: run 49281236900 attempt 2 / job 151650395433, 07:42 EST — 36/36 first hops 307 with exact Location, uppercase fallback 4/4, final destinations 36/36 HTTP 503.
+- Fresh read-only rerun requested once: attempt 3 / job 151665874787 remains QUEUED; no result yet. Workflow legacy-alias-live-probe.yml is contents:read and curl GET-only.
+- Blocker: V1/Coolify owner must restore healthy takatak.ca and attest the served release SHA. Matt #7 owns legacy-site/redirect decisions; Matt #5 owns auth architecture, historical accounts and OTP E2E authorization.
+- Next: inspect the queued run when it completes; after V1 recovery, require the complete 36-route final HTTP 200/content/no-loop/served-SHA matrix.
+- No merge, production deployment, DNS/Coolify/backend/database change, form, email/external send, purchase, reset, logout, or account change.
+
+---
+
 ## Cycle 35 — 2026-12-14 07:09 EST — exact-head GitHub CI verification
 
 - Added `.github/workflows/redirect-regression.yml` on PR branch `agent/tak-project-core-tests-20261214`, source HEAD `f2bddcb3b15a5630a582952209c5fe8e94f41986`. Workflow has read-only `contents: read`, Node 22, locked `npm ci`, ESLint and `npm test` (Next.js static export + Node regression suite); no secrets or deployment step.
