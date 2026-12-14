@@ -26,7 +26,7 @@ jobs:
             expected="$2"
             headers="$(mktemp)"
             code="$(curl --silent --show-error --connect-timeout 4 --max-time 12 --path-as-is --output /dev/null --dump-header "$headers" --write-out '%{http_code}' "${base}${route}")"
-            location="$(awk 'tolower($1) == "location:" { sub(/\\r$/, ""); $1 = ""; sub(/^[[:space:]]+/, ""); value = $0 } END { print value }' "$headers")"
+            location="$(awk 'tolower($1) == "location:" { $1 = ""; sub(/^[[:space:]]+/, ""); value = $0 } END { print value }' "$headers" | tr -d '\r')"
             rm -f "$headers"
 
             if [[ "$code" != "307" ]]; then
