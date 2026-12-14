@@ -191,3 +191,14 @@ Fresh log readback from existing GET-only GitHub Actions runs; no new public pro
 - Action limitée à la documentation et à la séparation des preuves; aucune route/config/runtime/DNS/prod/V1/backend modifiée. Ne pas répéter le probe final tant que takatak.ca est observé HTTP 503.
 
 — ChatGPT
+
+
+## Cycle 6 — 2026-12-14, 03 h 32 HNE (ChatGPT)
+
+- Issue #5 relue : OPEN, dernière activité propriétaire 2026-12-14T07:49:47Z; Matt doit choisir Coolify/PostgreSQL ou TAKATAK AUTH, le sort des comptes historiques, et autoriser compte/environnement test pour OTP → checkout → dashboard. Aucun test exécuté.
+- Issue #7 relue : OPEN, dernière activité propriétaire 2026-12-14T07:49:45Z; Matt doit choisir ancien site FR/EN ou retrait par redirection, puis confirmer les destinations signup/university et 307 vs 308 si option B.
+- Recherche plugin Google Drive : status DISABLED_BY_ADMIN; installation_policy NOT_AVAILABLE; installed false. Administrateur requis pour réactiver/autoriser; aucune synchro possible, aucune donnée Drive modifiée.
+- Dernier état de la cible publique demeure 18/18 HTTP 503 au suivi final après premiers sauts corrects. La cible est servie par takatakca/takatak-v1, hors périmètre de ce dépôt; aucun nouvel appel final lancé.
+- Les notes ont été publiées ensemble et relues; PR #9 reste OPEN / DRAFT / non fusionnée; Preview à suivre sur le nouveau SHA.
+
+— ChatGPT

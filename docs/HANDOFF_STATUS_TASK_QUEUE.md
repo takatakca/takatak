@@ -1,3 +1,20 @@
+## Cycle 6 — 2026-12-14, 03 h 32 HNE (ChatGPT)
+
+### Revalidation des blocages externes
+- Issue #5 : toujours OPEN; dernière mise à jour du propriétaire 2026-12-14T07:49:47Z (02:49:47 HNE). Matt doit choisir PostgreSQL/Coolify ou TAKATAK AUTH via takatak-v1, décider du sort des comptes historiques (migration/rapprochement ou archivage; aucune suppression autorisée) et autoriser un compte de test/environnement. Preuve métier manquante : OTP demandé → reçu → accepté → retour checkout demandé → dashboard, avec révision réellement servie et preuve expurgée. Aucun test d'authentification n'est lancé ici.
+- Issue #7 : toujours OPEN; dernière mise à jour du propriétaire 2026-12-14T07:49:45Z (02:49:45 HNE). Matt doit décider de conserver l'ancien site bilingue FR/EN et sa recette fonctionnelle, ou de le retirer par redirection. En cas de retrait, approbation explicite requise pour /signup/* → /register, /university/* → /, 307 temporaire ou 308 permanent. Aucun choix n'est inféré.
+- Google Drive réinterrogé via le répertoire des plugins : status=DISABLED_BY_ADMIN, installation_policy=NOT_AVAILABLE, installed=false. Blocage exact : l'administrateur a désactivé le connecteur et la politique interdit son installation par cette session. Aucun outil Drive disponible; aucune lecture/écriture/synchronisation n'a été effectuée. Étape précise : administrateur réactive/autorise Google Drive, puis synchroniser les notes actuelles et les relire pour vérifier la parité.
+- Cible LIVE séparée : le dernier probe complet reste 18/18 réponses HTTP 503 après 18/18 premiers sauts documentés comme 307 corrects. Le README attribue takatak.ca au dépôt takatakca/takatak-v1; cette branche ne touche pas au service distinct. Reprise de la matrice finale seulement après une preuve indépendante de rétablissement de la cible.
+
+### Action et sortie du cycle
+- Mise à jour atomique des trois notes de continuité sur la branche existante, puis relecture GitHub de chacune après publication.
+- PR #9 reste OPEN / DRAFT / non fusionnée. Le Preview du HEAD avant le présent commit était pending; suivre le nouveau HEAD et consigner la conclusion Vercel avant clôture.
+- Aucun courriel, SMS/OTP, compte client, base de données, DNS, V1/backend, déploiement de production, achat, paiement, commande, reset ou déconnexion.
+
+— ChatGPT
+
+---
+
 ## Cycle 5 — 2026-12-14, 03 h 28 HNE (ChatGPT)
 
 ### Vérification de portée et des preuves réseau existantes
