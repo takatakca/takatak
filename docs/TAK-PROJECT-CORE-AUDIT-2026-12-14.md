@@ -720,3 +720,22 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 
 ---
 
+
+
+## Cycle 36 — 2026-12-14 07:10 EST — V1 auth test suite complete + exact-head redirect CI green
+
+### Legacy redirect PR
+- PR #9 current HEAD `e488816e73c642d8e4ff258ca336fc3e389084ea`, OPEN / DRAFT / mergeable / unmerged, 62 commits ahead of main. Difference from the code/test-validated commit `f2bddcb3b15a5630a582952209c5fe8e94f41986` is documentation-only (WORKLOG, audit, handoff).
+- The independent `.github/workflows/redirect-regression.yml` ran on exact tested commit `f2bddcb`: PR run [49282620202](https://github.com/takatakca/takatak/actions/runs/49282620202) and push run [49282609169](https://github.com/takatakca/takatak/actions/runs/49282609169) both SUCCESS. ESLint passed; static export 19/19 pages, export 2/2; **66/66 regression tests passed, 0 failed**; source-SHA assertion passed.
+- Vercel daily free deployment cap still prevents a Preview for later docs-only HEADs; no paid upgrade/retry. Code-bearing parent `f5dd235` exact Preview remains READY 66/66.
+
+### Independent V1 auth-return workstream complete
+- V1 PR [#618](https://github.com/takatakca/takatak-v1/pull/618) is READY FOR REVIEW, OPEN / unmerged, head `f92798e3204c799eab4a5e213ac89923d4b969bd`, one test file only.
+- Full V1 CI [49280779979](https://github.com/takatakca/takatak-v1/actions/runs/49280779979) SUCCESS, **148/148 steps**. Auth sanitizer matrix reports **23/23 PASS** (safe local paths, hostile external/encoded inputs, login/register switch rejection, custom local fallback). No runtime auth code changed.
+- This independent engineering/test task is complete and ready for human review; OTP → checkout/dashboard E2E remains blocked by live Coolify 503 and the separate auth/test-account decision.
+
+### Live production state / safety
+- Last GET-only probes still show V1 /api/health and /api/health/ready HTTP 503 Coolify HTML with no release SHA; A record 31.220.96.134 matches the runbook and TLS is valid; IPv6 remains unverified because the GitHub runner has no IPv6 route. Scheduler claim failed HTTP 503 before scheduled work; Coolify deploy workflow skipped.
+- No merge, production deployment, DNS/Coolify/V1/backend/database mutation, scheduler rerun, form submission, email/external send, purchase/payment, reset or logout.
+
+— ChatGPT
