@@ -685,3 +685,22 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 
 ---
 
+
+
+## Cycle 35 — 2026-12-14 07:06 EST — DNS/TLS, Coolify 503 and independent auth matrix
+
+### Root-cause narrowing (GET-only / no configuration access)
+- Read-only V1 health run `49281329749` / job `151624625661`: `/api/health` and `/api/health/ready` both HTTP 503, text/html, no `X-TAKATAK-Release`. Body is Coolify's generic page: “This site is not available at the moment”; it lists domain/resource configuration or DNS, stopped/deploying/crashed app, and failing health check as possible causes. This is not V1's JSON readiness response.
+- DNS/TLS run `49281562890` / job `151625428955`: A `31.220.96.134` matches the current V1 runbook's documented Coolify host; AAAA `2605:a144:2362:1936::1`. Certificate CN `takatak.ca`, Let's Encrypt YR1, valid 2026-10-16 through 2027-01-14. IPv4 requests reached `31.220.96.134` and returned the Coolify placeholder 503.
+- IPv6 status is **unverified**, not failed: follow-up `49281840119` / job `151626397255` shows the GitHub runner itself has no IPv6 route (`RTNETLINK answers: Network is unreachable`); its `curl -6` exit 7 cannot assess the server's AAAA listener. No DNS changes.
+- Existing scheduled run `49271294221` / job `151589935559` failed at `POST /api/cron/scheduler-claim` with HTTP 503 and exited before processing the scheduled routes. We did not manually trigger the scheduler.
+- Coolify production deploy run `49280735641` was SKIPPED; no deployment request was sent. Owner/operator access is required to inspect the Coolify resource's domain attachment, app state/deployment logs, container health and DB/Supabase runtime configuration. No such access or change attempted.
+
+### Independent auth-return work
+- V1 draft PR [#618](https://github.com/takatakca/takatak-v1/pull/618), branch `test/auth-next-redirect-matrix-20261214`, head `f92798e3204c799eab4a5e213ac89923d4b969bd`: test-only same-origin `next` sanitizer matrix added to `scripts/auth-frontend-tests.ts` (safe paths, absolute/protocol-relative URLs, encoded slash/backslash, CRLF/NUL, malformed percent escapes, embedded schemes, login/register switch behavior and local fallback). No runtime auth code changed.
+- CI run `49280779979`: Authentication tests step SUCCESS; 137/147 steps complete, webpack build active at last poll; overall CI still IN_PROGRESS. No OTP request, test account, email or external auth action.
+
+### PR #9 / Vercel quota
+- Current PR #9 HEAD `345c96f9e20528efb65cc1fbc462e641c47dad29`, OPEN / DRAFT / mergeable / unmerged. Its prior Cycle 34 records the Vercel free daily deployment cap: new docs-only HEAD could not get a Preview; no retry, paid upgrade or purchase. Code-bearing parent `f5dd235` Preview remains READY with 19/19 pages and 66/66 tests.
+- GitHub live evidence: [Coolify 503 observation](https://github.com/takatakca/takatak-v1/actions/runs/49281329749), [DNS/TLS observation](https://github.com/takatakca/takatak-v1/actions/runs/49281562890), [IPv6 route qualification](https://github.com/takatakca/takatak-v1/actions/runs/49281840119), [scheduler failure](https://github.com/takatakca/takatak-v1/actions/runs/49271294221), [V1 auth test PR](https://github.com/takatakca/takatak-v1/pull/618).
+- No merge, production deployment, DNS/Coolify/V1/backend/database mutation, form submission, email/external send, purchase/payment, reset or logout.
