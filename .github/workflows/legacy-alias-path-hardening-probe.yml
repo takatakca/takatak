@@ -47,10 +47,12 @@ jobs:
               echo "FAIL transport: $route curl_exit=$rc"
               failures=$((failures + 1))
             elif [[ "$code" =~ ^3 ]]; then
-              if [[ "$location" =~ ^https://takatak\.ca/ ]]; then
+              # An absolute HTTPS URL on the exact host, or a root-relative path
+              # with one leading slash, resolves to the same origin. Reject //host.
+              if [[ "$location" =~ ^https://takatak\.ca/ || ( "$location" == /* && "$location" != //* ) ]]; then
                 echo "PASS same-origin redirect: $route => $code $location"
               else
-                echo "FAIL off-origin redirect: $route => $code $location"
+                echo "FAIL off-origin or ambiguous redirect: $route => $code $location"
                 failures=$((failures + 1))
               fi
             else
