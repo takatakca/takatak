@@ -62,11 +62,6 @@
       "permanent": false
     },
     {
-      "source": "/university(/?)",
-      "destination": "https://takatak.ca/",
-      "permanent": false
-    },
-    {
       "source": "/(.*)",
       "destination": "https://takatak.ca/",
       "permanent": false
