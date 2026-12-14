@@ -987,3 +987,12 @@ Le blob courant de `vercel.json` lu pendant cette passe était `6839467176ef4067
 - Independent V1 auth work: draft PR #618 adds only adversarial same-origin next-path tests; Authentication tests step in CI 49280779979 passed, overall run still in progress at 137/147 with webpack build active. No auth runtime change, OTP, test account or email.
 - PR #9 Vercel daily deployment cap is recorded in Cycle 34; no paid upgrade/retry. Code-bearing f5dd235 Preview READY 66/66; docs-only follow-up has no exact Preview.
 - No merge, production, DNS/Coolify/V1/backend/database write, form, email, purchase, reset or logout.
+
+
+## Cycle 36 — 2026-12-14 07:10 EST — CI exact HEAD et tests auth indépendants terminés
+
+- PR #9 HEAD e488816e... OPEN/DRAFT/mergeable/unmerged, 62 commits ahead. Diff depuis le commit code/test validé f2bddcb est documentaire uniquement.
+- Workflow redirect-regression exact commit f2bddcb : runs PR 49282620202 et push 49282609169 SUCCESS; ESLint OK, export statique 19/19 pages, export 2/2, 66/66 tests pass, 0 fail, assertion SHA source OK. Vercel limite gratuite toujours active; parent code f5dd235 Preview READY 66/66, aucun upgrade/retry.
+- V1 PR #618 READY FOR REVIEW, head f92798e..., unmerged. CI 49280779979 SUCCESS 148/148; matrice sanitizer 23/23 PASS; une seule fichier de tests, aucun code auth runtime modifié.
+- Le site V1 reste indisponible (Coolify 503 HTML, release SHA absente); DNS A/TLS cohérents avec runbook; IPv6 non vérifié; scheduler claim 503 avant travail; deploy workflow SKIPPED.
+- Aucun merge, production, DNS, Coolify/V1/backend/base, scheduler manuel, formulaire, email, achat, reset ou logout.
