@@ -797,3 +797,13 @@ Le blob courant de `vercel.json` lu pendant cette passe était `6839467176ef4067
 **État de sortie :** partiellement réconcilié et documenté; **pas 100 % finalisé, pas de déclaration LIVE finale, aucun courriel de complétion envoyé**.
 
 — ChatGPT
+
+
+## Cycle 19 — 2026-12-14 06:30 EST — prochaine reprise et contrat login
+
+- Preuve additionnelle: le probe isolé `49275823389` / job `151605616965` vérifie 12/12 premiers sauts 307 + Location, y compris `/login/?redirect=%2Fcheckout%2F`; aucune destination aval n'est suivie.
+- Le dépôt legacy stocke le retour dans `sessionStorage.redirectAfterLogin` et la query `redirect`. La cible V1 n'accepte actuellement que `next` dans le formulaire login, OTP et callback; avec `redirect` seul, le fallback source est `/dashboard`. La sessionStorage de l'ancien origin ne traverse pas la redirection vers `takatak.ca`. V1 checkout permet déjà le parcours public domain/hosting; authentification seulement pour les commandes Marketplace. Source audit, pas preuve runtime.
+- Fix candidat: accepter `redirect` comme alias de `next` seulement après `sanitizeNextPath`, ou choisir un autre contrat avec Matt; aucun changement dans V1 ni dans les règles de redirection sans approbation.
+- Preview exact HEAD parent `c58d310...` READY, 65/65; PR #9 toujours OPEN / DRAFT / non fusionnée.
+- Matt: issue #7 (garder le site bilingue ou rediriger, routes signup/OTP/university, 307/308); issue #5 (architecture, comptes historiques, compte test E2E). Propriétaire V1: rétablir `takatak.ca`, dernier relevé 18/18 destinations aval HTTP 503.
+- Aucun merge, déploiement production, DNS, V1/backend/Coolify/base, courriel/envoi externe, achat/paiement, reset ou déconnexion.
