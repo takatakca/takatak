@@ -130,7 +130,7 @@ jobs:
           total_failures=$((failures + case_failures))
           echo "Total failed checks: $total_failures"
           # Probe the exact PR Preview without following the redirect to the unavailable target.
-          preview_base="https://takatak-qq66srygf-takatakcas-projects.vercel.app"
+          preview_base="https://takatak-1b7g251tz-takatakcas-projects.vercel.app"
           preview_routes=(
             "/login/|https://takatak.ca/login/"
             "/LOGIN/|https://takatak.ca/"
