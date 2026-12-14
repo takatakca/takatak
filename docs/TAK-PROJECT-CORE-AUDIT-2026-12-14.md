@@ -172,3 +172,12 @@ Fresh log readback from existing GET-only GitHub Actions runs; no new public pro
 - PR #9 remains OPEN / DRAFT / unmerged. No email, payment, order, reset, secret, DNS, runtime, V1, backend, database, or production change.
 
 — ChatGPT
+
+
+## Cycle 4 — 2026-12-14, 03 h 24 HNE (ChatGPT)
+
+- Relecture exacte du HEAD PR 93b4848f5982e6ba168b5862146f60fbc0a83d0c et de main 582116ec14ef4cf6eb9dc5e95046cd7df9984b69. Vercel sur le SHA de main et sur le SHA de la PR est SUCCESS. Les appels GitHub Actions n’ont retourné aucun workflow push sur main ni pull_request/push sur le HEAD PR; Vercel est l’unique check exact observé.
+- Vérification indépendante de la table de redirection de la branche : 14 règles (13 spécifiques, catch-all /(.*) en dernier); 30/30 variantes des 15 routes avec/sans slash se résolvent sur une règle spécifique avant catch-all; la racine et la route inconnue aboutissent au catch-all final. Commande build déclarée npm run lint && npm test.
+- Contrôle documentaire seulement : aucune modification de vercel.json, destinations, 307 ou source runtime. PR #9 demeure OPEN / DRAFT / non fusionnée. Pas de nouveau probe aval tant que le dernier résultat est 18/18 HTTP 503 sur takatak.ca.
+
+— ChatGPT

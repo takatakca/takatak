@@ -1,3 +1,22 @@
+## Cycle 4 — 2026-12-14, 03 h 24 HNE (ChatGPT)
+
+### Vérification → action documentaire
+- Revalidé le dépôt et la PR existante : takatakca/takatak, branche agent/tak-project-core-tests-20261214; PR #9 OPEN / DRAFT / mergeable / non fusionnée, HEAD 93b4848f5982e6ba168b5862146f60fbc0a83d0c, base main 582116ec14ef4cf6eb9dc5e95046cd7df9984b69.
+- Check Vercel exact SHA de main : SUCCESS (https://vercel.com/takatakcas-projects/takatak/3cZ5KuzqWutaxR1p9J6SzANhjJZw); check Preview exact SHA PR : SUCCESS (https://vercel.com/takatakcas-projects/takatak/EbmsHqrhftFyyBQx1FuLh3tTiHxc). Les recherches d’exécutions GitHub Actions push sur main et pull_request/push sur le HEAD PR retournent 0 workflow; le check disponible à ces SHA est Vercel, pas un workflow Actions distinct.
+- Contrôle indépendant de vercel.json sur la branche : 14 règles, 13 spécifiques et un catch-all final /(.*); 30/30 variantes (15 routes × slash/no-slash) rencontrent une règle spécifique avant le catch-all; 0 échec(s). Racine et route inconnue rencontrent bien le catch-all final : [{"path":"/","matched":"/(.*)","lastRule":true},{"path":"/legacy-live-probe-unknown/","matched":"/(.*)","lastRule":true}].
+- Commande déclarée : npm run lint && npm test. La source tests/redirects.test.mjs a été relue; le wording indique correctement que le test verrouille la table documentée, sans prétendre qu’elle est approuvée par Matt. Aucun vercel.json, code runtime, destination ou code 307 modifié.
+
+### Relecture après publication
+- Ce cycle publie une seule mise à jour documentaire atomique des trois fichiers de continuité (WORKLOG, handoff/queue, audit). Relecture GitHub après mise à jour effectuée avant de poursuivre.
+
+### Limites maintenues
+- Pas de nouvelle sonde finale : le dernier résultat disponible demeure 18/18 HTTP 503 sur takatak.ca; un nouveau suivi pendant cette indisponibilité connue n’apporterait aucune preuve indépendante.
+- PR #9 reste OPEN / DRAFT / non fusionnée. Aucun déploiement de production, DNS, takatak-v1, backend, compte, OTP, base de données, achat, paiement, commande, reset, déconnexion ou courriel.
+
+— ChatGPT
+
+---
+
 ## Cycle 3 — 2026-12-14, 03 h 08 HNE (ChatGPT)
 
 ### Owner-controlled blockers rechecked
