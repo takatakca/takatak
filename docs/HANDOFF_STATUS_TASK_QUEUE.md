@@ -1,3 +1,21 @@
+## Cycle 5 — 2026-12-14, 03 h 28 HNE (ChatGPT)
+
+### Vérification de portée et des preuves réseau existantes
+- Relecture PR #9 : OPEN / DRAFT / mergeable / unmerged; branche agent/tak-project-core-tests-20261214; HEAD 5458b3bd4116235597d17601f76cb7faa24c348a; base main 582116ec14ef4cf6eb9dc5e95046cd7df9984b69. La liste GitHub paginée des fichiers modifiés est exactement : WORKLOG.md, docs/HANDOFF_STATUS_TASK_QUEUE.md, docs/TAK-PROJECT-CORE-AUDIT-2026-12-14.md, tests/redirects.test.mjs. Aucun fichier de code runtime, vercel.json, package/dependency, config de déploiement ou secret n'est dans le diff.
+- Relecture du run GET-only #49233575819 / job 151462994233 : conclusion FAILURE, 18/18 résultats finaux HTTP 503 sur takatak.ca. Les 18 lignes de résultat exposent le premier saut 307 et son Location; lignes de sortie d'erreur de premier saut = 0; mismatch de Location = 0. La failure est donc concentrée sur la destination aval, pas sur les assertions initiales du mapping.
+- Relecture du run query-only #49237595787 / job 151476110801 : job COMPLETED / SUCCESS; journal : "2026-12-14T07:44:27.5519084Z [36;1mecho "Query passthrough checked: 5/5; failed: 0"[0m". Les cinq cas sont hosting avec query, login avec next + query supplémentaire, privacy encodé, university/course et chemin inconnu. La sonde vérifie le premier 307 et la Location; elle ne suit pas takatak.ca.
+- Action utile : clarification documentaire du diff et des limites de chaque sonde. Aucun nouveau probe final pendant le HTTP 503, aucune modification de route, de cible ou de code 307. L'ancien 18/18 HTTP 200 du 11 décembre reste une observation historique, subordonnée au résultat plus récent.
+
+### Relecture après publication
+- WORKLOG, handoff/queue et audit ont été publiés ensemble sur la branche PR puis relus à nouveau par fetch GitHub avant le cycle suivant.
+
+### CI / déploiement
+- Main demeure Vercel SUCCESS. Le Preview du HEAD 5458b3bd4116235597d17601f76cb7faa24c348a était pending à la dernière consultation; il faut suivre le statut du HEAD publié au cycle suivant jusqu'à conclusion. Aucun workflow Actions push/pull_request n'est associé à ce SHA dans les listes interrogées.
+
+— ChatGPT
+
+---
+
 ## Cycle 4 — 2026-12-14, 03 h 24 HNE (ChatGPT)
 
 ### Vérification → action documentaire

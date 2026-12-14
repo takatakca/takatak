@@ -181,3 +181,13 @@ Fresh log readback from existing GET-only GitHub Actions runs; no new public pro
 - Contrôle documentaire seulement : aucune modification de vercel.json, destinations, 307 ou source runtime. PR #9 demeure OPEN / DRAFT / non fusionnée. Pas de nouveau probe aval tant que le dernier résultat est 18/18 HTTP 503 sur takatak.ca.
 
 — ChatGPT
+
+
+## Cycle 5 — 2026-12-14, 03 h 28 HNE (ChatGPT)
+
+- PR #9 demeure OPEN / DRAFT / non fusionnée. La liste paginée GitHub des fichiers modifiés reste exactement : WORKLOG.md, docs/HANDOFF_STATUS_TASK_QUEUE.md, docs/TAK-PROJECT-CORE-AUDIT-2026-12-14.md, tests/redirects.test.mjs. Aucun fichier runtime, vercel.json, dépendance, configuration de déploiement ou secret ne figure dans le diff.
+- Logs relus du probe complet #49233575819 / job 151462994233 : 18/18 lignes FAIL final HTTP 503 sur takatak.ca; ces lignes donnent le 307 initial et la Location, sans sortie FAIL first-hop ni FAIL Location (respectivement 0 et 0 lignes de sortie effectives). La cause de l'échec du run est la cible finale.
+- Logs relus du probe query-only #49237595787 / job 151476110801 : SUCCESS, 2026-12-14T07:44:27.5519084Z [36;1mecho "Query passthrough checked: 5/5; failed: 0"[0m. Les cinq cas query-only contrôlent seulement le 307 + Location et ne sollicitent pas la réponse finale de takatak.ca.
+- Action limitée à la documentation et à la séparation des preuves; aucune route/config/runtime/DNS/prod/V1/backend modifiée. Ne pas répéter le probe final tant que takatak.ca est observé HTTP 503.
+
+— ChatGPT
