@@ -909,3 +909,13 @@ Le blob courant de `vercel.json` lu pendant cette passe était `6839467176ef4067
 - PR #9 current HEAD 18e56e38287737f3eeef5f5fb44e072f6a224eed; Preview exact is building; parent 64f5465 Preview READY 65/65. PR remains OPEN/DRAFT/mergeable/unmerged.
 - Search -> V1 /domain; Transfer -> V1 /transfert request-only; Hosting chat -> V1 openLiveChat are candidates, not approved mappings. Matt #7 owns A/B and mapping choices; Matt #5 owns auth architecture and test-account E2E; V1 owner must restore takatak.ca.
 - No merge, production deploy, DNS, V1/backend/Coolify/database write, form submission, email, purchase, reset or logout.
+
+
+## Cycle 27 — 2026-12-14 06:45 EST — comportement catch-all de /transfert
+
+- Vercel legacy config n'a aucune règle explicite /transfert; le catch-all /(.*) → https://takatak.ca/ s'applique.
+- Probe GET-only isolé 49278477095 / job 151614798512 : 15/15 HTTP 307 + Location exacte. Les deux chemins /transfert et /transfert/ arrivent actuellement à la racine takatak.ca, pas à /transfert.
+- Si Matt choisit Option A et veut le bouton Transfer vers le formulaire V1, un lien relatif /transfert est incorrect; il faut un lien absolu https://takatak.ca/transfert ou une règle Vercel explicite approuvée. Aucune règle ajoutée.
+- PR #9 HEAD d73e223... Preview exact READY, 65/65 tests. Le dernier probe aval 49277731121 garde 18/18 final HTTP 503, uppercase 4/4, Preview SSO 302 skip.
+- V1 /transfert est une demande gérée seulement; Lead Inbox live non certifié. Matt #7 doit décider A/B et les mappings; Matt #5 auth/test account; V1 owner rétablit takatak.ca.
+- Aucun merge, production, DNS, V1/backend/Coolify/base, formulaire, courriel, achat, reset ou déconnexion.
