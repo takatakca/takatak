@@ -331,3 +331,33 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 
 ---
 
+
+
+## Cycle 14 — 2026-12-14 06:18 EST — corrected matcher, exact Preview and latest live evidence
+
+### Exact-HEAD Preview
+- Code/test HEAD `6b050eebb53a1db8cb2dc0e9beca5b843b170bc9` has exact-HEAD Preview `dpl_9afPvCeeFKfsRAerzjQKv41HvYC6`, READY: https://takatak-qq66srygf-takatakcas-projects.vercel.app.
+- Logs: ESLint passed, Next.js 15.5.29 compiled, 19/19 static pages, `# tests 65`, `# pass 65`, `# fail 0`, `# skipped 0`, `# cancelled 0`, deployment completed.
+- Two added regression checks: all redirect destinations parse as HTTPS with exact origin `https://takatak.ca` and no credentials/query/fragment; uppercase variants are modeled as case-sensitive fall-through to the final catch-all. The matcher intentionally remains case-sensitive, based on direct observed standard-redirect behavior. `vercel.json` remains unchanged by these tests.
+
+### Direct GET-only production-alias probe
+- Run `49273791082`, job `151598548906`, completed FAILURE only because final targets are down. The 18 original routes passed first-hop HTTP 307 + exact Location (zero first-hop/Location failures); all 18 followed destinations returned HTTP 503 at `takatak.ca`.
+- Four additional uppercase checks passed 4/4: `/LOGIN/`, `/HOSTING`, `/PRIVACY%26POLICY/`, `/UNIVERSITY/COURSE-A/INTRO/PART-1` each return HTTP 307 to `https://takatak.ca/` (catch-all behavior).
+- The prior run `49273103522` had the same status with three of four uppercase checks failing against an incorrect specific-route expectation. The workflow expectations were corrected and the subsequent run `49273791082` verifies the observed catch-all behavior.
+- Separate query-only run `49237595787` remains SUCCESS 5/5 for query passthrough.
+
+### Exact Preview HTTP access gate
+- The GitHub-hosted runner attempted seven direct GET-only requests against the exact Preview URL. Each returned HTTP 302 to `https://vercel.com/sso-api?...`; the Preview is protected by Vercel SSO. The workflow records this as `SKIP`, not a redirect result, and did not use a bypass credential. Therefore Preview route-by-route HTTP behavior is not independently certified.
+- Official docs separate the standard redirect object definition from the bulk-redirect field definition; the documented `caseSensitive` field appears in the latter. It was incorrect to apply that field's default to the ordinary `redirects` array. https://vercel.com/docs/project-configuration/vercel-json.
+
+### Exact remaining blockers
+- **Service owner:** `takatak.ca` still returns HTTP 503 for all 18 final destinations. The separate `takatakca/takatak-v1` owner must restore the destination service before 18/18 final HTTP 200/content/loop/served-SHA certification.
+- **Matt / issue #7:** no A/B decision is recorded; must decide keep old bilingual site vs retire by redirect and confirm signup/university mappings and 307 vs 308. No choice inferred.
+- **Preview access:** Vercel SSO blocks unauthenticated HTTP checks; no bypass or account change attempted.
+- Issue #5 remains separate; no backend/auth/OTP work was taken.
+
+No merge, production deploy, DNS, V1/Coolify/backend/database mutation, email/external send, purchase, reset or logout.
+
+— ChatGPT
+
+---
