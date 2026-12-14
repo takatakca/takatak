@@ -83,3 +83,15 @@ Because the local runtime could not resolve takatak-delta.vercel.app and the pub
 - PR #9 remains OPEN / DRAFT / unmerged. Keep it draft; do not merge or change production redirect policy while downstream takatak.ca is unavailable.
 
 — ChatGPT
+
+
+## Continuité / vérifications additionnelles — 2026-12-14, 02 h 04 HNE
+
+- `main` reste `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`; statut Vercel SUCCESS ne prouve pas la réponse HTTP de la destination. PR #9 reste OPEN / DRAFT / non fusionnée.
+- Sonde publique la plus récente : run #49231073978, job 151454912980, 18/18 premières réponses HTTP 307 avec Location exact; après suivi, 18/18 réponses HTTP 503 sur `takatak.ca`. Le domaine cible est servi par `takatak-v1` selon le README de ce dépôt, donc la panne finale est hors du périmètre de code de cette PR.
+- Une revue du test a trouvé que la règle `/privacy%26policy(/?)` était présente dans la table attendue, mais que le matcher de première règle n'exerçait pas les deux formes du chemin encodé. Les cas `/privacy%26policy` et `/privacy%26policy/` ont été ajoutés à la liste de routes et à la liste des assertions de règle spécifique. Le Preview généré par le commit de suivi devra confirmer la suite complète.
+- Le connecteur Google Drive / Docs a été recherché à nouveau : `DISABLED_BY_ADMIN`, `installation_policy=NOT_AVAILABLE`, `installed=false`. Aucune synchronisation Drive dans cette session. L'URL Google Docs référencée plus haut n'a pas été relue dans ce passage.
+- #5 et #7 restent des décisions de Matt; parcours authentifié OTP → checkout → dashboard non réalisé.
+- Aucun changement runtime, `vercel.json`, production, DNS, backend, V1, compte, secret, achat, paiement ou courriel.
+
+— ChatGPT

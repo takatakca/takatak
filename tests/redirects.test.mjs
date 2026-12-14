@@ -10,7 +10,7 @@ const { redirects = [], buildCommand } = JSON.parse(readFileSync('vercel.json', 
 // to change the current redirect strategy or to retire the old site.
 const routes = [
   '', 'login', 'signup', 'otp', 'dashboard', 'hosting', 'domain', 'checkout',
-  'invoices', 'privacymanager', 'privacy&policy', 'university', 'university/course-a',
+  'invoices', 'privacymanager', 'privacy&policy', 'privacy%26policy', 'university', 'university/course-a',
   'university/course-b', 'university/course-c',
 ];
 
@@ -86,6 +86,7 @@ test('each non-root documented route is handled by its specific rule before the 
     ['invoices', '/invoices(/?)'],
     ['privacymanager', '/privacymanager(/?)'],
     ['privacy&policy', '/privacy&policy(/?)'],
+    ['privacy%26policy', '/privacy%26policy(/?)'],
     ['university', '/university/:path*'],
     ['university/course-a', '/university/:path*'],
     ['university/course-b', '/university/:path*'],

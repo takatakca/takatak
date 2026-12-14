@@ -1,3 +1,31 @@
+## Reprise de continuité — 2026-12-14, 02 h 04 HNE (ChatGPT)
+
+**Périmètre et état GitHub**
+- Dépôt strict : `takatakca/takatak`, ancien site public Vercel. Le `README.md` du dépôt confirme que `takatak.ca` n'est pas servi par ce dépôt mais par `takatakca/takatak-v1` (Coolify); aucune modification n'a été faite dans ce dépôt séparé.
+- `main` : `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`; branche non protégée (`protected=false`). Statut de commit Vercel **SUCCESS**, déploiement [3cZ5KuzqWutaxR1p9J6SzANhjJZw](https://vercel.com/takatakcas-projects/takatak/3cZ5KuzqWutaxR1p9J6SzANhjJZw). Aucun workflow GitHub Actions `push` retourné pour ce SHA. Le statut Vercel vert est une métadonnée de déploiement, pas une preuve de disponibilité HTTP.
+- PR [#9](https://github.com/takatakca/takatak/pull/9) : **OPEN / DRAFT / non fusionnée**, head `0465eb836390a63f0dd7de8bc668faf880157568` avant cette mise à jour, base `main` à `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`. Statut Vercel Preview **SUCCESS** sur ce head précédent, lien [9ww6VbX58gMreDyJjNgDpA4WY5QW](https://vercel.com/takatakcas-projects/takatak/9ww6VbX58gMreDyJjNgDpA4WY5QW), test rapporté **57/57 PASS** avant l'ajout des deux variantes encodées ci-dessous.
+- Diff PR examiné : `WORKLOG.md`, `docs/TAK-PROJECT-CORE-AUDIT-2026-12-14.md`, `tests/redirects.test.mjs`; aucune modification de code runtime, de `vercel.json`, de configuration projet Vercel ou de production. Cette reprise ajoute également ce handoff et couvre la variante URL encodée `/privacy%26policy` avec et sans slash dans les tests.
+- Contrôle indépendant du matcher sur le code précédent : **29/29** variantes de chemins représentés et **3/3** cas root/inconnu passent. Les deux variantes encodées sont ajoutées maintenant; le nouveau résultat Vercel doit confirmer le suite complète après commit.
+
+**Preuve HTTP publique la plus récente**
+- Sonde GitHub Actions [#49231073978](https://github.com/takatakca/takatak/actions/runs/49231073978), job `151454912980`, branche isolée `probe/legacy-alias-live-20261210`, runner AWS `us-west-2`, exécution le 2026-12-14 à 01:56:48–01:56:49 HNE.
+- **18/18** premières réponses sur l'ancien alias sont `HTTP 307` avec le `Location` exact attendu. **18/18** suivis arrivent ensuite sur `https://takatak.ca/...` et reçoivent `HTTP 503`; le run est donc **FAILURE** à cause de la destination finale, pas de la table de redirection.
+- Interprétation : mapping et première réponse de l'ancien alias validés; disponibilité LIVE de `takatak.ca` non validée (0/18 HTTP 200). Ne pas répéter les probes finales tant que la destination renvoie 503. La cible est exploitée dans le dépôt/service distinct `takatak-v1`; ce fil ne le modifie pas.
+- Le statut Vercel SUCCESS de `main` ou du Preview ne doit pas être présenté comme preuve que le domaine final répond correctement.
+
+**Blocages / prochaines actions**
+- **Responsable de takatak-v1 / opérateur de production** : examiner et rétablir le service public `takatak.ca` qui retourne 503; fournir une preuve de rétablissement (GET HTTPS racine et routes concernées) depuis le fil dédié à `takatak-v1`. Aucun changement de ce dépôt ne peut réparer la destination exécutée par un autre service.
+- **Matt — issue [#7](https://github.com/takatakca/takatak/issues/7)** : choisir maintien de l'ancien site bilingue FR/EN avec recette Search/Transfer et Confidentialité, ou son retrait; si retrait, confirmer/corriger `/signup/` → `/register`, `/university/*` → accueil et 307 temporaire vs 308 permanent.
+- **Matt — issue [#5](https://github.com/takatakca/takatak/issues/5)** : choisir Coolify/PostgreSQL ou TAKATAK AUTH, puis décider du sort/migration/archivage des comptes historiques. Après choix, le fil backend séparé effectue OTP → checkout demandé → dashboard avec un compte test explicitement autorisé; preuve expurgée uniquement.
+- **Google Drive** : recherche du connecteur le 2026-12-14 : `status=DISABLED_BY_ADMIN`, `installation_policy=NOT_AVAILABLE`, `installed=false`. Aucun outil Drive/Docs n'est exposé dans cette session; aucune modification ni synchronisation Drive n'a été effectuée. Le dossier d'audit contient une URL Docs antérieure, mais elle n'a pas pu être relue ou actualisée dans ce passage. Action exacte : administrateur réactive/autorise le connecteur; ensuite lire le document existant, mettre à jour les notes dans le dossier TAKATAK, puis relire pour vérifier.
+- **Courriel** : aucun courriel envoyé et aucun ne doit être envoyé.
+
+**Sécurité** : aucun merge; aucun déploiement de production; aucun changement DNS ou de paramètres Vercel; aucune écriture dans `takatak-v1` ni `takatakbackend`; aucun secret, compte ou donnée personnelle; aucun achat, paiement, reset ou déconnexion.
+
+— ChatGPT
+
+---
+
 ## Reprise LIVE — 2026-12-11, 18 h 01 HNE (ChatGPT)
 
 **État GitHub / Vercel / CI avant cette note**
