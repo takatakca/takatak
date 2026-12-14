@@ -46,6 +46,8 @@ jobs:
           check "/login/?next=%2Fcheckout&takatak_probe=keepme" "https://takatak.ca/login/?next=%2Fcheckout&takatak_probe=keepme"
           check "/login/?redirect=%2Fcheckout%2F" "https://takatak.ca/login/?redirect=%2Fcheckout%2F"
           check "/login/?redirect=/checkout/" "https://takatak.ca/login/?redirect=%2Fcheckout%2F" # Vercel canonicalizes raw slashes in query values to %2F
+          check "/transfert/" "https://takatak.ca/" # no explicit legacy mapping; catch-all
+          check "/transfert" "https://takatak.ca/" # no explicit legacy mapping; catch-all
           check "/privacy%26policy/?takatak_probe=keepme" "https://takatak.ca/privacy/?takatak_probe=keepme"
           check "/university/course-a/?takatak_probe=keepme" "https://takatak.ca/?takatak_probe=keepme"
           check "/legacy-query-probe-unknown/?takatak_probe=keepme" "https://takatak.ca/?takatak_probe=keepme"
@@ -58,4 +60,4 @@ jobs:
           check "/university/course-a/?tag=a&tag=b&empty=" "https://takatak.ca/?tag=a&tag=b&empty="
           check "/legacy-query-probe-unknown/?x=1&x=2&encoded=%26%3D%2B" "https://takatak.ca/?x=1&x=2&encoded=%26%3D%2B"
 
-          echo "Query preservation/canonicalization checked: 13/13; failed: 0"
+          echo "Query and unmapped-path checks: 15/15; failed: 0"
