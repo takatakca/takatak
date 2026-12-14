@@ -551,3 +551,25 @@ No merge, production deployment, DNS, V1/Coolify/backend/database mutation, emai
 
 ---
 
+
+
+## Cycle 23 — 2026-12-14 06:37 EST — functional destination comparison for domain / hosting CTAs
+
+### Read-only source evidence
+- Legacy main `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`; V1 main `d807861abd15748d081d37f6f33cae568382ae65`. No source files changed in either repository.
+- Legacy `src/app/domain/page.jsx` has a live link to `/checkout`, but its Upmind domain-search widget is commented out; the page's FAQ claims a smart search tool but does not provide an active search form. The legacy domain route is therefore informational + protected checkout, not a working search tool.
+- V1 `src/app/(website)/domain/page.tsx` renders `CategorySalesPage(categoryKey="domains")`. Its primary CTA opens `DomainSearchDialog` → `DomainSearchOverlay`, which submits a domain search and navigates to the live availability/price search on `/checkout`; it shows a managed request fallback if the live registration layer is unavailable. This is a source-level candidate for the legacy Search CTA if Matt chooses migration/retirement.
+- V1 domain category's secondary CTA currently points to `/marketplace/post-project`; pricing lists a transfer tier, but the audited category page/overlay does not establish a dedicated transfer-in workflow. Do not map legacy Transfer to an assumed route.
+- Legacy `src/app/hosting/page.jsx` has an active `/checkout` link and an inert “Let’s have a chat” button (no handler). V1 `/hosting` uses the same category sales component; its secondary CTA uses the shared `CtaButton` chat action which calls `openLiveChat`. Candidate for the legacy chat CTA only if the owner approves the mapping.
+
+### Exact PR / live state
+- PR #9 parent HEAD `b17ec629af914806c12afe9ae8cad639ac52542f`, base `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`; OPEN / DRAFT / mergeable / unmerged, 39 ahead / 0 behind, five files.
+- Exact-HEAD Vercel Preview `dpl_EPJbqBVgUcrugy9wFCueHmVjFutx` READY: ESLint/Next.js 15.5.29 passed, 19/19 static pages, 65/65 tests, zero fail/skip/cancel; combined status SUCCESS.
+- Fresh live route run `49276828334` / job `151609047952`: 18/18 first-hop 307 + exact Location, 18/18 final destinations HTTP 503, uppercase fallback 4/4. Exact Preview HTTP requests were SKIP because Vercel SSO returned 302; no bypass used.
+- Query matrix `49276683598`: 13/13 first-hop checks; raw `redirect=/checkout/` canonicalized to `redirect=%2Fcheckout%2F`. Malformed-path origin checks remain 10/10. No downstream destination was certified.
+
+### Owner gate / safety
+- Matt / issue #7 must choose keep the bilingual site or retire it; if keeping, approve the Search/Transfer/chat destinations and the 10 inert homepage buttons + 84 privacy placeholders; if retiring, approve redirect targets and 307 vs 308. No mapping inferred.
+- Matt / issue #5 still owns auth architecture, historical-account disposition and test-account/E2E authorization.
+- Separate V1 owner must restore `takatak.ca` before final 18/18 HTTP 200/content/loop/served-SHA certification.
+- No merge, production deployment, DNS, V1/backend/Coolify/database mutation, email/external send, purchase/payment, reset or logout.
