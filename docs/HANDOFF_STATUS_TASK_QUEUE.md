@@ -1,3 +1,28 @@
+## Cycle 20 — 2026-12-14 06:32 EST — Option A legacy-site action/link readiness audit
+
+### Exact-HEAD Preview / PR state
+- PR #9 remains OPEN / DRAFT / mergeable / unmerged. Parent HEAD: `4512b189756aec3eaab071f468a9efb2dcad56cc`; base `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`.
+- Previous exact-HEAD Preview `dpl_CzY2vU1yKWkhdayFpi5suDqbyu3e` READY on `c58d310f722e90c451db94f61f1e2e7ba853bd69`: ESLint passed, Next.js 15.5.29 compiled, 19/19 static pages, 65/65 tests, zero fail/skip/cancel. Current docs HEAD `4512b189756aec3eaab071f468a9efb2dcad56cc` has exact-HEAD Preview `dpl_8ZE9qYhU7pon9HUuy1c47gbYri2Q` QUEUED; not claimed as built.
+
+### Legacy Option A source audit (read-only)
+- Legacy repository main: `582116ec14ef4cf6eb9dc5e95046cd7df9984b69`; no source file changed.
+- `src/app/components/home/Homechoose.jsx`: 10 `<button>` elements, zero `onClick` attributes, zero `href` attributes, zero forms and zero anchors. Basic Domain Search/Transfer (lines 350–355), Pro Bundle Choose Pro/Details (384–389), and Portfolio Manager Talk to Sales/Compare (418–423) are rendered as inert buttons.
+- `src/app/privacymanager/page.jsx`: 76 active literal `href="#"` anchors. Rights/contact sections include placeholders for access, correction, consent withdrawal, portability, objection, de-indexing, privacy contact and rights-exercise form.
+- `src/app/privacy&policy/page.jsx`: eight active `href="#"` service cards (Today's Deals, Domain, Web Hosting, Mobile Apps, WordPress Hosting, SSL, website build, CRM/dashboard); one legal mailto link. Commented-out duplicate markup excluded from the count.
+- Target V1 `src/components/website/privacy/PrivacyManagerView.tsx` at `d807861abd15748d081d37f6f33cae568382ae65` has internal links to `/dashboard/profile` and `/dashboard/notifications`, plus support mailto links; it describes rights but instructs users to request them by email rather than supplying dedicated self-service forms. Source-level comparison only; runtime is unavailable.
+- Option A therefore has at least 10 inert CTAs and 84 active placeholder anchors across the three legacy components above. No action/navigation behavior was added.
+
+### Owner / service gates
+- Matt must decide whether to retain the bilingual legacy site or retire it. If retaining, the 10 inert buttons and 84 placeholders need an owner-approved action/link specification and FR/EN end-to-end verification before release.
+- If retiring, the signup/OTP/university mapping and cross-origin login-return contract in Cycles 18–19 still need explicit owner approval.
+- Separate `takatakca/takatak-v1` owner must restore `takatak.ca`: latest full alias probe `49273791082` still recorded 18/18 final destinations HTTP 503; first-hop mappings 18/18 correct and uppercase fallback 4/4.
+- Preview HTTP route checks remain blocked by Vercel SSO 302; no bypass attempted.
+- No merge, production deployment, DNS, V1/Coolify/backend/database mutation, email/external send, purchase, reset or logout.
+
+— ChatGPT
+
+---
+
 ## Cycle 18 — 2026-12-14 06:27 EST — cross-repository legacy route compatibility audit
 
 ### Sources and confidence
