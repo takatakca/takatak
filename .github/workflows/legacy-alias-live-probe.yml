@@ -141,6 +141,7 @@ jobs:
             "/university/course-a/intro/part-1|https://takatak.ca/"
           )
           preview_failures=0
+          preview_blocked=0
           for entry in "${preview_routes[@]}"; do
             IFS='|' read -r route expected <<< "$entry"
             headers="$(mktemp)"
@@ -151,6 +152,11 @@ jobs:
             fi
             location="$(awk 'tolower($1) == "location:" { sub(/\r$/, ""); $1 = ""; sub(/^[[:space:]]+/, ""); value = $0 } END { print value }' "$headers")"
             rm -f "$headers"
+            if [[ "$rc" -eq 0 && "$code" == "302" && "$location" == https://vercel.com/sso-api* ]]; then
+              echo "SKIP exact-preview: Vercel SSO protects this Preview; no bypass credentials used"
+              preview_blocked=1
+              break
+            fi
             if [[ "$rc" -ne 0 || "$code" != "307" || "$location" != "$expected" ]]; then
               echo "FAIL exact-preview: $route expected 307 $expected got code=$code Location=$location curl_exit=$rc"
               preview_failures=$((preview_failures + 1))
@@ -158,7 +164,11 @@ jobs:
               echo "PASS exact-preview: $route => 307 $location"
             fi
           done
-          echo "Exact Preview routes checked: ${#preview_routes[@]}; failed: $preview_failures"
+          if [[ "$preview_blocked" -eq 0 ]]; then
+            echo "Exact Preview routes checked: ${#preview_routes[@]}; failed: $preview_failures"
+          else
+            echo "Exact Preview routes skipped: Vercel SSO protection; no access bypass attempted"
+          fi
           total_failures=$((total_failures + preview_failures))
           echo "All probe failures: $total_failures"
           [[ "$total_failures" -eq 0 ]]
