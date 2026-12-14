@@ -807,3 +807,29 @@ No merge, production deploy, DNS/Coolify/V1/backend/database mutation, form, ema
 - Next: monitor the already-queued runs read-only; after V1 owner recovery, require 36/36 final HTTP 200, expected content, no loops and exact served SHA. Keep PR #9 DRAFT/unmerged pending owner decisions.
 
 — ChatGPT
+
+
+## Cycle 42 — 2026-12-14 08:19 EST — V1 pipeline status; production remains unproven
+
+### Redirect result
+- Redirect PR #9 checkpoint before this documentation-only update: `063203e98b35291650c11ff7be467816bddc602c`, OPEN / DRAFT / mergeable / unmerged. No redirect code, tests or runtime config changed.
+- Live alias attempt 3, run [49281236900](https://github.com/takatakca/takatak/actions/runs/49281236900), job `151665874787`, completed FAILURE solely on final-target status: 36/36 first hops HTTP 307 with exact Location; no first-hop/Location mismatch; 36/36 final HTTP 503; uppercase fallback 4/4 PASS.
+
+### Current-main V1 automatic workflow observations
+- V1 main `74b314a9d75b6689cd91802dc37adf5af0a834c5` exact-main CI [49291947049](https://github.com/takatakca/takatak-v1/actions/runs/49291947049), job `151661402915`, completed SUCCESS (all substantive CI steps green).
+- Production artifact validation [49294874587](https://github.com/takatakca/takatak-v1/actions/runs/49294874587), job `151671485885`, completed CANCELLED. A later validation run [49295277663](https://github.com/takatakca/takatak-v1/actions/runs/49295277663), job `151672892278`, is QUEUED.
+- Coolify production deploy [49294874584](https://github.com/takatakca/takatak-v1/actions/runs/49294874584), job `151671485460`, remains QUEUED; later deploy workflow run `49295277827` is PENDING with no job. These runs were not initiated by this redirect continuation. No Coolify POST or successful deployment receipt is established. The current workflow's source waits for exact artifact validation before requesting the Coolify deploy.
+- Staging migration run [49294874592](https://github.com/takatakca/takatak-v1/actions/runs/49294874592), job `151671485537`, failed at `Refuse stale main release`; human approval and migration steps were skipped. No staging database migration was applied.
+- Monitor these existing runs read-only only; no rerun, dispatch, cancellation, secret access or production action was performed.
+
+### Related V1 health-check candidate (not a verified fix)
+- Current main `74b314a` still uses `/api/health/ready` in `scripts/container-healthcheck.cjs`; readiness is strict and returns 503 when DB or Supabase are not ready. This is a plausible liveness/readiness coupling, not a proven cause of the generic Coolify 503.
+- Existing PR [#603](https://github.com/takatakca/takatak-v1/pull/603), head `94fd9708d7a874cf43d8dc637e2b945a38b19a48`, base `d807861abd15748d081d37f6f33cae568382ae65`, is OPEN / DRAFT / unmerged. Its CI `49205460674` and image build `49205460738` passed. It is 6 ahead / 2 behind current main `74b314a`; its candidate separates process liveness `/api/health/live` from strict readiness `/api/health/ready`. It has not been rebased, merged, deployed or live-certified. No V1 source/CI change was made under the separate hold.
+- This candidate may address one possible container-health failure mode, but only authorized Coolify/Traefik/app logs can determine whether that is the live cause.
+
+### Remaining gates
+- V1/Coolify owner must diagnose resource-domain attachment, app/container state, health-check and runtime logs, restore a healthy release and attest served SHA.
+- Matt #7 must decide legacy-site retention vs retirement, ambiguous mappings and 307/308. Matt #5 must decide backend/auth architecture, historical-account disposition and authorize OTP E2E account/environment.
+- No merge, production deploy, DNS/Coolify/V1/backend/database mutation, form, email/external send, purchase/payment, reset, logout, account change or SSO bypass. Completion remains NOT VERIFIED until final destinations return expected HTTP 200/content with no loops and exact served SHA.
+
+— ChatGPT
