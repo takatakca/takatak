@@ -1,3 +1,19 @@
+## Re-sonde LIVE — 2026-12-15, 13 h 43–44 HNE — NO-GO maintenu (ChatGPT)
+
+- Dépôt legacy: HEAD main toujours a9332fb1228011381cc8c57df3107c6715a9eca0. Check Vercel SUCCESS (« Deployment has completed »), mis à jour 2026-12-15 18:07:42 UTC (13:07:42 HNE), [déploiement 8xAZf4RTZR28U2HLBET5AB4xPPSs](https://vercel.com/takatakcas-projects/takatak/8xAZf4RTZR28U2HLBET5AB4xPPSs). Aucun check-run ni Actions run sur ce dépôt/SHA.
+- Re-sonde directe depuis l'environnement courant: getent ahosts n'a retourné aucune adresse pour takatak-delta.vercel.app ni takatak.ca. curl sur l'ancien alias, la racine takatak.ca, /api/health et /api/health/ready a échoué avant HTTP avec « Could not resolve host » (code HTTP 000, aucune IP distante). Une requête DoH vers 1.1.1.1 a aussi échoué au niveau de la connexion sortante. Cela démontre une limite réseau/DNS du vérificateur, pas une panne autoritative des domaines.
+- Lecteur Web: ancien alias inaccessible; la page d'accueil https://takatak.ca/ a été récupérée/crawlée aujourd'hui, mais sans statut HTTP brut ni en-tête de version; /api/health et /api/health/ready sont inaccessibles par ce canal. En conséquence, aucun X-TAKATAK-Release n'a été lu.
+- Distinction des versions: le SHA attendu de l'ancien site/alias est le main legacy a9332fb1228011381cc8c57df3107c6715a9eca0. Le main de takatak-v1, qui sert takatak.ca, est distinct: d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba. Toute preuve de /api/health, /api/health/ready ou de X-TAKATAK-Release sur takatak.ca doit être comparée à ce SHA V1, pas au SHA legacy.
+- État V1 consulté: check status « pending » sans status context actif, 47 check-runs recensés; derniers jobs de déploiement Coolify (#49546471518) et de validation d'artefact (#49546471458) = SKIPPED à 2026-12-15 13:03:45 UTC (08:03:45 HNE), staging build #49546483699 = SKIPPED à 08:03:49 HNE. Scheduler #49541629336 = SUCCESS à 07:37:36 HNE, mais son log dit « Scheduled work was already reserved by another trigger »; ce n'est ni un test santé ni une preuve de déploiement.
+- Issues [#5](https://github.com/takatakca/takatak/issues/5) et [#7](https://github.com/takatakca/takatak/issues/7) restent OPEN; la seule PR ouverte est [#9](https://github.com/takatakca/takatak/pull/9). Aucune décision Matt n'a été supposée ou changée.
+- Le rapport complet de cette passe est [notes/TAKATAK-RESONDE-2026-12-15-1343-EST.md](notes/TAKATAK-RESONDE-2026-12-15-1343-EST.md).
+
+**Conclusion:** aucune preuve fraîche HTTP 200 + SHA exactement servi n'est obtenue. Le NO-GO demeure; pas de TAKATAK_DONE. Prochaine action: exécuter une sonde GET-only depuis un runner/réseau indépendant qui résout les deux domaines; enregistrer DNS A/AAAA/CNAME, TLS, statuts initiaux et finaux, révision exacte et en-tête X-TAKATAK-Release. Attendu sur l'alias legacy: a9332fb1228011381cc8c57df3107c6715a9eca0; attendu pour takatak.ca et ses routes santé: main V1 d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba. Rétablir la santé/déploiement V1, puis reprendre la matrice finale après les décisions #5/#7 inchangées.
+
+— ChatGPT
+
+---
+
 ## Reprise LIVE — 2026-12-15, 13 h 04 HNE — **NO-GO** (ChatGPT)
 
 - HEAD main vérifié : e43d5d04d1f2da269bcea5e0426def788ef66f30; check Vercel **SUCCESS** (« Deployment has completed ») à 2026-12-15 17:44:25 UTC, déploiement [CDasEpr3v3RpTVqkXH4vvoCkf1Ef](https://vercel.com/takatakcas-projects/takatak/CDasEpr3v3RpTVqkXH4vvoCkf1Ef). Aucun check-run GitHub ni workflow Actions sur main retourné; PR ouverte #9 = tests de régression uniquement.

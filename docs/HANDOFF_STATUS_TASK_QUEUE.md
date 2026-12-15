@@ -1,3 +1,31 @@
+# Re-sonde successeur — TAKATAK — 2026-12-15 13:43–13:44 HNE — NO-GO maintenu
+
+## Résultats immédiats
+1. Dépôt ancien/alias Vercel: main = a9332fb1228011381cc8c57df3107c6715a9eca0; check Vercel SUCCESS à 13:07:42 HNE. Ce statut ne prouve pas la révision HTTP servie.
+2. Environnement de vérification: getent sans résultat DNS pour les deux domaines; curl sur les quatre URLs (alias root, takatak.ca root, /api/health, /api/health/ready) reçoit erreur de résolution, code HTTP 000, aucune IP distante. Les requêtes DoH vers 1.1.1.1 échouent à établir une connexion sortante.
+3. Lecteur Web: takatak.ca homepage récupérée aujourd'hui, mais aucune ligne de statut HTTP brut ni en-tête de release exposé; l'alias et les deux routes santé sont inaccessibles à cet outil. X-TAKATAK-Release: non observable.
+4. SHA cibles distincts: ancien alias = a9332fb1228011381cc8c57df3107c6715a9eca0; takatak.ca appartient au dépôt takatak-v1, dont main = d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba. Pour /api/health, /api/health/ready et l'en-tête X-TAKATAK-Release, comparer au SHA V1 d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba.
+5. GitHub V1: dernier deploy Coolify #49546471518 = SKIPPED; validation d'artefact #49546471458 = SKIPPED; staging build #49546483699 = SKIPPED (08:03 HNE). Scheduler #49541629336 SUCCESS, mais log: « Scheduled work was already reserved by another trigger » — aucun appel santé ni déploiement prouvé. V1 status demeure pending sans status context actif.
+6. Issues #5 et #7 OPEN, PR #9 seule PR ouverte. Aucune décision Matt contournée.
+
+## Prochaine action exacte
+Demander/obtenir un runner indépendant ou réseau d'opérateur avec résolution DNS fonctionnelle et faire exclusivement des GET:
+- Résoudre les A, AAAA, CNAME et TTL de takatak-delta.vercel.app et takatak.ca; vérifier TLS/certificat.
+- Pour https://takatak-delta.vercel.app/ et les anciennes routes de la matrice, capturer le statut initial, Location, statut final, absence de boucle et toute métadonnée de déploiement disponible; prouver la révision legacy servie = a9332fb1228011381cc8c57df3107c6715a9eca0.
+- Pour https://takatak.ca/, https://takatak.ca/api/health et https://takatak.ca/api/health/ready, capturer HTTP brut, corps, en-têtes; exiger HTTP 200 et X-TAKATAK-Release = d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba. Ne pas assimiler une page d'accueil récupérée à un statut 200 avec SHA.
+- Si les endpoints santé sont encore en échec, le propriétaire V1/Coolify doit vérifier l'attachement domaine, l'état de conteneur, health-check et logs; aucun réglage n'est modifié dans ce fil.
+- Garder les décisions Matt #5 (architecture/comptes) et #7 (ancien site/redirects) ouvertes tant qu'il ne les tranche pas explicitement.
+- Après restauration prouvée et décisions requises, rejouer la matrice 18 routes et la recette métier autorisée; Drive seulement après réactivation admin.
+
+## Périmètre
+Re-sonde lecture seule. Aucun DNS, Vercel, Coolify, code runtime, V1, backend, secret, base de données, compte ou donnée métier modifié. Aucun email, paiement, achat, upgrade, crédit, reset, logout, ajout/changement de compte ou code/mot de passe. Aucun courriel ni autre envoi externe. Pas d'accès/synchronisation Drive revendiqué.
+
+Preuves et traces complètes: [note re-sonde 13:43–13:44 EST](../notes/TAKATAK-RESONDE-2026-12-15-1343-EST.md).
+
+— ChatGPT
+
+---
+
 # Relève successeur — TAKATAK — 2026-12-15 13:04 HNE — **NO-GO**
 
 ## État certifié à cette passe
