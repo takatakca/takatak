@@ -1,3 +1,18 @@
+## Reprise LIVE — 2026-12-15, 13 h 04 HNE — **NO-GO** (ChatGPT)
+
+- HEAD main vérifié : e43d5d04d1f2da269bcea5e0426def788ef66f30; check Vercel **SUCCESS** (« Deployment has completed ») à 2026-12-15 17:44:25 UTC, déploiement [CDasEpr3v3RpTVqkXH4vvoCkf1Ef](https://vercel.com/takatakcas-projects/takatak/CDasEpr3v3RpTVqkXH4vvoCkf1Ef). Aucun check-run GitHub ni workflow Actions sur main retourné; PR ouverte #9 = tests de régression uniquement.
+- **Aucune preuve de SHA public servi** : takatak-delta.vercel.app est inaccessible au lecteur Web et la résolution DNS échoue dans l'environnement de sonde; takatak.ca affiche la page du produit séparé takatak-v1, sans statut HTTP brut ni en-tête SHA/release vérifiable ici.
+- Dernière matrice complète consignée pour l'ancien alias (14 décembre, 02:49 HNE) : 18/18 premiers sauts HTTP 307 avec Location attendu, mais **18/18 destinations finales HTTP 503**. Les sondes de santé V1 du 14 décembre ont aussi renvoyé /api/health et /api/health/ready en HTTP 503, sans X-TAKATAK-Release ([run 49281329749](https://github.com/takatakca/takatak-v1/actions/runs/49281329749)). Ces données sont horodatées et historiques; elles ne certifient pas un nouvel état le 15 décembre.
+- Issues #5 et #7 toujours ouvertes : décision Matt requise sur l'ancien site / redirections et sur l'architecture d'identité / traitement des comptes historiques. takatak-v1 et takatakbackend restent hors du périmètre de ce dépôt et de cette passe.
+- Google Drive : aucun connecteur d'accès présent dans cette session; aucune lecture, écriture ni relecture Drive n'est revendiquée. Le dernier état documenté reste DISABLED_BY_ADMIN / NOT_AVAILABLE; l'administrateur doit rétablir l'accès avant synchronisation.
+- Détail, preuves, limites et relève exacte : [note de reprise 2026-12-15](notes/TAKATAK-REPRISE-2026-12-15-1304-EST.md).
+
+**Décision :** finalisation globale non certifiée. Aucun TAKATAK_DONE. Prochaines étapes : Matt tranche #7 et #5; le propriétaire V1/Coolify rétablit les réponses de santé et le SHA release; le fil backend réalise l'OTP E2E avec compte de test explicitement autorisé; l'administrateur réactive Drive; ensuite refaire la matrice HTTP 200 et démontrer le SHA effectivement servi égal à la révision main attendue.
+
+— ChatGPT
+
+---
+
 ## Reprise LIVE — 2026-12-11, 18 h 01 HNE (ChatGPT)
 
 **État GitHub / Vercel / CI avant cette note**

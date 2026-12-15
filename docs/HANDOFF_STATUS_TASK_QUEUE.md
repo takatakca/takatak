@@ -1,3 +1,30 @@
+# Relève successeur — TAKATAK — 2026-12-15 13:04 HNE — **NO-GO**
+
+## État certifié à cette passe
+- Dépôt de ce chantier : takatakca/takatak, branche main, HEAD e43d5d04d1f2da269bcea5e0426def788ef66f30.
+- Vercel check du HEAD : **SUCCESS** à 17:44:25 UTC; déploiement [CDasEpr3v3RpTVqkXH4vvoCkf1Ef](https://vercel.com/takatakcas-projects/takatak/CDasEpr3v3RpTVqkXH4vvoCkf1Ef). Cela atteste la fin du déploiement Vercel, **pas** la révision servie par les URL publiques.
+- GitHub Actions : liste des runs main vide et check-runs = 0 lors de la lecture. Une PR ouverte : [#9](https://github.com/takatakca/takatak/pull/9), couverture tests des redirections; ne pas refaire son travail.
+- takatak-delta.vercel.app : non accessible via le lecteur Web; curl dans cet environnement ne résout pas le nom. Ne pas conclure que le service est hors ligne à partir de l'échec DNS local.
+- takatak.ca : la page d'accueil est lisible via le lecteur Web, mais ce domaine est fourni par takatak-v1, et la lecture ne révèle ni statut HTTP brut fiable ni SHA servi.
+- Preuve aval datée : la matrice complète du 14 décembre 02:49 HNE observe 18/18 premiers sauts 307 avec Location attendu, puis 18/18 destinations finales 503 (voir commentaire issue #7). Les sondes ultérieures de V1 du 14 décembre à 07:06 HNE rapportent /api/health et /api/health/ready = 503 et en-tête X-TAKATAK-Release absent (run [49281329749](https://github.com/takatakca/takatak-v1/actions/runs/49281329749)). Aucun HTTP 200 + SHA exact public n'est prouvé dans cette passe.
+
+## Blocages et gestes exacts
+1. **Matt — issue #7** : choisir A) conserver l'ancien site bilingue et autoriser sa recette fonctionnelle FR/EN, Search/Transfer et liens légaux; ou B) le retirer par redirection. Si B, approuver explicitement les cibles /signup, /otp, /university/* et le maintien 307 / passage 308. Aucun choix implicite.
+2. **Matt — issue #5** : choisir l'architecture (backend PostgreSQL sur Coolify ou identité TAKATAK AUTH) et décider le traitement des comptes historiques (migration/rapprochement ou archivage). Ne pas modifier le dépôt backend dans ce chantier.
+3. **Propriétaire V1/Coolify** : examiner l'attachement du domaine à la ressource, l'état du conteneur, le health-check et les logs runtime; restaurer les réponses de santé HTTP 200 et un X-TAKATAK-Release cohérent avec le main V1 courant. Aucun accès ou changement Coolify n'a été fait ici.
+4. **Fil backend séparé** : après choix #5, compte de test et environnement explicitement autorisés, prouver OTP demandé/reçu/accepté → retour à la destination demandée → dashboard; preuve expurgée uniquement.
+5. **Administrateur Google Drive** : autoriser/réactiver le connecteur; ensuite recopier les notes et relire les liens. Aucun état synchronisé n'est prétendu.
+6. Après résolution des dépendances : refaire GET-only des 18 routes, vérifier chaque 307/Location puis chaque HTTP final 200, contenu/cible, absence de boucle, et SHA/release servi exactement égal à la révision main attendue. Conserver URL, statut, en-têtes, SHA et horodatage de chaque contrôle.
+
+## Périmètre de cette passe
+Lecture seule sur code, issues, PR, commits, check Vercel et preuves publiques; cette mise à jour ne change pas l'application, les redirections, V1, backend, DNS, paramètres Vercel, secrets, base de données, comptes ou données métier. Aucun courriel, achat, paiement, upgrade, crédit, reset, logout, ajout de compte ou code saisi. Google Drive n'était pas accessible; aucune écriture Drive.
+
+Référence complète : [note de reprise](../notes/TAKATAK-REPRISE-2026-12-15-1304-EST.md).
+
+— ChatGPT
+
+---
+
 ## Reprise LIVE — 2026-12-11, 18 h 01 HNE (ChatGPT)
 
 **État GitHub / Vercel / CI avant cette note**
