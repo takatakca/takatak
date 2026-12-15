@@ -1,3 +1,33 @@
+# Relève successeur — TAKATAK — 2026-12-15 14:06–14:11 HNE — NO-GO maintenu
+
+## Cibles actuelles (ne pas utiliser les vieux SHA comme HEAD)
+- Legacy repo takatakca/takatak main: eb62b4625e3a335b06b4c83fe4becd2db45893dc. Le SHA demandé précédemment a9332fb1228011381cc8c57df3107c6715a9eca0 est son ancêtre, 5 commits derrière. Les 5 commits sont documentaires uniquement. Vercel du HEAD eb62b4625e3a335b06b4c83fe4becd2db45893dc: PENDING à 14:11:10 HNE.
+- V1 repo takatakca/takatak-v1 main: fcb2200d5112eb3af162470660c572984e3582e1. Le SHA demandé précédemment d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba est le parent. PR #636 a seulement changé .github/workflows/coolify-production-deploy.yml. CI #49623385309 encore IN_PROGRESS; aucun déploiement de cette nouvelle révision ni SHA servi n'est prouvé.
+
+## Preuves réseau indépendantes consultées
+1. GUARDIAN #49511336864, Ubuntu 26.04 / Azure westus2, 04:47 HNE: TLS trusted sur takatak.ca et www; /api/health pas JSON 200, /api/health/ready 503, X-TAKATAK-Release absent, /login 503, /dashboard anonyme ne redirige pas vers login, www HTTP 503. Le workflow a aussi un POST intake vide par conception; aucun POST n'a été exécuté par la présente passe.
+2. Browser smoke #49515016308, Ubuntu 26.04 / Azure southcentralus, 05:07–05:09 HNE: 34/34 vues en FR/EN HTTP 200. EXPECTED_RELEASE vide et les deux contrôles SHA pré/post SKIPPED. Cela ne prouve pas le SHA et ne teste pas les health endpoints.
+3. À 14:06:30 HNE depuis le conteneur local: getent sans résultat pour les deux domaines; curl code 000 / résolution hôte impossible pour les quatre URLs. Le lecteur Web a récupéré la homepage takatak.ca sans statut brut ni en-têtes; alias et health endpoints inaccessibles. Ne pas appeler cela une panne HTTP du serveur.
+4. DNS A/AAAA/CNAME/TTL non obtenu en réponse fraîche. Dernier snapshot historique du 14 décembre: A 31.220.96.134, AAAA 2605:a144:2362:1936::1. TLS certitude uniquement: certificates trusted sur apex/www par le runner GUARDIAN à 04:47, pas de détail d'expiration/SAN dans le résumé.
+5. Deploy V1 #49489493325 sur d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba: requête POST Coolify échoue après 3 timeouts de 30 s, 0 octet; readiness exacte SKIPPED. Déploiements/validations autour de 08:03 HNE sur d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba SKIPPED. Ce n'est pas une preuve de production deploy.
+
+## Geste suivant précis
+- Laisser CI #49623385309 finir sur le nouveau main V1 fcb2200d5112eb3af162470660c572984e3582e1; aucune action de deploy ne doit être relancée ou contournée.
+- Après CI vert, lancer via un opérateur autorisé le workflow existant TAKATAK public pages in a real browser avec expected_release=fcb2200d5112eb3af162470660c572984e3582e1. Ce workflow exécute live-readiness en GET avant et après les 34 vues de navigateur. Un outil workflow_dispatch n'est pas disponible dans cette session; aucun run n'a été lancé.
+- Dans un runner public qui résout DNS, exécuter une collecte GET-only: A/AAAA/CNAME/TTL pour takatak-delta.vercel.app, takatak.ca et www.takatak.ca; certificat TLS détaillé; HEAD/GET sans suivre puis GET final pour URL alias; GET apex, /api/health, /api/health/ready en enregistrant code, Location, corps, toutes les en-têtes et horodatage EST. Attendus actuels: alias legacy eb62b4625e3a335b06b4c83fe4becd2db45893dc après Vercel success; V1 fcb2200d5112eb3af162470660c572984e3582e1 après CI/deploy, et X-TAKATAK-Release identique sur health/ready.
+- Ne pas utiliser GUARDIAN pour un re-run GET-only: son script appelle aussi un POST d'intake vide.
+- Matt #5/#7 restent ouverts et non contournés; issue #5 = architecture/identité/comptes; issue #7 = ancien site/redirects/routes/307 vs 308.
+- Google Drive: aucun connecteur actuel, aucun write/read-back.
+
+## Actions interdites/non réalisées
+Aucun merge supplémentaire, déploiement, appel Coolify, changement DNS, modification V1/backend, secret, base de données, compte, reset, logout, achat, paiement, upgrade, crédit, code ou mot de passe; aucun courriel ou envoi externe. La collecte réseau propre à cette passe est GET-only. Les POST observés appartiennent aux anciens workflows GitHub consultés en lecture.
+
+Rapport détaillé: [notes/TAKATAK-RESONDE-2026-12-15-1406-EST.md](../notes/TAKATAK-RESONDE-2026-12-15-1406-EST.md).
+
+— ChatGPT
+
+---
+
 # Re-sonde successeur — TAKATAK — 2026-12-15 13:43–13:44 HNE — NO-GO maintenu
 
 ## Résultats immédiats
