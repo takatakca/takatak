@@ -1,3 +1,80 @@
+## Re-sonde réseau indépendant — 2026-12-15, 14 h 06–14 h 11 HNE — NO-GO maintenu (ChatGPT)
+
+### Révisions cibles — changement détecté en cours de passe
+
+- SHA demandé initialement pour l'ancien alias: a9332fb1228011381cc8c57df3107c6715a9eca0. Le HEAD actuel de legacy main est désormais eb62b4625e3a335b06b4c83fe4becd2db45893dc, cinq commits devant a9332fb1228011381cc8c57df3107c6715a9eca0. Le compare GitHub confirme que les cinq commits ajoutent uniquement de la documentation (FINALISATION.md, WORKLOG.md, HANDOFF_STATUS_TASK_QUEUE.md et le rapport de re-sonde); aucun fichier applicatif n'a changé. Le contrôle Vercel du HEAD eb62b4625e3a335b06b4c83fe4becd2db45893dc est encore **pending** à 14:11:10 HNE: [déploiement A8UKuVkHvYDvn8acvR82mxpKCbPy](https://vercel.com/takatakcas-projects/takatak/A8UKuVkHvYDvn8acvR82mxpKCbPy).
+- SHA demandé initialement pour takatak.ca/V1: d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba. Le HEAD V1 actuel est désormais fcb2200d5112eb3af162470660c572984e3582e1, à la suite de la fusion de [PR #636](https://github.com/takatakca/takatak-v1/pull/636), qui modifie uniquement .github/workflows/coolify-production-deploy.yml (201 additions, 8 deletions). Le CI exact-main [#49623385309](https://github.com/takatakca/takatak-v1/actions/runs/49623385309) est encore **in progress** à la dernière lecture; le status du commit est pending et aucun déploiement de production pour ce nouveau SHA n'est prouvé. d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba est le parent, pas le HEAD V1 courant.
+- Les SHA de comparaison doivent donc maintenant être: legacy alias = eb62b4625e3a335b06b4c83fe4becd2db45893dc après fin du déploiement Vercel; takatak.ca et ses endpoints santé = V1 fcb2200d5112eb3af162470660c572984e3582e1 après CI et déploiement réussis. Les anciennes attentes a9332fb1228011381cc8c57df3107c6715a9eca0 et d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba sont explicitement historiques.
+
+### Preuves du runner Azure indépendant
+
+- **GUARDIAN public smoke #49511336864**, runner Ubuntu 26.04 / Azure westus2, le 15 décembre 04:46:53–04:47:13 HNE ([run](https://github.com/takatakca/takatak-v1/actions/runs/49511336864), job 152426569572). Le journal horodate son rapport à 04:47:09 HNE:
+  - GET /api/health: liveness non JSON HTTP 200 (bloquant).
+  - GET /api/health/ready: **HTTP 503**.
+  - X-TAKATAK-Release: **absent / pas un SHA complet**.
+  - GET /login: HTTP 503.
+  - GET /dashboard anonyme: est resté sur /dashboard, gate échoué.
+  - GET www.takatak.ca: HTTP 503.
+  - Vérification TLS: certificat de takatak.ca **trusted**, certificat de www.takatak.ca **trusted**. Le résumé du script n'expose ni le détail A/AAAA/CNAME, ni l'expiration du certificat.
+  - Limite de méthode: ce workflow inclut aussi une vérification d'intake par POST JSON vide. Cette passe n'a pas relancé le workflow et n'a effectué aucun POST; seuls ses résultats GET et TLS sont repris ici.
+- **TAKATAK public pages in a real browser #49515016308**, runner Ubuntu 26.04 / Azure southcentralus, 05:07:08–05:09:15 HNE ([run](https://github.com/takatakca/takatak-v1/actions/runs/49515016308), job 152439283364): **34/34 vues** (17 FR + 17 EN) HTTP 200. Toutefois EXPECTED_RELEASE était vide et les étapes de contrôle avant/après release étaient toutes deux SKIPPED; ce run ne prouve ni l'en-tête de release, ni le SHA servi, ni /api/health ou /api/health/ready. La réussite browser est une observation antérieure et non un statut actuel à 14:06.
+- Les deux runners ont donc observé des réponses différentes à environ 21 minutes d'écart: GUARDIAN 503 sur la readiness/login/www, puis browser 200 sur 34 pages. La page d'accueil peut fonctionner alors que des endpoints ou hôtes distincts échouent; ces résultats ne doivent pas être fusionnés en certification générale.
+
+### Vérification directe à 14:06 HNE
+
+- À 14:06:30 HNE, getent n'a retourné aucune adresse pour takatak-delta.vercel.app ni takatak.ca. curl a renvoyé code HTTP 000 / « Could not resolve host » pour l'alias, la racine takatak.ca, /api/health et /api/health/ready. Aucune connexion TLS/HTTP n'a donc été établie depuis cet environnement.
+- Le lecteur Web a récupéré le contenu de la page d'accueil takatak.ca aujourd'hui, sans statut HTTP brut ni en-têtes; il n'a pas pu ouvrir l'alias legacy ni les deux endpoints santé. La page d'accueil lisible n'est pas une preuve de statut HTTP brut ni de SHA.
+- **DNS A/AAAA/CNAME/TTL:** aucune réponse DNS fraîche exploitable n'a été capturée. Le dernier snapshot horodaté antérieur (14 décembre) donnait A 31.220.96.134 et AAAA 2605:a144:2362:1936::1; ces valeurs sont historiques et ne sont pas reconfirmées ici. Aucun CNAME actuel n'est attesté.
+- **TLS:** le runner GUARDIAN a validé la confiance TLS pour apex et www à 04:47 HNE; le conteneur local n'a pas pu établir TLS à 14:06 à cause de la résolution DNS locale.
+
+### Déploiement / workflow V1
+
+- Le workflow V1 de déploiement Coolify [#49489493325](https://github.com/takatakca/takatak-v1/actions/runs/49489493325) pour d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba a échoué à 02:52 HNE: l'étape « Request Coolify deploy from exact main source » a fait trois tentatives POST, chacune expirant après 30 secondes avec 0 octet reçu; l'étape de readiness exacte a ensuite été SKIPPED. Aucun déploiement réussi n'est déduit de ce run.
+- Les jobs deployment, artifact validation et staging associés à d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba observés à 08:03 HNE étaient SKIPPED. Ils ne valident pas le nouveau HEAD V1 fcb2200d5112eb3af162470660c572984e3582e1.
+- Le nouveau workflow public-browser comporte une entrée manuelle expected_release et effectue deux appels passifs à live-readiness.mjs avant/après les pages. Il serait adapté à un contrôle GET-only exact-SHA, une fois la CI du nouveau HEAD terminée. Aucun outil workflow_dispatch n'est exposé dans cette session; aucun workflow n'a été déclenché ici.
+
+### Décisions, verdict et prochaine action
+
+- Issues [#5](https://github.com/takatakca/takatak/issues/5) et [#7](https://github.com/takatakca/takatak/issues/7) restent OPEN; [PR #9](https://github.com/takatakca/takatak/pull/9) reste la seule PR ouverte dans le dépôt legacy. Aucun choix Matt n'a été présumé ou contourné.
+- Google Drive reste indisponible dans cette session; aucune synchronisation ni relecture Drive n'est revendiquée.
+- **NO-GO maintenu. Aucun TAKATAK_DONE.** Il manque un statut HTTP 200 brut et le SHA exact servi pour l'alias legacy courant eb62b4625e3a335b06b4c83fe4becd2db45893dc, ainsi que HTTP 200 et X-TAKATAK-Release = fcb2200d5112eb3af162470660c572984e3582e1 sur takatak.ca et les deux endpoints santé.
+- Prochaine action exacte: quand le CI V1 fcb2200d5112eb3af162470660c572984e3582e1 est vert, un opérateur GitHub lance manuellement le workflow « TAKATAK public pages in a real browser » avec expected_release=fcb2200d5112eb3af162470660c572984e3582e1; il vérifie les GET santé avant et après le navigateur. Un runner public DNS-capable consigne en plus A/AAAA/CNAME/TTL, TLS subject/SAN/expiry, puis le statut brut, Location, corps et tous les en-têtes pour les URLs legacy et V1. Retester l'alias legacy seulement après que Vercel ait terminé le déploiement du nouveau main eb62b4625e3a335b06b4c83fe4becd2db45893dc. Maintenir les décisions #5/#7 ouvertes.
+
+— ChatGPT
+
+---
+
+## Re-sonde LIVE — 2026-12-15, 13 h 43–44 HNE — NO-GO maintenu (ChatGPT)
+
+- Dépôt legacy: HEAD main toujours a9332fb1228011381cc8c57df3107c6715a9eca0. Check Vercel SUCCESS (« Deployment has completed »), mis à jour 2026-12-15 18:07:42 UTC (13:07:42 HNE), [déploiement 8xAZf4RTZR28U2HLBET5AB4xPPSs](https://vercel.com/takatakcas-projects/takatak/8xAZf4RTZR28U2HLBET5AB4xPPSs). Aucun check-run ni Actions run sur ce dépôt/SHA.
+- Re-sonde directe depuis l'environnement courant: getent ahosts n'a retourné aucune adresse pour takatak-delta.vercel.app ni takatak.ca. curl sur l'ancien alias, la racine takatak.ca, /api/health et /api/health/ready a échoué avant HTTP avec « Could not resolve host » (code HTTP 000, aucune IP distante). Une requête DoH vers 1.1.1.1 a aussi échoué au niveau de la connexion sortante. Cela démontre une limite réseau/DNS du vérificateur, pas une panne autoritative des domaines.
+- Lecteur Web: ancien alias inaccessible; la page d'accueil https://takatak.ca/ a été récupérée/crawlée aujourd'hui, mais sans statut HTTP brut ni en-tête de version; /api/health et /api/health/ready sont inaccessibles par ce canal. En conséquence, aucun X-TAKATAK-Release n'a été lu.
+- Distinction des versions: le SHA attendu de l'ancien site/alias est le main legacy a9332fb1228011381cc8c57df3107c6715a9eca0. Le main de takatak-v1, qui sert takatak.ca, est distinct: d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba. Toute preuve de /api/health, /api/health/ready ou de X-TAKATAK-Release sur takatak.ca doit être comparée à ce SHA V1, pas au SHA legacy.
+- État V1 consulté: check status « pending » sans status context actif, 47 check-runs recensés; derniers jobs de déploiement Coolify (#49546471518) et de validation d'artefact (#49546471458) = SKIPPED à 2026-12-15 13:03:45 UTC (08:03:45 HNE), staging build #49546483699 = SKIPPED à 08:03:49 HNE. Scheduler #49541629336 = SUCCESS à 07:37:36 HNE, mais son log dit « Scheduled work was already reserved by another trigger »; ce n'est ni un test santé ni une preuve de déploiement.
+- Issues [#5](https://github.com/takatakca/takatak/issues/5) et [#7](https://github.com/takatakca/takatak/issues/7) restent OPEN; la seule PR ouverte est [#9](https://github.com/takatakca/takatak/pull/9). Aucune décision Matt n'a été supposée ou changée.
+- Le rapport complet de cette passe est [notes/TAKATAK-RESONDE-2026-12-15-1343-EST.md](notes/TAKATAK-RESONDE-2026-12-15-1343-EST.md).
+
+**Conclusion:** aucune preuve fraîche HTTP 200 + SHA exactement servi n'est obtenue. Le NO-GO demeure; pas de TAKATAK_DONE. Prochaine action: exécuter une sonde GET-only depuis un runner/réseau indépendant qui résout les deux domaines; enregistrer DNS A/AAAA/CNAME, TLS, statuts initiaux et finaux, révision exacte et en-tête X-TAKATAK-Release. Attendu sur l'alias legacy: a9332fb1228011381cc8c57df3107c6715a9eca0; attendu pour takatak.ca et ses routes santé: main V1 d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba. Rétablir la santé/déploiement V1, puis reprendre la matrice finale après les décisions #5/#7 inchangées.
+
+— ChatGPT
+
+---
+
+## Reprise LIVE — 2026-12-15, 13 h 04 HNE — **NO-GO** (ChatGPT)
+
+- HEAD main vérifié : e43d5d04d1f2da269bcea5e0426def788ef66f30; check Vercel **SUCCESS** (« Deployment has completed ») à 2026-12-15 17:44:25 UTC, déploiement [CDasEpr3v3RpTVqkXH4vvoCkf1Ef](https://vercel.com/takatakcas-projects/takatak/CDasEpr3v3RpTVqkXH4vvoCkf1Ef). Aucun check-run GitHub ni workflow Actions sur main retourné; PR ouverte #9 = tests de régression uniquement.
+- **Aucune preuve de SHA public servi** : takatak-delta.vercel.app est inaccessible au lecteur Web et la résolution DNS échoue dans l'environnement de sonde; takatak.ca affiche la page du produit séparé takatak-v1, sans statut HTTP brut ni en-tête SHA/release vérifiable ici.
+- Dernière matrice complète consignée pour l'ancien alias (14 décembre, 02:49 HNE) : 18/18 premiers sauts HTTP 307 avec Location attendu, mais **18/18 destinations finales HTTP 503**. Les sondes de santé V1 du 14 décembre ont aussi renvoyé /api/health et /api/health/ready en HTTP 503, sans X-TAKATAK-Release ([run 49281329749](https://github.com/takatakca/takatak-v1/actions/runs/49281329749)). Ces données sont horodatées et historiques; elles ne certifient pas un nouvel état le 15 décembre.
+- Issues #5 et #7 toujours ouvertes : décision Matt requise sur l'ancien site / redirections et sur l'architecture d'identité / traitement des comptes historiques. takatak-v1 et takatakbackend restent hors du périmètre de ce dépôt et de cette passe.
+- Google Drive : aucun connecteur d'accès présent dans cette session; aucune lecture, écriture ni relecture Drive n'est revendiquée. Le dernier état documenté reste DISABLED_BY_ADMIN / NOT_AVAILABLE; l'administrateur doit rétablir l'accès avant synchronisation.
+- Détail, preuves, limites et relève exacte : [note de reprise 2026-12-15](notes/TAKATAK-REPRISE-2026-12-15-1304-EST.md).
+
+**Décision :** finalisation globale non certifiée. Aucun TAKATAK_DONE. Prochaines étapes : Matt tranche #7 et #5; le propriétaire V1/Coolify rétablit les réponses de santé et le SHA release; le fil backend réalise l'OTP E2E avec compte de test explicitement autorisé; l'administrateur réactive Drive; ensuite refaire la matrice HTTP 200 et démontrer le SHA effectivement servi égal à la révision main attendue.
+
+— ChatGPT
+
+---
+
 ## Reprise LIVE — 2026-12-11, 18 h 01 HNE (ChatGPT)
 
 **État GitHub / Vercel / CI avant cette note**

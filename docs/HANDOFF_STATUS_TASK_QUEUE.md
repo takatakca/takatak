@@ -559,6 +559,182 @@ No edits to vercel.json, runtime, redirect destination or 307 policy; no product
 
 ---
 
+
+
+## Cycle 19 — 2026-12-14 06:30 EST — prochaine reprise et contrat login
+
+- Preuve additionnelle: le probe isolé `49275823389` / job `151605616965` vérifie 12/12 premiers sauts 307 + Location, y compris `/login/?redirect=%2Fcheckout%2F`; aucune destination aval n'est suivie.
+- Le dépôt legacy stocke le retour dans `sessionStorage.redirectAfterLogin` et la query `redirect`. La cible V1 n'accepte actuellement que `next` dans le formulaire login, OTP et callback; avec `redirect` seul, le fallback source est `/dashboard`. La sessionStorage de l'ancien origin ne traverse pas la redirection vers `takatak.ca`. V1 checkout permet déjà le parcours public domain/hosting; authentification seulement pour les commandes Marketplace. Source audit, pas preuve runtime.
+- Fix candidat: accepter `redirect` comme alias de `next` seulement après `sanitizeNextPath`, ou choisir un autre contrat avec Matt; aucun changement dans V1 ni dans les règles de redirection sans approbation.
+- Preview exact HEAD parent `c58d310...` READY, 65/65; PR #9 toujours OPEN / DRAFT / non fusionnée.
+- Matt: issue #7 (garder le site bilingue ou rediriger, routes signup/OTP/university, 307/308); issue #5 (architecture, comptes historiques, compte test E2E). Propriétaire V1: rétablir `takatak.ca`, dernier relevé 18/18 destinations aval HTTP 503.
+- Aucun merge, déploiement production, DNS, V1/backend/Coolify/base, courriel/envoi externe, achat/paiement, reset ou déconnexion.
+
+
+## Cycle 21 — 2026-12-14 06:34 EST — canonicalisation du paramètre redirect
+
+- Run GET-only isolé `49276683598` / job `151608551144`: 13/13 premiers sauts HTTP 307 + Location attendue. Les deux formes encodée et brute de `redirect=/checkout/` passent.
+- Vercel normalise les slashs bruts de la valeur query en `%2F`. La première assertion octet-par-octet a échoué; la forme canonique observée a été fixée, puis la matrice complète 13/13 a réussi. Aucune destination aval n'a été suivie.
+- Le paramètre est préservé jusqu'à V1, mais V1 login/OTP/callback ne lit que `next`; le fallback reste `/dashboard`. Aucun changement V1 ni mapping métier sans approbation.
+- HEAD PR #9 `6709526...` : Preview exact READY, 65/65 tests; PR OPEN / DRAFT / non fusionnée.
+- Blocages: Matt #7 (site bilingue ou redirections, signup/OTP/university, 307/308); Matt #5 (architecture, comptes historiques, compte test E2E); propriétaire V1 (rétablir `takatak.ca`, 18/18 destinations finales HTTP 503). SSO 302 empêche la vérification HTTP anonyme du Preview.
+- Aucun merge, déploiement production, DNS, écriture V1/backend/Coolify/base, courriel/envoi externe, achat/paiement, reset ou déconnexion.
+
+
+## Cycle 23 — 2026-12-14 06:37 EST — domain/hosting CTA comparison
+
+- Legacy /domain has no active search widget (Upmind block commented out); only its /checkout link is active. V1 /domain uses CategorySalesPage and a working DomainSearchDialog/DomainSearchOverlay; its live search opens /checkout with a typed domain and has a managed-request fallback.
+- V1 domain secondary CTA points to /marketplace/post-project; although pricing lists a transfer tier, no dedicated transfer-in action was established. Do not map legacy Transfer without Matt's approval.
+- Legacy /hosting chat button is inert; V1 /hosting's shared CTA invokes openLiveChat. Candidate only, no mapping changed.
+- Exact current PR HEAD b17ec629 Preview READY 65/65. Fresh alias run 49276828334: 18/18 first hops 307, 18/18 final 503, uppercase 4/4; Preview HTTP SSO 302 SKIP. Query 13/13; malformed-path 10/10.
+- Matt #7: decide A/B and approve Search/Transfer/chat targets or redirect mappings/307-308. Matt #5: auth architecture, account disposition and E2E test account. V1 owner: restore takatak.ca before final certification.
+- No merge, production deployment, DNS, V1/backend/Coolify/database change, email, purchase, reset or logout.
+
+
+## Cycle 24 — 2026-12-14 06:39 EST — correction sur le transfert V1
+
+- Correction du Cycle 23 : V1 possède une route publique bilingue /transfert, qui rend LegacyTransferRequestForm. Elle accepte site seulement, domaine seulement ou les deux et transmet une demande au Lead Inbox via POST /api/public/website-requests.
+- Ce formulaire est une demande de transfert accompagné, pas un transfert automatique : aucun changement DNS/registrar, aucun paiement; aucun mot de passe/code EPP/donnée bancaire demandé. /transfert est la cible candidate du bouton legacy Transfer, sous réserve de l'approbation de Matt.
+- La réception live Lead Inbox n'est pas certifiée : le document V1 00-LEGACY-HOST-TRANSFER-TRANSITION indique que le dernier audit de production (2026-11-20) avait 503 not_enabled. Aucun formulaire soumis dans cette passe; aucun courriel ou notification déclenché.
+- Legacy Search → V1 /domain/DomainSearchOverlay est candidat; legacy Transfer → V1 /transfert request intake est candidat. Aucune route modifiée.
+- PR #9 HEAD bb2f478... : Preview exact en construction; parent b17ec62 READY 65/65. Matt #7 doit approuver le choix A/B et les destinations; le service V1 reste 18/18 final HTTP 503.
+- Aucun changement V1/legacy runtime, aucune demande Lead Inbox, aucun courriel, achat, paiement, DNS, merge, déploiement production, reset ou déconnexion.
+
+
+## Cycle 25 — 2026-12-14 06:40 EST — probe live et destinations CTA corrigées
+
+- Run GET-only 49277319054 / job 151610752895 : 18/18 premiers sauts 307 + Location exacte; 18/18 destinations finales HTTP 503; fallback uppercase 4/4; requêtes HTTP Preview SKIP car SSO 302. Aucun chemin HTTP 200.
+- Query 13/13; sécurité de chemin malformé 10/10. Aucun nouveau suivi des destinations tant que le service V1 est en 503.
+- Correction Cycle 23/24 : V1 /transfert existe comme formulaire public bilingue de demande accompagnée (site/domaine/les deux), sans transfert automatique, paiement, DNS ou action registrar. Il poste vers Lead Inbox; réception live non certifiée (dernier audit documenté 2026-11-20 : 503 not_enabled). Aucun formulaire soumis.
+- Candidats si Matt choisit de garder/migrer les actions : Search -> V1 /domain (DomainSearchOverlay); Transfer -> V1 /transfert (demande seulement); chat Hosting -> action openLiveChat V1. Aucune destination appliquée.
+- PR #9 HEAD 9645f180... OPEN / DRAFT / mergeable / non fusionnée; Preview exact en construction; parent b17ec READY 65/65.
+- Matt #7 : décision A/B, destinations, signup/OTP/university, 307/308. Matt #5 : architecture auth/comptes et test account E2E. Propriétaire V1 : rétablir takatak.ca.
+- Aucun merge, production, DNS, mutation V1/backend/Coolify/base, formulaire, courriel, achat, reset ou déconnexion.
+
+
+## Cycle 26 — 2026-12-14 06:42 EST — transfer request route correction
+
+- V1 /transfert exists as a public bilingual managed-transfer request form for website/domain/both. It posts to the existing Lead Inbox API; it does not perform an automatic transfer, DNS/registrar change or payment. Candidate legacy Transfer target only with Matt approval.
+- Live Lead Inbox receipt remains unverified; last documented production audit (2026-11-20) recorded 503 not_enabled. No form was submitted, no lead created and no email/notification triggered.
+- Fresh exact Preview parent bb2f probe 49277731121/job 151612208407: 18/18 first-hop 307 + exact Location, 18/18 final destinations 503, uppercase fallback 4/4, Preview HTTP skipped by Vercel SSO 302. Earlier b17ec probe 49277319054 gave the same result.
+- PR #9 current HEAD 18e56e38287737f3eeef5f5fb44e072f6a224eed; Preview exact is building; parent 64f5465 Preview READY 65/65. PR remains OPEN/DRAFT/mergeable/unmerged.
+- Search -> V1 /domain; Transfer -> V1 /transfert request-only; Hosting chat -> V1 openLiveChat are candidates, not approved mappings. Matt #7 owns A/B and mapping choices; Matt #5 owns auth architecture and test-account E2E; V1 owner must restore takatak.ca.
+- No merge, production deploy, DNS, V1/backend/Coolify/database write, form submission, email, purchase, reset or logout.
+
+
+## Cycle 27 — 2026-12-14 06:45 EST — comportement catch-all de /transfert
+
+- Vercel legacy config n'a aucune règle explicite /transfert; le catch-all /(.*) → https://takatak.ca/ s'applique.
+- Probe GET-only isolé 49278477095 / job 151614798512 : 15/15 HTTP 307 + Location exacte. Les deux chemins /transfert et /transfert/ arrivent actuellement à la racine takatak.ca, pas à /transfert.
+- Si Matt choisit Option A et veut le bouton Transfer vers le formulaire V1, un lien relatif /transfert est incorrect; il faut un lien absolu https://takatak.ca/transfert ou une règle Vercel explicite approuvée. Aucune règle ajoutée.
+- PR #9 HEAD d73e223... Preview exact READY, 65/65 tests. Le dernier probe aval 49277731121 garde 18/18 final HTTP 503, uppercase 4/4, Preview SSO 302 skip.
+- V1 /transfert est une demande gérée seulement; Lead Inbox live non certifié. Matt #7 doit décider A/B et les mappings; Matt #5 auth/test account; V1 owner rétablit takatak.ca.
+- Aucun merge, production, DNS, V1/backend/Coolify/base, formulaire, courriel, achat, reset ou déconnexion.
+
+
+## Cycle 35 — 2026-12-14 07:06 EST — diagnostic DNS/TLS + auth-return matrix
+
+- V1 GET-only run 49281329749/job 151624625661: /api/health and /api/health/ready both HTTP 503, text/html, no X-TAKATAK-Release; Coolify generic Site not available page lists resource-domain/DNS, stopped/deploying/crashed app, or failing health check. Not V1 JSON readiness.
+- DNS/TLS run 49281562890/job 151625428955: A 31.220.96.134 matches current runbook; AAAA 2605:a144:2362:1936::1; Let's Encrypt CN takatak.ca valid 2026-10-16 to 2027-01-14. IPv4 hits 31.220.96.134 and returns Coolify 503. IPv6 remains unverified: runner lacks IPv6 route (49281840119/job 151626397255), so no conclusion on AAAA; no DNS change.
+- Existing scheduler run 49271294221/job 151589935559 failed at POST /api/cron/scheduler-claim HTTP 503 before any scheduled route work. Coolify deploy run 49280735641 SKIPPED; no deploy request. Owner/operator must inspect resource domain, app status/logs, health check and runtime DB/Supabase config.
+- Independent V1 auth work: draft PR #618 adds only adversarial same-origin next-path tests; Authentication tests step in CI 49280779979 passed, overall run still in progress at 137/147 with webpack build active. No auth runtime change, OTP, test account or email.
+- PR #9 Vercel daily deployment cap is recorded in Cycle 34; no paid upgrade/retry. Code-bearing f5dd235 Preview READY 66/66; docs-only follow-up has no exact Preview.
+- No merge, production, DNS/Coolify/V1/backend/database write, form, email, purchase, reset or logout.
+
+
+## Cycle 36 — 2026-12-14 07:10 EST — CI exact HEAD et tests auth indépendants terminés
+
+- PR #9 HEAD e488816e... OPEN/DRAFT/mergeable/unmerged, 62 commits ahead. Diff depuis le commit code/test validé f2bddcb est documentaire uniquement.
+- Workflow redirect-regression exact commit f2bddcb : runs PR 49282620202 et push 49282609169 SUCCESS; ESLint OK, export statique 19/19 pages, export 2/2, 66/66 tests pass, 0 fail, assertion SHA source OK. Vercel limite gratuite toujours active; parent code f5dd235 Preview READY 66/66, aucun upgrade/retry.
+- V1 PR #618 READY FOR REVIEW, head f92798e..., unmerged. CI 49280779979 SUCCESS 148/148; matrice sanitizer 23/23 PASS; une seule fichier de tests, aucun code auth runtime modifié.
+- Le site V1 reste indisponible (Coolify 503 HTML, release SHA absente); DNS A/TLS cohérents avec runbook; IPv6 non vérifié; scheduler claim 503 avant travail; deploy workflow SKIPPED.
+- Aucun merge, production, DNS, Coolify/V1/backend/base, scheduler manuel, formulaire, email, achat, reset ou logout.
+
+# Relève successeur — TAKATAK — 2026-12-15 14:06–14:11 HNE — NO-GO maintenu
+
+## Cibles actuelles (ne pas utiliser les vieux SHA comme HEAD)
+- Legacy repo takatakca/takatak main: eb62b4625e3a335b06b4c83fe4becd2db45893dc. Le SHA demandé précédemment a9332fb1228011381cc8c57df3107c6715a9eca0 est son ancêtre, 5 commits derrière. Les 5 commits sont documentaires uniquement. Vercel du HEAD eb62b4625e3a335b06b4c83fe4becd2db45893dc: PENDING à 14:11:10 HNE.
+- V1 repo takatakca/takatak-v1 main: fcb2200d5112eb3af162470660c572984e3582e1. Le SHA demandé précédemment d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba est le parent. PR #636 a seulement changé .github/workflows/coolify-production-deploy.yml. CI #49623385309 encore IN_PROGRESS; aucun déploiement de cette nouvelle révision ni SHA servi n'est prouvé.
+
+## Preuves réseau indépendantes consultées
+1. GUARDIAN #49511336864, Ubuntu 26.04 / Azure westus2, 04:47 HNE: TLS trusted sur takatak.ca et www; /api/health pas JSON 200, /api/health/ready 503, X-TAKATAK-Release absent, /login 503, /dashboard anonyme ne redirige pas vers login, www HTTP 503. Le workflow a aussi un POST intake vide par conception; aucun POST n'a été exécuté par la présente passe.
+2. Browser smoke #49515016308, Ubuntu 26.04 / Azure southcentralus, 05:07–05:09 HNE: 34/34 vues en FR/EN HTTP 200. EXPECTED_RELEASE vide et les deux contrôles SHA pré/post SKIPPED. Cela ne prouve pas le SHA et ne teste pas les health endpoints.
+3. À 14:06:30 HNE depuis le conteneur local: getent sans résultat pour les deux domaines; curl code 000 / résolution hôte impossible pour les quatre URLs. Le lecteur Web a récupéré la homepage takatak.ca sans statut brut ni en-têtes; alias et health endpoints inaccessibles. Ne pas appeler cela une panne HTTP du serveur.
+4. DNS A/AAAA/CNAME/TTL non obtenu en réponse fraîche. Dernier snapshot historique du 14 décembre: A 31.220.96.134, AAAA 2605:a144:2362:1936::1. TLS certitude uniquement: certificates trusted sur apex/www par le runner GUARDIAN à 04:47, pas de détail d'expiration/SAN dans le résumé.
+5. Deploy V1 #49489493325 sur d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba: requête POST Coolify échoue après 3 timeouts de 30 s, 0 octet; readiness exacte SKIPPED. Déploiements/validations autour de 08:03 HNE sur d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba SKIPPED. Ce n'est pas une preuve de production deploy.
+
+## Geste suivant précis
+- Laisser CI #49623385309 finir sur le nouveau main V1 fcb2200d5112eb3af162470660c572984e3582e1; aucune action de deploy ne doit être relancée ou contournée.
+- Après CI vert, lancer via un opérateur autorisé le workflow existant TAKATAK public pages in a real browser avec expected_release=fcb2200d5112eb3af162470660c572984e3582e1. Ce workflow exécute live-readiness en GET avant et après les 34 vues de navigateur. Un outil workflow_dispatch n'est pas disponible dans cette session; aucun run n'a été lancé.
+- Dans un runner public qui résout DNS, exécuter une collecte GET-only: A/AAAA/CNAME/TTL pour takatak-delta.vercel.app, takatak.ca et www.takatak.ca; certificat TLS détaillé; HEAD/GET sans suivre puis GET final pour URL alias; GET apex, /api/health, /api/health/ready en enregistrant code, Location, corps, toutes les en-têtes et horodatage EST. Attendus actuels: alias legacy eb62b4625e3a335b06b4c83fe4becd2db45893dc après Vercel success; V1 fcb2200d5112eb3af162470660c572984e3582e1 après CI/deploy, et X-TAKATAK-Release identique sur health/ready.
+- Ne pas utiliser GUARDIAN pour un re-run GET-only: son script appelle aussi un POST d'intake vide.
+- Matt #5/#7 restent ouverts et non contournés; issue #5 = architecture/identité/comptes; issue #7 = ancien site/redirects/routes/307 vs 308.
+- Google Drive: aucun connecteur actuel, aucun write/read-back.
+
+## Actions interdites/non réalisées
+Aucun merge supplémentaire, déploiement, appel Coolify, changement DNS, modification V1/backend, secret, base de données, compte, reset, logout, achat, paiement, upgrade, crédit, code ou mot de passe; aucun courriel ou envoi externe. La collecte réseau propre à cette passe est GET-only. Les POST observés appartiennent aux anciens workflows GitHub consultés en lecture.
+
+Rapport détaillé: [notes/TAKATAK-RESONDE-2026-12-15-1406-EST.md](../notes/TAKATAK-RESONDE-2026-12-15-1406-EST.md).
+
+— ChatGPT
+
+---
+
+# Re-sonde successeur — TAKATAK — 2026-12-15 13:43–13:44 HNE — NO-GO maintenu
+
+## Résultats immédiats
+1. Dépôt ancien/alias Vercel: main = a9332fb1228011381cc8c57df3107c6715a9eca0; check Vercel SUCCESS à 13:07:42 HNE. Ce statut ne prouve pas la révision HTTP servie.
+2. Environnement de vérification: getent sans résultat DNS pour les deux domaines; curl sur les quatre URLs (alias root, takatak.ca root, /api/health, /api/health/ready) reçoit erreur de résolution, code HTTP 000, aucune IP distante. Les requêtes DoH vers 1.1.1.1 échouent à établir une connexion sortante.
+3. Lecteur Web: takatak.ca homepage récupérée aujourd'hui, mais aucune ligne de statut HTTP brut ni en-tête de release exposé; l'alias et les deux routes santé sont inaccessibles à cet outil. X-TAKATAK-Release: non observable.
+4. SHA cibles distincts: ancien alias = a9332fb1228011381cc8c57df3107c6715a9eca0; takatak.ca appartient au dépôt takatak-v1, dont main = d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba. Pour /api/health, /api/health/ready et l'en-tête X-TAKATAK-Release, comparer au SHA V1 d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba.
+5. GitHub V1: dernier deploy Coolify #49546471518 = SKIPPED; validation d'artefact #49546471458 = SKIPPED; staging build #49546483699 = SKIPPED (08:03 HNE). Scheduler #49541629336 SUCCESS, mais log: « Scheduled work was already reserved by another trigger » — aucun appel santé ni déploiement prouvé. V1 status demeure pending sans status context actif.
+6. Issues #5 et #7 OPEN, PR #9 seule PR ouverte. Aucune décision Matt contournée.
+
+## Prochaine action exacte
+Demander/obtenir un runner indépendant ou réseau d'opérateur avec résolution DNS fonctionnelle et faire exclusivement des GET:
+- Résoudre les A, AAAA, CNAME et TTL de takatak-delta.vercel.app et takatak.ca; vérifier TLS/certificat.
+- Pour https://takatak-delta.vercel.app/ et les anciennes routes de la matrice, capturer le statut initial, Location, statut final, absence de boucle et toute métadonnée de déploiement disponible; prouver la révision legacy servie = a9332fb1228011381cc8c57df3107c6715a9eca0.
+- Pour https://takatak.ca/, https://takatak.ca/api/health et https://takatak.ca/api/health/ready, capturer HTTP brut, corps, en-têtes; exiger HTTP 200 et X-TAKATAK-Release = d5286f4e8fe41e3f8e5efa7c2c383709e4fea9ba. Ne pas assimiler une page d'accueil récupérée à un statut 200 avec SHA.
+- Si les endpoints santé sont encore en échec, le propriétaire V1/Coolify doit vérifier l'attachement domaine, l'état de conteneur, health-check et logs; aucun réglage n'est modifié dans ce fil.
+- Garder les décisions Matt #5 (architecture/comptes) et #7 (ancien site/redirects) ouvertes tant qu'il ne les tranche pas explicitement.
+- Après restauration prouvée et décisions requises, rejouer la matrice 18 routes et la recette métier autorisée; Drive seulement après réactivation admin.
+
+## Périmètre
+Re-sonde lecture seule. Aucun DNS, Vercel, Coolify, code runtime, V1, backend, secret, base de données, compte ou donnée métier modifié. Aucun email, paiement, achat, upgrade, crédit, reset, logout, ajout/changement de compte ou code/mot de passe. Aucun courriel ni autre envoi externe. Pas d'accès/synchronisation Drive revendiqué.
+
+Preuves et traces complètes: [note re-sonde 13:43–13:44 EST](../notes/TAKATAK-RESONDE-2026-12-15-1343-EST.md).
+
+— ChatGPT
+
+---
+
+# Relève successeur — TAKATAK — 2026-12-15 13:04 HNE — **NO-GO**
+
+## État certifié à cette passe
+- Dépôt de ce chantier : takatakca/takatak, branche main, HEAD e43d5d04d1f2da269bcea5e0426def788ef66f30.
+- Vercel check du HEAD : **SUCCESS** à 17:44:25 UTC; déploiement [CDasEpr3v3RpTVqkXH4vvoCkf1Ef](https://vercel.com/takatakcas-projects/takatak/CDasEpr3v3RpTVqkXH4vvoCkf1Ef). Cela atteste la fin du déploiement Vercel, **pas** la révision servie par les URL publiques.
+- GitHub Actions : liste des runs main vide et check-runs = 0 lors de la lecture. Une PR ouverte : [#9](https://github.com/takatakca/takatak/pull/9), couverture tests des redirections; ne pas refaire son travail.
+- takatak-delta.vercel.app : non accessible via le lecteur Web; curl dans cet environnement ne résout pas le nom. Ne pas conclure que le service est hors ligne à partir de l'échec DNS local.
+- takatak.ca : la page d'accueil est lisible via le lecteur Web, mais ce domaine est fourni par takatak-v1, et la lecture ne révèle ni statut HTTP brut fiable ni SHA servi.
+- Preuve aval datée : la matrice complète du 14 décembre 02:49 HNE observe 18/18 premiers sauts 307 avec Location attendu, puis 18/18 destinations finales 503 (voir commentaire issue #7). Les sondes ultérieures de V1 du 14 décembre à 07:06 HNE rapportent /api/health et /api/health/ready = 503 et en-tête X-TAKATAK-Release absent (run [49281329749](https://github.com/takatakca/takatak-v1/actions/runs/49281329749)). Aucun HTTP 200 + SHA exact public n'est prouvé dans cette passe.
+
+## Blocages et gestes exacts
+1. **Matt — issue #7** : choisir A) conserver l'ancien site bilingue et autoriser sa recette fonctionnelle FR/EN, Search/Transfer et liens légaux; ou B) le retirer par redirection. Si B, approuver explicitement les cibles /signup, /otp, /university/* et le maintien 307 / passage 308. Aucun choix implicite.
+2. **Matt — issue #5** : choisir l'architecture (backend PostgreSQL sur Coolify ou identité TAKATAK AUTH) et décider le traitement des comptes historiques (migration/rapprochement ou archivage). Ne pas modifier le dépôt backend dans ce chantier.
+3. **Propriétaire V1/Coolify** : examiner l'attachement du domaine à la ressource, l'état du conteneur, le health-check et les logs runtime; restaurer les réponses de santé HTTP 200 et un X-TAKATAK-Release cohérent avec le main V1 courant. Aucun accès ou changement Coolify n'a été fait ici.
+4. **Fil backend séparé** : après choix #5, compte de test et environnement explicitement autorisés, prouver OTP demandé/reçu/accepté → retour à la destination demandée → dashboard; preuve expurgée uniquement.
+5. **Administrateur Google Drive** : autoriser/réactiver le connecteur; ensuite recopier les notes et relire les liens. Aucun état synchronisé n'est prétendu.
+6. Après résolution des dépendances : refaire GET-only des 18 routes, vérifier chaque 307/Location puis chaque HTTP final 200, contenu/cible, absence de boucle, et SHA/release servi exactement égal à la révision main attendue. Conserver URL, statut, en-têtes, SHA et horodatage de chaque contrôle.
+
+## Périmètre de cette passe
+Lecture seule sur code, issues, PR, commits, check Vercel et preuves publiques; cette mise à jour ne change pas l'application, les redirections, V1, backend, DNS, paramètres Vercel, secrets, base de données, comptes ou données métier. Aucun courriel, achat, paiement, upgrade, crédit, reset, logout, ajout de compte ou code saisi. Google Drive n'était pas accessible; aucune écriture Drive.
+
+Référence complète : [note de reprise](../notes/TAKATAK-REPRISE-2026-12-15-1304-EST.md).
+
+— ChatGPT
+
+---
+
 ## Reprise LIVE — 2026-12-11, 18 h 01 HNE (ChatGPT)
 
 **État GitHub / Vercel / CI avant cette note**
@@ -976,93 +1152,3 @@ Le blob courant de `vercel.json` lu pendant cette passe était `6839467176ef4067
 **État de sortie :** partiellement réconcilié et documenté; **pas 100 % finalisé, pas de déclaration LIVE finale, aucun courriel de complétion envoyé**.
 
 — ChatGPT
-
-
-## Cycle 19 — 2026-12-14 06:30 EST — prochaine reprise et contrat login
-
-- Preuve additionnelle: le probe isolé `49275823389` / job `151605616965` vérifie 12/12 premiers sauts 307 + Location, y compris `/login/?redirect=%2Fcheckout%2F`; aucune destination aval n'est suivie.
-- Le dépôt legacy stocke le retour dans `sessionStorage.redirectAfterLogin` et la query `redirect`. La cible V1 n'accepte actuellement que `next` dans le formulaire login, OTP et callback; avec `redirect` seul, le fallback source est `/dashboard`. La sessionStorage de l'ancien origin ne traverse pas la redirection vers `takatak.ca`. V1 checkout permet déjà le parcours public domain/hosting; authentification seulement pour les commandes Marketplace. Source audit, pas preuve runtime.
-- Fix candidat: accepter `redirect` comme alias de `next` seulement après `sanitizeNextPath`, ou choisir un autre contrat avec Matt; aucun changement dans V1 ni dans les règles de redirection sans approbation.
-- Preview exact HEAD parent `c58d310...` READY, 65/65; PR #9 toujours OPEN / DRAFT / non fusionnée.
-- Matt: issue #7 (garder le site bilingue ou rediriger, routes signup/OTP/university, 307/308); issue #5 (architecture, comptes historiques, compte test E2E). Propriétaire V1: rétablir `takatak.ca`, dernier relevé 18/18 destinations aval HTTP 503.
-- Aucun merge, déploiement production, DNS, V1/backend/Coolify/base, courriel/envoi externe, achat/paiement, reset ou déconnexion.
-
-
-## Cycle 21 — 2026-12-14 06:34 EST — canonicalisation du paramètre redirect
-
-- Run GET-only isolé `49276683598` / job `151608551144`: 13/13 premiers sauts HTTP 307 + Location attendue. Les deux formes encodée et brute de `redirect=/checkout/` passent.
-- Vercel normalise les slashs bruts de la valeur query en `%2F`. La première assertion octet-par-octet a échoué; la forme canonique observée a été fixée, puis la matrice complète 13/13 a réussi. Aucune destination aval n'a été suivie.
-- Le paramètre est préservé jusqu'à V1, mais V1 login/OTP/callback ne lit que `next`; le fallback reste `/dashboard`. Aucun changement V1 ni mapping métier sans approbation.
-- HEAD PR #9 `6709526...` : Preview exact READY, 65/65 tests; PR OPEN / DRAFT / non fusionnée.
-- Blocages: Matt #7 (site bilingue ou redirections, signup/OTP/university, 307/308); Matt #5 (architecture, comptes historiques, compte test E2E); propriétaire V1 (rétablir `takatak.ca`, 18/18 destinations finales HTTP 503). SSO 302 empêche la vérification HTTP anonyme du Preview.
-- Aucun merge, déploiement production, DNS, écriture V1/backend/Coolify/base, courriel/envoi externe, achat/paiement, reset ou déconnexion.
-
-
-## Cycle 23 — 2026-12-14 06:37 EST — domain/hosting CTA comparison
-
-- Legacy /domain has no active search widget (Upmind block commented out); only its /checkout link is active. V1 /domain uses CategorySalesPage and a working DomainSearchDialog/DomainSearchOverlay; its live search opens /checkout with a typed domain and has a managed-request fallback.
-- V1 domain secondary CTA points to /marketplace/post-project; although pricing lists a transfer tier, no dedicated transfer-in action was established. Do not map legacy Transfer without Matt's approval.
-- Legacy /hosting chat button is inert; V1 /hosting's shared CTA invokes openLiveChat. Candidate only, no mapping changed.
-- Exact current PR HEAD b17ec629 Preview READY 65/65. Fresh alias run 49276828334: 18/18 first hops 307, 18/18 final 503, uppercase 4/4; Preview HTTP SSO 302 SKIP. Query 13/13; malformed-path 10/10.
-- Matt #7: decide A/B and approve Search/Transfer/chat targets or redirect mappings/307-308. Matt #5: auth architecture, account disposition and E2E test account. V1 owner: restore takatak.ca before final certification.
-- No merge, production deployment, DNS, V1/backend/Coolify/database change, email, purchase, reset or logout.
-
-
-## Cycle 24 — 2026-12-14 06:39 EST — correction sur le transfert V1
-
-- Correction du Cycle 23 : V1 possède une route publique bilingue /transfert, qui rend LegacyTransferRequestForm. Elle accepte site seulement, domaine seulement ou les deux et transmet une demande au Lead Inbox via POST /api/public/website-requests.
-- Ce formulaire est une demande de transfert accompagné, pas un transfert automatique : aucun changement DNS/registrar, aucun paiement; aucun mot de passe/code EPP/donnée bancaire demandé. /transfert est la cible candidate du bouton legacy Transfer, sous réserve de l'approbation de Matt.
-- La réception live Lead Inbox n'est pas certifiée : le document V1 00-LEGACY-HOST-TRANSFER-TRANSITION indique que le dernier audit de production (2026-11-20) avait 503 not_enabled. Aucun formulaire soumis dans cette passe; aucun courriel ou notification déclenché.
-- Legacy Search → V1 /domain/DomainSearchOverlay est candidat; legacy Transfer → V1 /transfert request intake est candidat. Aucune route modifiée.
-- PR #9 HEAD bb2f478... : Preview exact en construction; parent b17ec62 READY 65/65. Matt #7 doit approuver le choix A/B et les destinations; le service V1 reste 18/18 final HTTP 503.
-- Aucun changement V1/legacy runtime, aucune demande Lead Inbox, aucun courriel, achat, paiement, DNS, merge, déploiement production, reset ou déconnexion.
-
-
-## Cycle 25 — 2026-12-14 06:40 EST — probe live et destinations CTA corrigées
-
-- Run GET-only 49277319054 / job 151610752895 : 18/18 premiers sauts 307 + Location exacte; 18/18 destinations finales HTTP 503; fallback uppercase 4/4; requêtes HTTP Preview SKIP car SSO 302. Aucun chemin HTTP 200.
-- Query 13/13; sécurité de chemin malformé 10/10. Aucun nouveau suivi des destinations tant que le service V1 est en 503.
-- Correction Cycle 23/24 : V1 /transfert existe comme formulaire public bilingue de demande accompagnée (site/domaine/les deux), sans transfert automatique, paiement, DNS ou action registrar. Il poste vers Lead Inbox; réception live non certifiée (dernier audit documenté 2026-11-20 : 503 not_enabled). Aucun formulaire soumis.
-- Candidats si Matt choisit de garder/migrer les actions : Search -> V1 /domain (DomainSearchOverlay); Transfer -> V1 /transfert (demande seulement); chat Hosting -> action openLiveChat V1. Aucune destination appliquée.
-- PR #9 HEAD 9645f180... OPEN / DRAFT / mergeable / non fusionnée; Preview exact en construction; parent b17ec READY 65/65.
-- Matt #7 : décision A/B, destinations, signup/OTP/university, 307/308. Matt #5 : architecture auth/comptes et test account E2E. Propriétaire V1 : rétablir takatak.ca.
-- Aucun merge, production, DNS, mutation V1/backend/Coolify/base, formulaire, courriel, achat, reset ou déconnexion.
-
-
-## Cycle 26 — 2026-12-14 06:42 EST — transfer request route correction
-
-- V1 /transfert exists as a public bilingual managed-transfer request form for website/domain/both. It posts to the existing Lead Inbox API; it does not perform an automatic transfer, DNS/registrar change or payment. Candidate legacy Transfer target only with Matt approval.
-- Live Lead Inbox receipt remains unverified; last documented production audit (2026-11-20) recorded 503 not_enabled. No form was submitted, no lead created and no email/notification triggered.
-- Fresh exact Preview parent bb2f probe 49277731121/job 151612208407: 18/18 first-hop 307 + exact Location, 18/18 final destinations 503, uppercase fallback 4/4, Preview HTTP skipped by Vercel SSO 302. Earlier b17ec probe 49277319054 gave the same result.
-- PR #9 current HEAD 18e56e38287737f3eeef5f5fb44e072f6a224eed; Preview exact is building; parent 64f5465 Preview READY 65/65. PR remains OPEN/DRAFT/mergeable/unmerged.
-- Search -> V1 /domain; Transfer -> V1 /transfert request-only; Hosting chat -> V1 openLiveChat are candidates, not approved mappings. Matt #7 owns A/B and mapping choices; Matt #5 owns auth architecture and test-account E2E; V1 owner must restore takatak.ca.
-- No merge, production deploy, DNS, V1/backend/Coolify/database write, form submission, email, purchase, reset or logout.
-
-
-## Cycle 27 — 2026-12-14 06:45 EST — comportement catch-all de /transfert
-
-- Vercel legacy config n'a aucune règle explicite /transfert; le catch-all /(.*) → https://takatak.ca/ s'applique.
-- Probe GET-only isolé 49278477095 / job 151614798512 : 15/15 HTTP 307 + Location exacte. Les deux chemins /transfert et /transfert/ arrivent actuellement à la racine takatak.ca, pas à /transfert.
-- Si Matt choisit Option A et veut le bouton Transfer vers le formulaire V1, un lien relatif /transfert est incorrect; il faut un lien absolu https://takatak.ca/transfert ou une règle Vercel explicite approuvée. Aucune règle ajoutée.
-- PR #9 HEAD d73e223... Preview exact READY, 65/65 tests. Le dernier probe aval 49277731121 garde 18/18 final HTTP 503, uppercase 4/4, Preview SSO 302 skip.
-- V1 /transfert est une demande gérée seulement; Lead Inbox live non certifié. Matt #7 doit décider A/B et les mappings; Matt #5 auth/test account; V1 owner rétablit takatak.ca.
-- Aucun merge, production, DNS, V1/backend/Coolify/base, formulaire, courriel, achat, reset ou déconnexion.
-
-
-## Cycle 35 — 2026-12-14 07:06 EST — diagnostic DNS/TLS + auth-return matrix
-
-- V1 GET-only run 49281329749/job 151624625661: /api/health and /api/health/ready both HTTP 503, text/html, no X-TAKATAK-Release; Coolify generic Site not available page lists resource-domain/DNS, stopped/deploying/crashed app, or failing health check. Not V1 JSON readiness.
-- DNS/TLS run 49281562890/job 151625428955: A 31.220.96.134 matches current runbook; AAAA 2605:a144:2362:1936::1; Let's Encrypt CN takatak.ca valid 2026-10-16 to 2027-01-14. IPv4 hits 31.220.96.134 and returns Coolify 503. IPv6 remains unverified: runner lacks IPv6 route (49281840119/job 151626397255), so no conclusion on AAAA; no DNS change.
-- Existing scheduler run 49271294221/job 151589935559 failed at POST /api/cron/scheduler-claim HTTP 503 before any scheduled route work. Coolify deploy run 49280735641 SKIPPED; no deploy request. Owner/operator must inspect resource domain, app status/logs, health check and runtime DB/Supabase config.
-- Independent V1 auth work: draft PR #618 adds only adversarial same-origin next-path tests; Authentication tests step in CI 49280779979 passed, overall run still in progress at 137/147 with webpack build active. No auth runtime change, OTP, test account or email.
-- PR #9 Vercel daily deployment cap is recorded in Cycle 34; no paid upgrade/retry. Code-bearing f5dd235 Preview READY 66/66; docs-only follow-up has no exact Preview.
-- No merge, production, DNS/Coolify/V1/backend/database write, form, email, purchase, reset or logout.
-
-
-## Cycle 36 — 2026-12-14 07:10 EST — CI exact HEAD et tests auth indépendants terminés
-
-- PR #9 HEAD e488816e... OPEN/DRAFT/mergeable/unmerged, 62 commits ahead. Diff depuis le commit code/test validé f2bddcb est documentaire uniquement.
-- Workflow redirect-regression exact commit f2bddcb : runs PR 49282620202 et push 49282609169 SUCCESS; ESLint OK, export statique 19/19 pages, export 2/2, 66/66 tests pass, 0 fail, assertion SHA source OK. Vercel limite gratuite toujours active; parent code f5dd235 Preview READY 66/66, aucun upgrade/retry.
-- V1 PR #618 READY FOR REVIEW, head f92798e..., unmerged. CI 49280779979 SUCCESS 148/148; matrice sanitizer 23/23 PASS; une seule fichier de tests, aucun code auth runtime modifié.
-- Le site V1 reste indisponible (Coolify 503 HTML, release SHA absente); DNS A/TLS cohérents avec runbook; IPv6 non vérifié; scheduler claim 503 avant travail; deploy workflow SKIPPED.
-- Aucun merge, production, DNS, Coolify/V1/backend/base, scheduler manuel, formulaire, email, achat, reset ou logout.
