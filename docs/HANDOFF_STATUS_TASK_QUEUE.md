@@ -3,7 +3,7 @@
 PR #9 est fusionnée (`7155e77`, 2026-12-20) ; la redirection est en production. État compact et restant : voir le haut
 de [FINALISATION.md](../FINALISATION.md). Les cycles qui suivent sont l'historique daté.
 
-— signé : Claude Code (ÉCRAN 1, agent takatak) · 2026-12-25 16:00 EST
+— signé : Claude Code (ÉCRAN 1, agent takatak) · 2026-12-25 15:58 EST
 
 ---
 

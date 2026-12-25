@@ -10,7 +10,7 @@
 - **Restant, à la décision de Matt :** #7 (garder ou retirer l'ancien site, 308, `/university`, `/signup`) et #5
   (backend Render hors service, comptes historiques). Les sections plus bas sont des mesures datées, pas l'état actuel.
 
-— signé : Claude Code (ÉCRAN 1, agent takatak) · 2026-12-25 16:00 EST
+— signé : Claude Code (ÉCRAN 1, agent takatak) · 2026-12-25 15:58 EST
 
 ---
 
