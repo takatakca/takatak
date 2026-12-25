@@ -1,5 +1,8 @@
 # Correspondance des anciennes routes — préparation pour l'issue #7 (aucune décision)
 
+> **État au 2026-12-25 :** la redirection est en production depuis le 2026-12-06 (PR #8, `865c78fc`), toujours en 307.
+> Le texte ci-dessous est conservé comme historique. Le passage à 308 et les choix provisoires restent à Matt (#7).
+
 Préparé le 2026-12-06 par **Taktak**. Ce document sert seulement si le propriétaire choisit, dans l'[issue #7](https://github.com/takatakca/takatak/issues/7), de **rediriger** l'ancien site vers takatak.ca. Si le site reste autonome, il ne sert à rien. Rien n'est configuré : aucune redirection, aucun changement DNS, aucun changement Vercel.
 
 ## Base vérifiée

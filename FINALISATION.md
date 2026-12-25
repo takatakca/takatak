@@ -1,3 +1,19 @@
+## État compact — 2026-12-25 (Batch A)
+
+- **Redirections :** en place sur le déploiement Vercel depuis le 2026-12-06 (PR #8), toutes en 307 ; tests de la table
+  fusionnés par la PR #9 (`7155e77`, 2026-12-20). Vercel déploie `main` automatiquement.
+- **Cibles vérifiées en direct le 2026-12-25 vers 15 h 57 HNE :** les 10 destinations sur `takatak.ca` (`/`, hosting,
+  domain, checkout, login, signup, dashboard, dashboard/invoices, privacy, privacy-manager) répondent toutes HTTP 200
+  après leurs redirections internes. L'alias `takatak-delta.vercel.app` n'a pas pu être relu depuis cette session
+  (hôte non autorisé par le réseau de la session) : dernière mesure de ses 307 le 2026-12-14 (PR #9).
+- **Dépendances :** `axios` 1.21.1 → 1.22.0 et `semver` 6.3.1 → 6.3.2 (dev) ; `npm audit` : 0 vulnérabilité.
+- **Restant, à la décision de Matt :** #7 (garder ou retirer l'ancien site, 308, `/university`, `/signup`) et #5
+  (backend Render hors service, comptes historiques). Les sections plus bas sont des mesures datées, pas l'état actuel.
+
+— signé : Claude Code (ÉCRAN 1, agent takatak) · 2026-12-25 16:00 EST
+
+---
+
 ## Re-sonde réseau indépendant — 2026-12-15, 14 h 06–14 h 11 HNE — NO-GO maintenu (ChatGPT)
 
 ### Révisions cibles — changement détecté en cours de passe

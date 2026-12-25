@@ -1,3 +1,12 @@
+## 2026-12-25 — état courant (remplace les cycles ci-dessous)
+
+PR #9 est fusionnée (`7155e77`, 2026-12-20) ; la redirection est en production. État compact et restant : voir le haut
+de [FINALISATION.md](../FINALISATION.md). Les cycles qui suivent sont l'historique daté.
+
+— signé : Claude Code (ÉCRAN 1, agent takatak) · 2026-12-25 16:00 EST
+
+---
+
 ## Cycle 43 — 2026-12-14 08:22 EST — V1 release-gate failures resolved to exact steps
 
 - Redirect PR #9 checkpoint before this documentation-only update: `44b07ce3cf51e76d36c2bee2fbe06d2114721918`, OPEN / DRAFT / mergeable / unmerged. Latest completed redirect attempt 3 remains 36/36 first-hop HTTP 307 with exact Location, 0 first-hop/Location mismatches, 36/36 final HTTP 503, uppercase fallback 4/4 PASS.

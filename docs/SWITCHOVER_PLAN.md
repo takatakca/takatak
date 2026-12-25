@@ -1,5 +1,9 @@
 # Plan de bascule par redirection — si le propriétaire choisit « rediriger » dans l'issue #7
 
+> **État au 2026-12-25 :** la redirection est fusionnée (PR #8) et recettée en production ; la PR #9 a renforcé les
+> tests de la table. Le passage en 308 (étape 6) attend la décision de Matt ; l'issue #7 reste ouverte (étape 7). Le
+> texte ci-dessous est historique.
+
 Préparé le 2026-12-06 par **Taktak**. **Documentation seulement.** Rien n'est configuré, rien n'est fusionné, rien n'est effacé. Ce plan ne s'applique que si Matt choisit la redirection dans l'[issue #7](https://github.com/takatakca/takatak/issues/7). Table des routes : [REDIRECT_MAP.md](REDIRECT_MAP.md).
 
 ## Situation vérifiée (2026-12-06, vers 19 h HNE)
