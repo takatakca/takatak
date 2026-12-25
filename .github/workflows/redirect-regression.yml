@@ -3,7 +3,7 @@ name: Legacy redirect regression CI
 on:
   push:
     branches:
-      - agent/tak-project-core-tests-20261214
+      - main
     paths:
       - "vercel.json"
       - "tests/**"

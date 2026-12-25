@@ -1,4 +1,4 @@
-// Redirect plan for issue #7 (docs/SWITCHOVER_PLAN.md). Draft: merging is the owner's decision.
+// Redirect table for issue #7 (docs/REDIRECT_MAP.md), live since PR #8. Moving to 308 is the owner's decision.
 // Checks vercel.json only; live behaviour must be verified on the Vercel preview, route by route.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
